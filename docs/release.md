@@ -167,7 +167,7 @@ merge 実行権限は user が保持。Agent は ready-to-merge 状態で停止�
 
 - `package.json` の `version` をリリース時に更新
 - タグ (`v0.1.0` 等) は GitHub Releases で作成
-- `CHANGELOG.md` の `[Unreleased]` セクションを該当バージョンへ移動
+- `docs/CHANGELOG.md` の `[Unreleased]` セクションを該当バージョンへ移動
 
 ## 緊急修正 (hotfix)
 
