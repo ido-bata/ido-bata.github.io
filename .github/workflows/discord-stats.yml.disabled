@@ -1,5 +1,14 @@
+# ⛔ DISABLED (2026-12-13, issue #157) — see the header below.
 name: discord-stats
 
+# ⛔ 無効化 (2026-12-13, #157): GITHUB_TOKEN による push は push workflow
+# を起動しないため、「train push が required CI を再実行する」設計を実証で
+# きない。また freeze 中の候補 SHA 自動変更の保護がない。恒久的な自動化
+# (PR 経路・freeze 保護・workflow 起動の実証) は #157 を open のまま後続で
+# 実施する。現行の更新経路は手動: `bun run stats:fetch` → 通常の ticket PR。
+#
+# 以下は再有効化時の設計メモ (トリガーを持たないため GitHub は実行しない):
+#
 # Discord サーバー統計 (メンバー数 / オンライン数) の週次自動更新。
 #
 # 永続的な更新経路 (release-driven 方針に沿う設計):

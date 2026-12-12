@@ -21,7 +21,7 @@
 - Issue #85: PWA installability に必要な 192 / 512px の manifest icon を `scripts/gen-icons.ts` に追加し、`bun run icons:generate` として実行可能に。`src/app/manifest.ts` にエントリを追加。
 - Issue #105: `CommunityVisual` に responsive 畳み込み (base: 水平チャネルストリップ / md+: 3/9 2-rail) と progressive enhancement (channel row transition、`_motionSafe` 条件で `prefers-reduced-motion: reduce` を尊重するメッセージ entrance animation) を追加。375 / 768 / 1024 / 1280 / 1440px の水平 overflow e2e チェックを追加。
 - Issue #144: ボイスチャネル名を公開 Discord widget の実測 verbatim に修正 (`作業 (修羅場)` / `作業 (雑)` の半角括弧)。全テキストチャネルの再取得は #148 (bot 稼働環境 handoff) へ引き継ぎ、`CHANNEL_SNAPSHOT_DATE` を 2026-12-13 に更新。
-- Issue #145: 公開 invite API (認証不要) から集計メンバー数 / オンライン数を取得する `bun run stats:fetch` と週次 scheduled workflow を追加。Home hero と /channels に取得日付きで表示。
+- Issue #145: 公開 invite API (認証不要) から集計メンバー数 / オンライン数を取得する `bun run stats:fetch` を追加。Home hero と /channels に取得日付きで表示。取得の自動化は scheduled workflow の CI 起動を実証できないため (#157) 無効化し、手動取得 + ticket PR 経路を維持。恒久自動化は #157 で後続実施。
 - Issue #146: vitest happy-dom 環境で `window.localStorage` が Node の Web Storage 解決によって undefined になる環境差を setup file で解消し、ローカル unit 49/49 を達成。
 - Issue #107: ocr review LOW 53 件を現候補に再実測。有効 cluster (brand color 重複の定数化 / stale コメントの書き直し / 空 description 非描画 / About metadata 誤字 / release-source.yml の concurrency + shell pin) のみ修正。
 - spec (`docs/spec/site-refresh-0-5-0.md`) を確定版へ更新: route 別の変更/維持判断と根拠、§4 決定の改訂履歴 (メンバー数掲載への反転を含む)、残存事項と引き継ぎ先 (#148) を記録。
