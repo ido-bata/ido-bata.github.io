@@ -8,6 +8,7 @@ import { DISCORD_STATS, DISCORD_STATS_DATE } from "@/content/discord-stats";
 import {
   CHANNELS,
   CHANNEL_CATEGORIES,
+  CHANNEL_PUBLIC_VERIFIED_DATE,
   CHANNEL_SNAPSHOT_DATE,
   CHANNEL_TYPE_LABELS,
   type ChannelCategory,
@@ -94,8 +95,9 @@ export default function ChannelsPage() {
               井戸端色の Discord サーバの主要カテゴリ・チャネル構成です。
               モデレーター専用チャネル（`#moderator-only`）は非公開のため除外しています。
               並び順はサーバ表示順に基づきます。 各カテゴリの位置やチャネル一覧は 随時変動するため、
-              ここに掲載している数値・名前は {CHANNEL_SNAPSHOT_DATE}
-              時点の snapshot です。
+              ここに掲載している数値・名前全体は {CHANNEL_SNAPSHOT_DATE}
+              時点の snapshot です（ボイスチャネルの名称は {CHANNEL_PUBLIC_VERIFIED_DATE}
+              に公開情報で再確認）。
             </p>
             {invite ? (
               <div className={cx(cluster({ gap: 3 }))}>
@@ -147,9 +149,13 @@ export default function ChannelsPage() {
               </dd>
               <dt className={css({ color: "fg.muted" })}>チャネル (snapshot)</dt>
               <dd className={css({ color: "fg.DEFAULT", margin: 0 })}>{CHANNELS.length}</dd>
-              <dt className={css({ color: "fg.muted" })}>取得日時</dt>
+              <dt className={css({ color: "fg.muted" })}>取得日時 (全体)</dt>
               <dd className={css({ color: "fg.DEFAULT", fontFamily: "mono", margin: 0 })}>
                 {CHANNEL_SNAPSHOT_DATE}
+              </dd>
+              <dt className={css({ color: "fg.muted" })}>ボイス名称 再確認</dt>
+              <dd className={css({ color: "fg.DEFAULT", fontFamily: "mono", margin: 0 })}>
+                {CHANNEL_PUBLIC_VERIFIED_DATE}
               </dd>
               <dt className={css({ color: "fg.muted" })}>メンバー</dt>
               <dd className={css({ color: "fg.DEFAULT", margin: 0 })}>

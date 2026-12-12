@@ -2,14 +2,27 @@ name: discord-stats
 
 # Discord サーバー統計 (メンバー数 / オンライン数) の週次自動更新。
 #
-# spec §6.2 の自動化境界を満たす工程:
-#   - 認証不要の公開 invite API だけを参照 (bot token 不使用)
-#   - 取得日を値とともに記録
-#   - fetch 失敗時もスクリプトは既存ファイルを変更せず exit 0 (ビルド・CI を壊さない)
-#   - 更新は reviewable な PR diff としてリポジトリに入る
+# 永続的な更新経路 (release-driven 方針に沿う設計):
 #
-# push は main / release-* のみ (ADR-0003)。scheduled 実行は直接 push
-# せず、durable ticket branch (#145) への push + PR で提示する。
+#   1. **active train の動的解決** — `release-*` branch のうち最大
+#      SemVer のものをその週の統合先として解決する。train は sprint ごとに
+#      切り替わるため workflow を特定 branch に固定しない。
+#   2. **active train 不在時は安全な no-op** — `release-*` がひとつも
+#      ない (全 train が main に統合済みで次 sprint 未開始) 場合は
+#      統計を更新せず終了する。main は protected であり、`release-*`
+#      head pattern を要求する required check (release-source-check)
+#      と矛盾するため、automation が main を直接更新することはない。
+#   3. **直接 push → CI 起動** — train への push は ci.yml (`push:
+#      branches: [main, "release-*"]`) を起動するため、required checks
+#      が train 上で再検証する。train → main の merge は人間の
+#      承認 (required review) が前提で、自動 merge は行わない。
+#   4. **fetch 失敗 / 成功 / 値不変を識別** — スクリプトは失敗時
+#      既存ファイルを保持して exit 0 (ビルド・CI を壊さない)、成功時は
+#      値の変更有無をログで区別する。`fetchedAt` は「値を live と突き
+#      合わせた時刻」なので、値不変でも検証日として更新される。
+#
+# spec §6.2 の自動化境界: 認証不要の公開 invite API だけを参照
+# (bot token 不使用、個別メンバー情報は取得しない)。
 
 on:
   schedule:
@@ -21,53 +34,81 @@ permissions:
   contents: read
 
 concurrency:
-  group: discord-stats-${{ github.workflow }}-${{ github.ref }}
+  group: discord-stats
   cancel-in-progress: false
 
 jobs:
   refresh:
-    name: Refresh Discord server stats
+    name: Refresh Discord server stats on the active train
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       contents: write
-      pull-requests: write
     steps:
-      - name: Checkout
+      - name: Resolve active train
+        id: train
+        env:
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          # 最大 SemVer の release-* branch を active train とする。
+          # (sort -V は release-0-10-0 > release-0-9-0 を正しく並べる)
+          # checkout 前なので remote URL を直接叩く。
+          TRAIN="$(git ls-remote --heads "$REPO_URL" 'release-*' \
+            | awk '{print $2}' | sed 's|refs/heads/||' \
+            | sort -V | tail -1)"
+          if [ -z "$TRAIN" ]; then
+            echo "::notice::active な release-* train が存在しません。統計の更新は次の train 切り出し後の週次実行で行われます。"
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "found=true" >> "$GITHUB_OUTPUT"
+          echo "train=$TRAIN" >> "$GITHUB_OUTPUT"
+          echo "active train: $TRAIN"
+
+      - name: Checkout active train
+        if: steps.train.outputs.found == 'true'
         uses: actions/checkout@v7
         with:
-          # scheduled 実行は default branch (main) で走るため、統計を乗せる
-          # train を明示指定する (PR diff が release train だけになるように)。
-          ref: release-0-5-0
+          ref: ${{ steps.train.outputs.train }}
+          fetch-depth: 0
 
       - name: Setup Bun
+        if: steps.train.outputs.found == 'true'
         uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json
 
       - name: Install dependencies
+        if: steps.train.outputs.found == 'true'
         run: bun install --frozen-lockfile
 
       # 失敗しても exit 0 で既存ファイルを保持する (spec §6.2 条件 3)。
+      # 招待 URL は repo variable の NEXT_PUBLIC_DISCORD_INVITE (deploy と
+      # 同一の正本) を使う。未設定なら script の既定値 (committed invite)
+      # にフォールバックする。
       - name: Fetch public invite counts
+        if: steps.train.outputs.found == 'true'
         run: bun run stats:fetch
+        env:
+          DISCORD_STATS_INVITE_URL: ${{ vars.NEXT_PUBLIC_DISCORD_INVITE }}
 
-      - name: Create or update stats PR
-        uses: peter-evans/create-pull-request@v7
-        with:
-          branch: 145
-          base: release-0-5-0
-          title: "chore(stats): Discord サーバー統計の週次更新 (#145)"
-          body: |
-            自動更新 (scheduled workflow)。`bun run stats:fetch` が Discord 公開
-            invite API から取得した集計値 (メンバー数 / オンライン数 + 取得日)。
+      # train への直接 push。ci.yml が push 上で required gate を再実行し、
+      # train → main の merge は人間の承認 (required review) を経るため
+      # 自動 merge は発生しない。
+      - name: Commit and push refreshed stats
+        if: steps.train.outputs.found == 'true'
+        run: |
+          if git diff --quiet -- src/content/discord-stats.json; then
+            echo "stats file unchanged — nothing to push"
+            exit 0
+          fi
+          VALUES="$(python3 -c "import json; d=json.load(open('src/content/discord-stats.json')); print(f\"member {d['memberCount']} / online {d['onlineCount']}\")")"
+          git config user.name "ido-bata stats bot"
+          git config user.email "stats@ido-bata.invalid"
+          git add src/content/discord-stats.json
+          git commit -m "chore(stats): refresh Discord server counts ($VALUES)
 
-            spec §6.2 の自動化境界に従い、認証不要の公開データのみ・個別メンバー
-            データは取得しない。差分は merge 前に review すること。
-
-            Refs #145, #128
-          commit-message: "chore(stats): refresh Discord server counts (scheduled)"
-          labels: |
-            type: chore
-          add-paths: |
-            src/content/discord-stats.json
+          Scheduled fetch from the public, unauthenticated invite API
+          (spec §6.2 automation boundary; no bot token, aggregate
+          counts only, acquisition date recorded beside the values)."
+          git push origin HEAD:"${{ steps.train.outputs.train }}"

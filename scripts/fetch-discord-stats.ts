@@ -55,8 +55,19 @@ async function main(): Promise<void> {
       throw new Error(`invite API returned HTTP ${response.status}`);
     }
     const payload = (await response.json()) as {
+      guild?: { name?: string; id?: string };
       profile?: { member_count?: number; online_count?: number };
     };
+
+    // Guard against a valid-looking response for the wrong server: the
+    // invite code is the site's own CTA link, and its guild must be the
+    // いど端 server before the counts are trusted.
+    if (payload.guild?.name !== "いど端") {
+      throw new Error(
+        `invite ${code} resolved to guild '${payload.guild?.name ?? "unknown"}' (expected いど端) — refusing to record counts`,
+      );
+    }
+
     const memberCount = payload.profile?.member_count;
     const onlineCount = payload.profile?.online_count;
     if (typeof memberCount !== "number" || typeof onlineCount !== "number") {
@@ -70,19 +81,30 @@ async function main(): Promise<void> {
       onlineCount,
     };
 
-    const unchanged =
-      current.memberCount === next.memberCount && current.onlineCount === next.onlineCount;
-    if (unchanged) {
+    const countsChanged =
+      current.memberCount !== next.memberCount || current.onlineCount !== next.onlineCount;
+
+    // fetchedAt means "the moment the committed values were last verified
+    // against the live endpoint" — so a successful fetch always refreshes
+    // it, even when the counts themselves are unchanged. The workflow
+    // commit message distinguishes the two outcomes.
+    if (!countsChanged && current.fetchedAt === next.fetchedAt) {
       console.log(
-        `[stats:fetch] counts unchanged (member ${memberCount} / online ${onlineCount}) — file left untouched`,
+        `[stats:fetch] unchanged within the same minute (member ${memberCount} / online ${onlineCount}) — file left untouched`,
       );
       return;
     }
 
     writeFileSync(TARGET, `${JSON.stringify(next, null, 2)}\n`);
-    console.log(
-      `[stats:fetch] updated: member ${current.memberCount} -> ${memberCount}, online ${current.onlineCount} -> ${onlineCount} (fetchedAt ${next.fetchedAt})`,
-    );
+    if (countsChanged) {
+      console.log(
+        `[stats:fetch] updated: member ${current.memberCount} -> ${memberCount}, online ${current.onlineCount} -> ${onlineCount} (fetchedAt ${next.fetchedAt})`,
+      );
+    } else {
+      console.log(
+        `[stats:fetch] counts unchanged (member ${memberCount} / online ${onlineCount}) — verification date refreshed to ${next.fetchedAt}`,
+      );
+    }
   } catch (error) {
     // Boundary clause 3: never break the caller, never clobber the old
     // values. A stale dated value beats a missing one; the workflow
