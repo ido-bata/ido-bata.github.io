@@ -95,6 +95,52 @@ export const PROJECTS: readonly Project[] = [
       },
     ],
   },
+  {
+    /**
+     * Facts sourced from the ty-plus repository README
+     * (gh api repos/ido-bata/ty-plus/readme) and the GitHub API
+     * (latest release v0.13.1, published 2026-11-26; homepage
+     * https://ty-plus-web.rebuild-up-up.workers.dev/; description
+     * "After Effects extension"), fetched 2026-12-12.
+     *
+     * Not `featured`: the home page featured row is capped at
+     * `HOMEPAGE_FEATURED_PROJECTS_LIMIT` (2) by layout constraints.
+     */
+    slug: "ty-plus",
+    name: "ty-plus",
+    eyebrow: "After Effects extension",
+    summary:
+      "After Effectsのワークスペースの中にプリセットやツールの居場所をつくる、無料・オープンソース・ローカルファーストのCEP拡張機能です。",
+    features: [
+      "プリセットやスクリプトをワークスペースから整理して呼び出せる",
+      "タイル、ウィジェット、パネルレイアウト、外観をカスタマイズできる",
+      "主要機能はオフラインで動作し、サインインやサブスクリプションは不要",
+      "Stable / Beta / Insiderのリリースチャネルを選べる（更新の確認のみで、自動インストールは行わない）",
+    ],
+    status:
+      "最新Stable版はv0.13.1です。GitHub ReleasesからZXPをダウンロードし、手動でインストールします。",
+    links: [
+      {
+        label: "GitHubでソースを見る",
+        href: "https://github.com/ido-bata/ty-plus",
+        kind: "repository",
+      },
+      {
+        label: "Releasesを確認する",
+        href: "https://github.com/ido-bata/ty-plus/releases",
+        kind: "releases",
+      },
+      {
+        label: "公式サイトを見る",
+        href: "https://ty-plus-web.rebuild-up-up.workers.dev/",
+      },
+      {
+        label: "使い方を読む",
+        href: "https://github.com/ido-bata/ty-plus/blob/main/docs/user-guide/installation/index.md",
+        kind: "guide",
+      },
+    ],
+  },
 ];
 
 /**

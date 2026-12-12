@@ -3,7 +3,15 @@ import { FEATURED_PROJECTS, PROJECTS, getProject, getProjectPath } from "./proje
 
 describe("projects", () => {
   it("lists the active organization projects", () => {
-    expect(PROJECTS.map((project) => project.slug)).toEqual(["layer-note", "server-bot"]);
+    expect(PROJECTS.map((project) => project.slug)).toEqual([
+      "layer-note",
+      "server-bot",
+      "ty-plus",
+    ]);
+  });
+
+  it("provides a verified releases link for ty-plus", () => {
+    expect(getProject("ty-plus")?.links.some((link) => link.kind === "releases")).toBe(true);
   });
 
   it("provides actionable links for LayerNote", () => {
@@ -17,7 +25,11 @@ describe("projects", () => {
 
   it("derives routes and caps the home-page selection", () => {
     expect(new Set(PROJECTS.map(({ slug }) => slug)).size).toBe(PROJECTS.length);
-    expect(PROJECTS.map(getProjectPath)).toEqual(["/projects/layer-note", "/projects/server-bot"]);
+    expect(PROJECTS.map(getProjectPath)).toEqual([
+      "/projects/layer-note",
+      "/projects/server-bot",
+      "/projects/ty-plus",
+    ]);
     expect(FEATURED_PROJECTS.length).toBeLessThanOrEqual(2);
   });
 });
