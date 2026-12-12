@@ -23,9 +23,9 @@ export const THEME_ATTRIBUTE = "data-theme";
 
 /** Plain-language labels for the three preferences. */
 export const PREFERENCE_LABEL: Readonly<Record<ThemePreference, string>> = Object.freeze({
-  light: "Light",
-  dark: "Dark",
-  system: "System",
+  light: "ライト",
+  dark: "ダーク",
+  system: "システム",
 });
 
 /**
