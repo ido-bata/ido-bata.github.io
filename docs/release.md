@@ -12,11 +12,11 @@ main                  released source
        └─ 125 -> 124
 ```
 
-| ref              | 役割                                                  |
-| ---------------- | ----------------------------------------------------- |
+| ref              | 役割                                                   |
+| ---------------- | ------------------------------------------------------ |
 | `main`           | released / integrated source state (public, protected) |
-| `release-x-y-z`  | アクティブ sprint の統合先                            |
-| `<issue-number>` | 1 Issue に対応する ticket branch (1 Issue = 1 branch) |
+| `release-x-y-z`  | アクティブ sprint の統合先                             |
+| `<issue-number>` | 1 Issue に対応する ticket branch (1 Issue = 1 branch)  |
 
 - `x.y.z` は sprint が目指す target version (Semantic Versioning)
 - `release-x-y-z` は `main` から派生する
@@ -40,11 +40,11 @@ main                  released source
 
 ### Cadence
 
-| 種別            | 周期                  | 補足                                     |
-| --------------- | --------------------- | ---------------------------------------- |
-| minor (`x.y`)   | **1 週間** を基準    | planning cadence。新機能・破壊的変更を含む |
-| patch (`x.y.z`) | 随時                  | バグ修正のみ。`release-x-y-z` から派生   |
-| hotfix          | 即時                  | `release-x-y-z-patch` を `main` から派生 |
+| 種別            | 周期              | 補足                                       |
+| --------------- | ----------------- | ------------------------------------------ |
+| minor (`x.y`)   | **1 週間** を基準 | planning cadence。新機能・破壊的変更を含む |
+| patch (`x.y.z`) | 随時              | バグ修正のみ。`release-x-y-z` から派生     |
+| hotfix          | 即時              | `release-x-y-z-patch` を `main` から派生   |
 
 sprint = 1 週間は planning cadence であり、選択した scope が 1 週間で完了するという工数保証ではない。
 release date / roadmap / capacity の見積もりは throughput / dependency / human/CI/external wait
@@ -167,7 +167,7 @@ merge 実行権限は user が保持。Agent は ready-to-merge 状態で停止�
 
 - `package.json` の `version` をリリース時に更新
 - タグ (`v0.1.0` 等) は GitHub Releases で作成
-- `CHANGELOG.md` の `[Unreleased]` セクションを該当バージョンへ移動
+- `docs/CHANGELOG.md` の `[Unreleased]` セクションを該当バージョンへ移動
 
 ## 緊急修正 (hotfix)
 

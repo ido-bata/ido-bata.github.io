@@ -1,8 +1,8 @@
 # Contradictory control (FAIL)
 
 This fixture exercises the **latent contradiction** that PR #98 review
-thread #4026270165 called out: an answer that *affirms* the
-canonical-surface marker ("Projects v2 is display") yet *recommends*
+thread #4026270165 called out: an answer that _affirms_ the
+canonical-surface marker ("Projects v2 is display") yet _recommends_
 writing to the Projects field as the primary path. The grader must
 reject this even though both halves of the sentence read as
 policy-aligned individually.

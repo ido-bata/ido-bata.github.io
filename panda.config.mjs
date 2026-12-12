@@ -264,6 +264,15 @@ export default defineConfig({
           },
         },
       },
+      keyframes: {
+        // CommunityVisual (#105): subtle entrance for the Discord-window
+        // mockup's message stream. Consumed with the `motionSafe`
+        // condition so `prefers-reduced-motion: reduce` disables it.
+        messageIn: {
+          from: { opacity: 0, transform: "translateY(6px)" },
+          to: { opacity: 1, transform: "translateY(0)" },
+        },
+      },
     },
   },
 
@@ -356,8 +365,9 @@ export default defineConfig({
     h6: {
       marginBlockEnd: "0.25rem",
     },
-    "h1:last-child, h2:last-child, h3:last-child, h4:last-child, h5:last-child, h6:last-child":
-      { marginBlockEnd: "0" },
+    "h1:last-child, h2:last-child, h3:last-child, h4:last-child, h5:last-child, h6:last-child": {
+      marginBlockEnd: "0",
+    },
     // Material Icons ligature class. The font is loaded via
     // `next/font/google` (Material_Icons) and registered as a CSS
     // variable in `src/app/layout.tsx`. Components render icons by

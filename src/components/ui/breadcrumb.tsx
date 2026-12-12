@@ -23,10 +23,9 @@ export type BreadcrumbItem = { href?: string; label: string };
  *
  * The strip is `position: sticky` directly under the Header
  * (`top` matches the Header's resolved height — py:3 + content 32px
- * = ~56px). Previously the breadcrumb scrolled out of view on long
- * pages, forcing users to scroll back to the top to navigate out
- * of a deep section; the sticky treatment keeps it pinned as long
- * as the page header is visible and then docks under it.
+ * = ~56px), so it stays pinned while the page header is visible and
+ * then docks under it; users never have to scroll back to the top to
+ * navigate out of a deep section.
  *
  * Background + `backdrop-filter: blur` — exactly the same chrome
  * treatment the Header uses. Without a backdrop, content scrolling

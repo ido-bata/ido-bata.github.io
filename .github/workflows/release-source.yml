@@ -16,6 +16,10 @@ permissions:
   contents: read
   pull-requests: read
 
+concurrency:
+  group: release-source-check-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   check-head:
     name: release-source-check
@@ -28,6 +32,7 @@ jobs:
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
           HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
           BASE_REPO: ${{ github.event.pull_request.base.repo.full_name }}
+        shell: bash
         run: |
           # 1. Same-repo check — reject fork PRs that name themselves
           #    `release-*` to bypass the pattern check. ADR-0003
@@ -49,7 +54,6 @@ jobs:
           # 3. Pattern check — head ref must be `release-*`.
           if [[ "$HEAD_REF" == release-* ]]; then
             echo "head ref '${HEAD_REF}' は release-* pattern に一致 (repo=${HEAD_REPO})"
-            echo "ok=true" >> "$GITHUB_OUTPUT"
           else
             echo "::error::head ref '${HEAD_REF}' は release-* pattern に一致しません。main への PR は release branch からのみ merge できます。"
             echo "ok=false" >> "$GITHUB_OUTPUT"

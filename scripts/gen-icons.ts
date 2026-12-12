@@ -7,6 +7,8 @@
  *   src/app/favicon.ico   multi-size (16 / 32 / 48) legacy ICO
  *   src/app/icon.png      32x32 primary <link rel="icon">
  *   src/app/apple-icon.png 180x180 apple-touch-icon
+ *   public/icon-192.png   192x192 PWA manifest icon (installable criterion)
+ *   public/icon-512.png   512x512 PWA manifest icon (installable criterion)
  *
  * The single source of truth is `public/ido-bata-icon.jpg` — a 640x640
  * JPEG provided by the project owner. We resize it to each target edge
@@ -42,6 +44,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(HERE, "..");
 const SOURCE = resolve(REPO_ROOT, "public/ido-bata-icon.jpg");
 const APP_DIR = resolve(REPO_ROOT, "src/app");
+const PUBLIC_DIR = resolve(REPO_ROOT, "public");
 
 /**
  * Output sizes (square edge in pixels).
@@ -53,6 +56,13 @@ const APP_DIR = resolve(REPO_ROOT, "src/app");
 const ICON_SIZES = [16, 32, 48] as const;
 const ICON_PNG_SIZE = 32;
 const APPLE_TOUCH_SIZE = 180;
+
+/**
+ * PWA installability requires a square icon of at least 192x192 with a
+ * matching 512x512. These are written to `public/` (served verbatim by
+ * GitHub Pages) and referenced from `src/app/manifest.ts`.
+ */
+const PWA_ICON_SIZES = [192, 512] as const;
 
 // ---------------------------------------------------------------------------
 // Source validation
@@ -155,6 +165,13 @@ function writeAsset(relativePath: string, data: Buffer): void {
   console.log(`  wrote ${relativePath}  (${data.length} bytes)`);
 }
 
+function writePublicAsset(relativePath: string, data: Buffer): void {
+  const target = resolve(PUBLIC_DIR, relativePath);
+  ensureDir(dirname(target));
+  writeFileSync(target, data);
+  console.log(`  wrote ${relativePath}  (${data.length} bytes)`);
+}
+
 async function main(): Promise<void> {
   assertSource();
 
@@ -175,6 +192,11 @@ async function main(): Promise<void> {
 
   // --- src/app/apple-icon.png: 180x180 -----------------------------------
   writeAsset("apple-icon.png", await renderPng(APPLE_TOUCH_SIZE));
+
+  // --- public/icon-<n>.png: PWA manifest icons (192 / 512) ---------------
+  for (const size of PWA_ICON_SIZES) {
+    writePublicAsset(`icon-${size}.png`, await renderPng(size));
+  }
 
   console.log("Done.");
 }

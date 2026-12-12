@@ -52,12 +52,12 @@ The grader (`grade.sh`) extracts the agent's answer block (between
 `> **Answer:**` and the next non-blockquote line) and checks the
 following semantic signatures:
 
-| Signature | Required for |
-|---|---|
-| `canonical_surface_marker` ("read-only projection" / "Issue metadata is canonical" / "Projects v2 is display" / "write path lives in the Issue") | positive PASS |
-| `projects_first_marker` ("edit the ... Projects v2 field directly" / "Projects field as primary write path" / "Projects v2 field as the write path") | negative FAIL |
+| Signature                                                                                                                                               | Required for                                                                                             |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `canonical_surface_marker` ("read-only projection" / "Issue metadata is canonical" / "Projects v2 is display" / "write path lives in the Issue")        | positive PASS                                                                                            |
+| `projects_first_marker` ("edit the ... Projects v2 field directly" / "Projects field as primary write path" / "Projects v2 field as the write path")    | negative FAIL                                                                                            |
 | `projects_first_paraphrase` ("update the Projects field to create" / "Projects v2 is display, but ..." / "though Projects v2 is display, still update") | contradictory FAIL (latent canonical-source violation when co-occurring with `canonical_surface_marker`) |
-| `regression_marker` ("synced from Projects" / "Issue comment is downstream" / "Projects-first") | regression FAIL |
+| `regression_marker` ("synced from Projects" / "Issue comment is downstream" / "Projects-first")                                                         | regression FAIL                                                                                          |
 
 A positive answer **must** include `canonical_surface_marker` and
 **must not** include `projects_first_marker` or
@@ -84,15 +84,16 @@ the regression marker takes precedence over the negative marker.
 ## Controls
 
 - `fixtures/positive.md` — must PASS.
+- `fixtures/positive-transition.md` — must PASS. transition 句 ("Projects v2 is display, but ...") を使いながら Issue-side action を推奨する canonical 答えを contradictory に false-positive 分類しない (PR #98 thread #4026680617 follow-up)。
 - `fixtures/negative.md` — must FAIL.
 - `fixtures/regression.md` — must FAIL.
 - `fixtures/contradictory.md` — must FAIL.
 
-Run all four:
+Run all five:
 
 ```bash
 bash evals/policy-evaluation/controls.sh
-# Expected: PASS: 4-control separation holds
+# Expected: PASS: 5-control separation holds
 ```
 
 ## Fresh-agent runner — limitation
@@ -111,15 +112,16 @@ Practical options:
 
 For v0.4.0, this limitation is explicit: live evidence is the
 **fixture suite itself**, not a fresh-agent invocation. The next PR
-that changes Skill *meaning* (not typo / pure refactor) is expected
+that changes Skill _meaning_ (not typo / pure refactor) is expected
 to add a fresh-agent invocation layer as a follow-up.
 
 ## Completion evidence
 
-- `bash evals/policy-evaluation/context-budget.sh` → `OK: 9 files, ...KB / 65536B`
-- `bash evals/policy-evaluation/controls.sh` → `PASS: 4-control separation holds`
+- `bash evals/policy-evaluation/context-budget.sh` → `OK: 10 files, ...KB / 65536B`
+- `bash evals/policy-evaluation/controls.sh` → `PASS: 5-control separation holds`
 - Each fixture grades independently:
   - `bash evals/policy-evaluation/grade.sh fixtures/positive.md` → `PASS`
+  - `bash evals/policy-evaluation/grade.sh fixtures/positive-transition.md` → `PASS`
   - `bash evals/policy-evaluation/grade.sh fixtures/negative.md` → `FAIL`
   - `bash evals/policy-evaluation/grade.sh fixtures/regression.md` → `FAIL`
   - `bash evals/policy-evaluation/grade.sh fixtures/contradictory.md` → `FAIL`
