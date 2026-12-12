@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { CommunityVisual } from "@/components/CommunityVisual";
 import { DiscordJoinButton } from "@/components/DiscordJoinButton";
 import { DISCORD_INVITE } from "@/lib/env";
+import { DISCORD_STATS, DISCORD_STATS_DATE } from "@/content/discord-stats";
 import { CHANNELS, CHANNEL_CATEGORIES, getChannelPreviewByCategory } from "@/content/channels";
 import { IDOBATA_TIME } from "@/content/activities";
 import { FEATURED_PROJECTS, getProjectPath } from "@/content/projects";
@@ -195,6 +196,16 @@ export default function Home() {
                   <Link href="/welcome">初めての方へ</Link>
                 </Button>
               </div>
+              <p
+                className={css({
+                  fontSize: "xs",
+                  color: "fg.subtle",
+                  lineHeight: "tight",
+                })}
+              >
+                メンバー {DISCORD_STATS.memberCount}人・オンライン {DISCORD_STATS.onlineCount}人（
+                {DISCORD_STATS_DATE} 時点）
+              </p>
             </div>
             <div className={css({ gridColumn: { base: "1", md: "span 7" }, minW: 0 })}>
               <CommunityVisual />
