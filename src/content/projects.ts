@@ -44,18 +44,21 @@ export const PROJECTS: readonly Project[] = [
       "プロパティやエクスプレッションを一覧で確認・編集できる",
       "検索、整形、検証をひとつのパネルから行える",
     ],
+    /**
+     * Distribution status (verified via GitHub API, 2026-12-12):
+     * the repository is public and the source is available, but it has
+     * no releases and no tags, so signed ZXP distribution through
+     * GitHub Releases does not exist. The text on the page states only
+     * that verified fact; how end users are expected to install the
+     * extension is unverified and intentionally left out of the copy.
+     */
     status:
-      "署名済みZXPをGitHub Releasesで配布する設計です。公開状況と導入手順はリポジトリで確認できます。",
+      "ソースコードをGitHubで公開しています。現時点ではGitHub Releasesでの配布は行っていません。導入手順はリポジトリのドキュメントを確認してください。",
     links: [
       {
         label: "GitHubでソースを見る",
         href: "https://github.com/ido-bata/Ae_LayerNote",
         kind: "repository",
-      },
-      {
-        label: "Releasesを確認する",
-        href: "https://github.com/ido-bata/Ae_LayerNote/releases",
-        kind: "releases",
       },
       {
         label: "使い方を読む",

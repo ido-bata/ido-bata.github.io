@@ -7,7 +7,11 @@ describe("projects", () => {
   });
 
   it("provides actionable links for LayerNote", () => {
-    expect(getProject("layer-note")?.links.some((link) => link.kind === "releases")).toBe(true);
+    const layerNote = getProject("layer-note");
+    expect(layerNote?.links.some((link) => link.kind === "repository")).toBe(true);
+    // The repository has no releases/tags (verified 2026-12-12), so a
+    // "releases" link would point at an empty page.
+    expect(layerNote?.links.some((link) => link.kind === "releases")).toBe(false);
     expect(getProject("missing")).toBeUndefined();
   });
 
