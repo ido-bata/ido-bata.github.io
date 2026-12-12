@@ -264,6 +264,15 @@ export default defineConfig({
           },
         },
       },
+      keyframes: {
+        // CommunityVisual (#105): subtle entrance for the Discord-window
+        // mockup's message stream. Consumed with the `motionSafe`
+        // condition so `prefers-reduced-motion: reduce` disables it.
+        messageIn: {
+          from: { opacity: 0, transform: "translateY(6px)" },
+          to: { opacity: 1, transform: "translateY(0)" },
+        },
+      },
     },
   },
 

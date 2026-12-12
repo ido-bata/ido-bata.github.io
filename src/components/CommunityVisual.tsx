@@ -58,11 +58,11 @@ import { CHANNELS } from "@/content/channels";
  *   minmax(0, 1fr)` so the icon column (`#`) has a fixed width
  *   and every channel name starts at the same x.
  *
- * - On the `base` breakpoint the recipe collapses to a single
- *   `1fr` track, so both panes auto-flow into successive
- *   full-width rows — the Discord window visually compresses to
- *   one rail rather than the desktop 2-rail chrome, which matches
- *   how most Discord clients adapt.
+ * - On the `base` breakpoint the sidebar folds into a horizontal
+ *   channel strip above the message stream (see #105): a compact
+ *   flex row (server icon + `いど端` + channel chips) instead of a
+ *   vertical rail. Channels stay permanently visible on mobile —
+ *   no fabricated hamburger overlay for a static mockup.
  *
  * Hierarchy note:
  * - Borders are intentionally minimal. The outer aside uses
@@ -104,6 +104,11 @@ const sidebarChannel = css({
   paddingX: "2",
   paddingY: "1",
   borderRadius: "sm",
+  // #105: progressive-enhancement affordance. Rows are static list
+  // items (not links), so this only smooths the active-state read;
+  // transitions are property-scoped and honor reduced motion via the
+  // `motionSafe` condition on the entrance animation below.
+  transition: "background-color 150ms ease, color 150ms ease",
 });
 
 const sidebarChannelIcon = css({
@@ -118,6 +123,7 @@ const sidebarChannelActive = css({
   bg: "bg.subtle",
   color: "fg.DEFAULT",
   fontWeight: "semibold",
+  transition: "background-color 150ms ease, color 150ms ease",
 });
 
 const channelName = css({
@@ -132,6 +138,12 @@ const message = css({
   gridTemplateColumns: "2rem minmax(0, 1fr)",
   gap: "3",
   alignItems: "start",
+  // #105: one-shot entrance for the message stream. Wrapped in the
+  // `motionSafe` condition so `prefers-reduced-motion: reduce` users
+  // get the static, fully-opaque layout with no motion.
+  _motionSafe: {
+    animation: "messageIn 400ms ease-out both",
+  },
 });
 
 export function CommunityVisual() {
@@ -160,10 +172,20 @@ export function CommunityVisual() {
               bg: "bg.muted",
               gridColumn: { base: "1", md: "1 / span 3" },
               minW: 0,
+              // #105 folding policy: on base the two-rail Discord chrome
+              // compresses to a horizontal channel strip above the
+              // message stream (the Discord mobile client also keeps
+              // channels reachable in a compact rail). At `md+` the
+              // desktop 3/9 two-rail split applies. A hamburger overlay
+              // would fabricate interactivity the static mockup can't
+              // deliver, so every channel stays permanently visible.
+              flexDirection: { base: "row", md: "column" },
+              alignItems: { base: "center", md: "stretch" },
+              flexWrap: "wrap",
             }),
           )}
         >
-          <div className={css({ display: "flex", alignItems: "center", gap: "2" })}>
+          <div className={css({ display: "flex", alignItems: "center", gap: "2", flexShrink: 0 })}>
             <Image
               src="/ido-bata-icon.jpg"
               alt=""
@@ -173,7 +195,6 @@ export function CommunityVisual() {
             />
             <span
               className={css({
-                display: { base: "none", sm: "inline" },
                 fontSize: "2xs",
                 fontWeight: "semibold",
                 color: "fg.DEFAULT",
@@ -182,7 +203,17 @@ export function CommunityVisual() {
               いど端
             </span>
           </div>
-          <div className={cx(stack({ gap: 1 }))}>
+          <div
+            className={cx(
+              stack({ gap: 1 }),
+              css({
+                minW: 0,
+                flexDirection: { base: "row", md: "column" },
+                alignItems: { base: "center", md: "stretch" },
+                flexWrap: "wrap",
+              }),
+            )}
+          >
             <p
               className={css({
                 fontSize: "2xs",
@@ -190,6 +221,10 @@ export function CommunityVisual() {
                 letterSpacing: "0.08em",
                 textTransform: "uppercase",
                 paddingX: "2",
+                // The horizontal strip self-documents via the # glyph +
+                // active highlight; the uppercase category label is a
+                // two-rail heading, so it stays on `md+` only.
+                display: { base: "none", md: "block" },
               })}
             >
               {FEATURED_CATEGORY_LABEL}
@@ -200,7 +235,9 @@ export function CommunityVisual() {
                 margin: 0,
                 padding: 0,
                 display: "flex",
-                flexDirection: "column",
+                flexDirection: { base: "row", md: "column" },
+                flexWrap: "wrap",
+                alignItems: { base: "center", md: "stretch" },
                 gap: "1",
               })}
             >
