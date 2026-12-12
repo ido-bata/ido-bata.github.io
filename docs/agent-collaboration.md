@@ -19,7 +19,7 @@ GitHub Issue / PR / commit graph / `docs/` / checkpoint comment から task を
 | active sprint        | `release-x-y-z` ブランチ                                                  |
 | ticket branch        | `<issue-number>` (1 Issue = 1 branch)                                     |
 | review / integration | Pull Requests (Draft → Ready)                                             |
-| source specification | `docs/`, `CONTRIBUTING.md`, `CHANGELOG.md`, `docs/adr/`                   |
+| source specification | `docs/`, `CONTRIBUTING.md`, `docs/CHANGELOG.md`, `docs/adr/`              |
 | recovery checkpoint  | GitHub Issue / PR / commit graph + 必要なら structured checkpoint comment |
 
 conversation ID / agent ID / Supervisor local DB / shell history は SoT ではない。
