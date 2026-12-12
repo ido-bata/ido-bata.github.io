@@ -33,8 +33,17 @@
  * Bump this every time `CHANNEL_INPUTS` is edited so the page's
  * "最終更新" date stays in sync with the data — and so visitors can
  * judge how stale the listing is at a glance.
+ *
+ * 2026-12-13 refresh scope (issue #144): the voice-channel names and
+ * the presence of `#雑談` / `#ようこそ` were re-verified verbatim
+ * against Discord's public, unauthenticated widget endpoint
+ * (`GET /guilds/{id}/widget.json`) and the invite endpoint
+ * (`GET /invites/{code}?with_counts=true`). The full text-channel
+ * structure still requires the bot token and is tracked in issue #148
+ * (bot-runtime handoff); entries not covered by the public endpoints
+ * retain their 2026-09-13 snapshot values.
  */
-export const CHANNEL_SNAPSHOT_DATE = "2026-09-13";
+export const CHANNEL_SNAPSHOT_DATE = "2026-12-13";
 
 /**
  * Display order is controlled by declaration order. Categories appear in the
@@ -219,13 +228,13 @@ const CHANNEL_INPUTS: readonly ChannelInput[] = [
     featured: true,
   },
   {
-    name: "作業（修羅場）",
+    name: "作業 (修羅場)",
     description: "会話しながら集中して作業する音声チャンネル。",
     category: "作業",
     type: "voice",
   },
   {
-    name: "作業（雑）",
+    name: "作業 (雑)",
     description: "雑談を交えながら作業する音声チャンネル。",
     category: "作業",
     type: "voice",
