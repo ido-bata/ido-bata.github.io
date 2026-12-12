@@ -8,7 +8,6 @@
     "dev": "next dev",
     "build": "next build",
     "postbuild": "bun scripts/ensure-pages-404.ts",
-    "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,mjs,cjs,json,md,yml,yaml}\"",

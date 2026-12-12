@@ -18,14 +18,13 @@ bun install
 bun run prepare  # Panda CSS の codegen (styled-system 生成)
 bun run dev      # http://localhost:3000 でローカル開発
 bun run build    # ./out に静的書き出し
-bun run start    # ※ output: "export" では next start は使えない（pages 配信は Actions 経由）
 ```
 
 ## デザインシステム
 
 Panda CSS ([panda-css.com](https://panda-css.com/)) を `src/styles/` 配下に集約している。
 
-- `panda.config.ts` — tokens / semanticTokens / recipes / globalCss を定義
+- `panda.config.mjs` — tokens / semanticTokens / recipes / globalCss を定義
 - `postcss.config.cjs` — `@pandacss/dev/postcss` を有効化
 - `src/styles/recipes.ts` — `cva()` で定義したレシピ
 - `src/styled-system/` — `bun run prepare` (panda codegen) で生成 (**コミットしない**)
@@ -54,4 +53,5 @@ Issue 駆動で進める。フローの詳細は [`CONTRIBUTING.md`](./CONTRIBUT
 
 ## ライセンス
 
-Private リポジトリ。組織内での利用に限る。
+Public リポジトリ（組織公式サイト）。ソースの利用範囲は組織内に限る。
+
