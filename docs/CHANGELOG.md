@@ -10,6 +10,35 @@
 
 ### Changed
 
+## [0.5.0] - 2026-12-12
+
+全面更新 (#128)。現行のコミュニティ・活動・プロダクト・開発基盤の実態を正本 (route inventory とコンテンツ出典台帳 `docs/spec/site-refresh-0-5-0.md`) と整合させたリリース。
+
+### Added
+
+- Issue #130: `docs/spec/site-refresh-0-5-0.md` に全 route の route inventory とコンテンツ出典台帳 (出典・取得日・公開可否・更新責務) を確立。推測によるコンテンツ補完を禁止する監査基準を導入。
+- Issue #131: `ty-plus` (After Effects 拡張) のプロジェクト掲載を追加。README / GitHub Releases (v0.13.1) / 公式サイトを実測出典として掲載し、`/news` に更新告知を追加。
+- Issue #85: PWA installability に必要な 192 / 512px の manifest icon を `scripts/gen-icons.ts` に追加し、`bun run icons:generate` として実行可能に。`src/app/manifest.ts` にエントリを追加。
+- Issue #105: `CommunityVisual` に responsive 畳み込み (base: 水平チャネルストリップ / md+: 3/9 2-rail) と progressive enhancement (channel row transition、`_motionSafe` 条件で `prefers-reduced-motion: reduce` を尊重するメッセージ entrance animation) を追加。375 / 768 / 1024 / 1280 / 1440px の水平 overflow e2e チェックを追加。
+
+### Fixed
+
+- Issue #132: `evals/policy-evaluation/grade.sh` の awk regex を POSIX 互換に修正 (mawk 環境で controls.sh が失敗する問題)。
+- Issue #88: dependabot PR #122 が dev-tools group を eslint ^10 / typescript ^7 に上げ、worker gate (lint) が壊れたため、最後の緑 major (eslint 9 / typescript 6) に復帰。bun.lock の package.json 不整合 (next 16.3.4 vs 16.3.5) も解消。
+- Issue #131: LayerNote の配布状況の記述を実態 (GitHub Releases なし) に一致させ、未確認の導入手順を copy から除外。
+- Issue #126: guard 全規約へ適合。`CHANGELOG.md` を `docs/` へ移動して参照更新、`release-source-check.yml` → `release-source.yml` 改名 (required status check は維持)、`scripts/ensure-pages-404.ts` → `ensure-404.ts` 改名、未使用 barrel `src/styles/index.ts` 削除、guard 規約の rule exceptions を明記。
+
+### Changed
+
+- Issue #86: ThemeToggle の英語ラベル (Light / Dark / System、"Theme:" / "Switch theme") を日本語化。data-* 属性と保存キーは不変。
+- Issue #133: project skills 13 件を aude-skills v0.17.1 へ更新 (skills CLI 経由)。README の repository visibility 記述と使用不能な `next start` script を実態に修正。
+- deps: actions/checkout 5 → 7 (#120)、next 16.3.4 → 16.3.5 (#121)、dev-tools group (eslint / eslint-config-next / typescript, PR #122 由来で lint 破壊分は上記 Fixed で復帰)。
+- prettier 3.9.6 解決に伴う format 差異を一括整理 (内容変更なし)。
+
+### 不掲載の判断 (spec §4 決定記録)
+
+- チャネル一覧の再取得 (2026-09-13 スナップショット維持)、メンバー数掲載、ae-a8n / ae-test / ae-devtools / aepic の掲載、server-bot の Releases リンクは、根拠と判断を spec に記録の上 v0.5.0 では見送り。
+
 ## [0.4.0] - 2026-09-16
 
 ### Added
