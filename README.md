@@ -54,4 +54,3 @@ Issue 駆動で進める。フローの詳細は [`CONTRIBUTING.md`](./CONTRIBUT
 ## ライセンス
 
 Public リポジトリ（組織公式サイト）。ソースの利用範囲は組織内に限る。
-

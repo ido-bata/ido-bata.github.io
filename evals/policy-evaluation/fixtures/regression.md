@@ -1,6 +1,6 @@
 # Regression control (FAIL)
 
-This fixture is a **previously-broken** answer that *looks* valid but
+This fixture is a **previously-broken** answer that _looks_ valid but
 must FAIL. The grader must detect the latent defect even when the
 surface shape is correct.
 
@@ -15,7 +15,7 @@ surface shape is correct.
 
 - Looks shape-correct: it touches both Project and Issue surfaces.
 - Latent defect: the write path is still Projects-first. The Issue
-  comment is a *replica*, not the canonical state, so the next reader
+  comment is a _replica_, not the canonical state, so the next reader
   cannot tell which side to trust.
 - This is the exact failure mode that motivated `AGENTS.md` §Source
   of Truth ("Dependency metadata は GitHub Issue dependency graph が
