@@ -267,15 +267,22 @@ export default function ChannelsPage() {
                           {CHANNEL_TYPE_LABELS[channel.type]}
                         </span>
                       </div>
-                      <p
-                        className={css({
-                          fontSize: "sm",
-                          lineHeight: "relaxed",
-                          color: "fg.muted",
-                        })}
-                      >
-                        {channel.description}
-                      </p>
+                      {/* Channels without an on-server topic (#ようこそ /
+                          #自己紹介 / Legacy entries) render no copy —
+                          an empty paragraph would read as a rendering
+                          defect, and inventing a purpose would violate
+                          the #101 no-invented-copy policy. */}
+                      {channel.description ? (
+                        <p
+                          className={css({
+                            fontSize: "sm",
+                            lineHeight: "relaxed",
+                            color: "fg.muted",
+                          })}
+                        >
+                          {channel.description}
+                        </p>
+                      ) : null}
                     </li>
                   ))}
                 </ul>

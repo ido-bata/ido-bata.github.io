@@ -7,7 +7,7 @@ import { ABOUT_SECTIONS, ADMINISTRATOR } from "@/content/community";
 
 export const metadata: Metadata = {
   title: "About | ido-bata",
-  description: "いど端 Discord サーバーの運営スタンス、 管理者、 このサイトへの貢献方法。",
+  description: "いど端 Discord サーバーの運営スタンス、管理者、このサイトへの貢献方法。",
 };
 
 const eyebrow = css({
