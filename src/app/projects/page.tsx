@@ -19,9 +19,8 @@ export default function ProjectsPage() {
           rail (page metadata surface). Same 7 + 5 split the rest of
           the content pages use (channels / faq / news / rules / welcome
           / not-found) so the page-edge alignment is held across the
-          site. Previously the header was a plain `stack` which read
-          as visually narrower than every other content page header
-          because it didn't share the same column axis. */}
+          site and the header reads at the same width as every other
+          content page. */}
       <section aria-labelledby="projects-heading" className={cx(section({ variant: "flow" }))}>
         <div className={cx(grid({ cols: 12, gap: 6 }))}>
           <div className={cx(stack({ gap: 4 }), css({ gridColumn: { base: "1", md: "span 7" } }))}>
@@ -108,8 +107,7 @@ export default function ProjectsPage() {
       {/* Project cards — 2-up grid on the 12-col coordinate system so
           each card is half the rail width. Uses the shared `grid({})`
           recipe (with `minmax(0, 1fr)`) so cards never overflow their
-          column. Previously the list was an inline `display: grid`
-          that wasn't using the project's coordinate primitive. */}
+          column. */}
       <section aria-label="プロジェクト一覧" className={cx(section({ variant: "flow" }))}>
         <ul
           className={cx(
