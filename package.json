@@ -8,6 +8,7 @@
     "dev": "next dev",
     "build": "next build",
     "postbuild": "bun scripts/ensure-404.ts",
+    "icons:generate": "bun scripts/gen-icons.ts",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,mjs,cjs,json,md,yml,yaml}\"",
