@@ -24,12 +24,7 @@ export default function ProjectsPage() {
           because it didn't share the same column axis. */}
       <section aria-labelledby="projects-heading" className={cx(section({ variant: "flow" }))}>
         <div className={cx(grid({ cols: 12, gap: 6 }))}>
-          <div
-            className={cx(
-              stack({ gap: 4 }),
-              css({ gridColumn: { base: "1", md: "span 7" } }),
-            )}
-          >
+          <div className={cx(stack({ gap: 4 }), css({ gridColumn: { base: "1", md: "span 7" } }))}>
             <p
               className={css({
                 fontSize: "xs",

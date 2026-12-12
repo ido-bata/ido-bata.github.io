@@ -8,7 +8,6 @@
     "dev": "next dev",
     "build": "next build",
     "postbuild": "bun scripts/ensure-404.ts",
-    "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,mjs,cjs,json,md,yml,yaml}\"",
@@ -25,7 +24,7 @@
   },
   "dependencies": {
     "@ark-ui/react": "^5.39.1",
-    "next": "16.3.4",
+    "next": "16.3.5",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },
@@ -39,7 +38,7 @@
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^4.3.4",
     "eslint": "^9",
-    "eslint-config-next": "16.3.4",
+    "eslint-config-next": "16.3.5",
     "happy-dom": "^15.11.7",
     "prettier": "^3.3.3",
     "sharp": "^0.35.4",

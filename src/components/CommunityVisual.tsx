@@ -205,10 +205,7 @@ export function CommunityVisual() {
               })}
             >
               {SIDEBAR_CHANNELS.map((ch) => (
-                <li
-                  key={ch.name}
-                  className={cx(sidebarChannel, ch.active && sidebarChannelActive)}
-                >
+                <li key={ch.name} className={cx(sidebarChannel, ch.active && sidebarChannelActive)}>
                   <span aria-hidden="true" className={sidebarChannelIcon}>
                     #
                   </span>
@@ -281,7 +278,9 @@ export function CommunityVisual() {
               />
               <div className={cx(stack({ gap: 1 }))}>
                 <div className={css({ display: "flex", gap: "2", alignItems: "baseline" })}>
-                  <strong className={css({ fontSize: "sm", color: "fg.DEFAULT", fontWeight: "semibold" })}>
+                  <strong
+                    className={css({ fontSize: "sm", color: "fg.DEFAULT", fontWeight: "semibold" })}
+                  >
                     {FEATURED_POST.author}
                   </strong>
                   <time

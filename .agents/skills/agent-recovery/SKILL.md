@@ -5,9 +5,9 @@ description: AI agent/session/sandbox interruptionからticket workを安全に�
 
 # Agent Recovery
 
-AI agentの復旧は「同じ会話を再開できること」に依存させない。
+同一会話に依存しない。native session/thread/subagent resumeは高速経路とし、**別agent/process/sandboxでもdurable project stateから再構成可能**をcanonical recovery pathとする。
 
-native session/thread/subagent resumeが利用できる場合は高速経路として使ってよいが、**別agent・別process・別sandboxでもdurable project stateから再構成できること**をcanonical recovery pathとする。
+Opt-in時は [activity sharing](https://github.com/rebuildup/aude-skills/blob/main/skills/parallel-orchestration/references/activity-sharing.md) を適用。
 
 ## 1. Recovery goals
 
@@ -42,7 +42,7 @@ project/provider要件に応じて、machine/provider lossまでのRPO/RTOも定
 8. immutable worker/subagent result commits/refs/artifacts
 9. durable recovery checkpoint / handoff record
 
-active durable ticket branchにpublished remote head + Draft PRが存在しない場合、それを正常状態とみなさない。Issue/branch ownership、first meaningful commit、remote head、intended PR baseを確認し、delivery surfaceを修復してからactive workを継続する。
+active ticketにはpublished headとPRを必須とし、Issue/branch/baseを確認して欠落PRを修復する。PR stateは作業中Draft／readiness後Readyへ整合し、Ready ticketはblockerがなければ自律landingする。
 
 release branchは例外を持つ。`main`とzero-diffのrelease branchはGitHub上Draft PRを作成できないため、その状態だけはDraft release PR不要である。first meaningful integrated differenceがrelease branchに入った後は、Draft release PRが存在しない状態を正常とみなさない。
 
@@ -80,7 +80,7 @@ predecessor_issue_or_pr
 predecessor_sha
 base_sha
 checkpoint_sha_or_snapshot
-execution_generation
+fencing_identity_or_execution_generation
 status
 completed_steps
 next_steps
@@ -95,6 +95,8 @@ updated_at
 ```
 
 checkpointはmachine-specific absolute pathやsecretへ依存させない。
+
+README / ADR /通常のIssue・PR本文等のreader-facing proseをrecovery journalとして使用しない。Issue / PRをcheckpoint carrierにする場合も、通常本文へ作業履歴を混在させず、recovery用途として明示されたstructured record / handoff surfaceへ分離する。reader-facing prose側は [`writing-discipline`](https://github.com/rebuildup/writing-skills/blob/15b4c08/skills/writing-discipline/SKILL.md) に従う。
 
 ## 4. Soft checkpoint / hard checkpoint
 
@@ -122,7 +124,7 @@ sandbox/providerを失っても復旧する境界。
 - meaningful code stateがcanonical remoteで到達可能
 - durable ticket branchではrecorded commit SHAとremote branch headの対応が追跡可能
 - Issue/Project/PRから現在statusを判断可能
-- active durable ticket branchにはDraft PRが存在
+- active durable ticket branchにはPRが存在し、stateが実際のwork stateと一致
 - release branchはzero-diffならDraft release PR不要、first meaningful integrated difference後はDraft release PRが存在
 - stackならpredecessor identity / exact predecessor snapshotが分かる
 - next step / pending verification / blockerがdurableに分かる
@@ -157,20 +159,21 @@ branch/UI clutterとhistory noiseを増やしすぎない方式を優先する�
 
 1. Issue / GitHub Project / PR / target release / dependencyを特定する。
 2. current ticket/release branch、remote commit graph、stack predecessor/successor relationをfetchする。
-3. durable ticket branchではpublished remote headとDraft PR、assignee / reviewer / labels / intended baseが整合していることを確認する。欠落していれば修復する。
-4. release branchでは`main`との差分を確認する。zero-diffならDraft release PR不要、differenceが存在するならDraft release PRとmetadataを確認・修復する。
-5. latest valid recovery checkpointを読む。
-6. canonical design/policy/decision refsを再確認する。
-7. observed generationに対するcompare-and-set等でrecovery ownershipを**原子的に取得**し、new `execution_generation` と一意なlease/fencing tokenを確定する。競合した場合は同じgenerationを共有せず、stateを再読してやり直す。
-8. active child/subagent stateをSupervisorへ問い合わせ、current generation/tokenとの関係をreconcileする。
-9. current workspaceをcheckpointからrecreateする。
-10. stack-ready workではrecorded predecessor SHAとcurrent intended predecessor stateを比較し、差があればstale baseとしてreconcileする。
-11. completed/pending validationをcurrent snapshotに対して再評価する。
-12. current fencing tokenが有効であることを確認した上で、external side effectの実行済み/未実行/不明をremote actual stateからreconcileする。
-13. stale base / conflicting integrationを確認する。
-14. remaining planを再構成する。
-15. safeな最小verificationを実行してstateを信頼できることを確認する。
-16. current generation/tokenの所有権を維持したまま作業を継続する。
+3. ticket PRのhead/state、linked Issue、metadata/baseをread-only確認し、欠落やdriftを修復候補として記録する。
+4. 未landingのReady PR、未close Issue、残存branch、dependent PRをread-only検出する。ownership取得前はmutationしない。
+5. release branchのmain差分とDraft PRを確認（zero-diff例外あり）。release PRはbulk landing対象外で、explicit authorizationなしにmergeしない。
+6. latest valid recovery checkpointを読む。
+7. canonical design/policy/decision refsを再確認する。
+8. observed fencing identityに対するcompare-and-set等でrecovery ownershipを**原子的に取得**し、新しいfencing identityを確定する。current implementationでgeneration方式を使う場合はnew `execution_generation` と一意なlease/fencing tokenを発行する。競合した場合はownershipを共有せず、stateを再読してやり直す。
+9. active child/subagent stateをlogical Supervisorへ問い合わせ、current fencing identityとの関係をreconcileする。
+10. current workspaceをcheckpointからrecreateする。
+11. stack-ready workではrecorded predecessor SHAとcurrent intended predecessor stateを比較し、差があればstale baseとしてreconcileする。
+12. completed/pending validationをcurrent snapshotに対して再評価する。
+13. current fencing・refs・validation・side effectsを再確認後、3〜5のPR修復、ticket landing、Issue close、dependent PR調整、safe cleanupを順次実行。mutationごとにfencing再検証し、release mergeを含めない。
+14. stale base / conflicting integrationを確認する。
+15. remaining planを再構成する。
+16. safeな最小verificationを実行してstateを信頼できることを確認する。
+17. current fencing identityの所有権を維持したまま作業を継続する。
 
 native resumeが成功しても、重要なIssue/Project/branch/PR/stack/checkpoint stateとの整合を確認してから続行する。
 
@@ -183,11 +186,11 @@ parentが死亡しても、safeならchildを即cancelしない。
 recovered parent/coordinatorは:
 
 - child一覧を再発見
-- input snapshot / predecessor snapshot / generationを確認
+- input snapshot / predecessor snapshot / applicableなcurrent fencing identityを確認
 - running/completed/failed/orphanedを分類
 - completed resultをimmutable resultとして回収
 - stale child resultは自動統合しない
-- durable branchを作ったchildではpublished remote head / Draft PR identity / metadataをreconcile
+- durable branchを作ったchildではpublished remote head / PR identity/state / metadataをreconcile
 - 必要ならretry/resume/re-spawn
 
 を行う。
@@ -198,17 +201,17 @@ child自身も独立checkpointを持てるようにする。
 
 network partitionやtimeout後に旧agentと新agentが同時実行される可能性を前提にする。
 
-Supervisorはticket/taskごとにleaseまたはgeneration/fencing tokenを持つ。
+Supervisorはticket/taskごとにleaseまたはfencing identityを持つ。
 
-- mutable taskの初期 `execution_generation` は `1` とする
-- recovery/reassignment時はobserved generationに対するcompare-and-set等でownershipと次generationを原子的に取得する
-- 複数recoveryへ同じgeneration/tokenを発行しない
-- worker resultへgeneration/tokenを付与する
-- stale generation/tokenからのbranch integration / external writeを拒否する
+- current implementationがgeneration方式の場合、mutable taskの初期 `execution_generation` は `1` とする
+- recovery/reassignment時はobserved fencing identityに対するcompare-and-set等でownershipと新しいfencing identityを原子的に取得する
+- 複数recoveryへ同じfencing identityを発行しない
+- worker resultへapplicableなfencing identityを付与する
+- stale fencing identityからのbranch integration / external writeを拒否する
 - **各external write直前にcurrent fencing tokenを再検証する**
 - heartbeat消失だけで即座に同一side effectを再実行しない
 
-同じticket branchへ複数generationが同時pushすることを通常運用にしない。
+同じticket branchへ複数fencing identityが同時pushすることを通常運用にしない。
 
 ## 9. External side effects / idempotency
 
@@ -226,11 +229,11 @@ Git外の操作は特に危険。
 
 可能ならidempotency keyを使用する。
 
-side effect前にintent、後にresult/remote identifierをdurable journalへ記録する。実行直前にcurrent fencing tokenを検証し、recovery時はownership取得後にremote actual stateを確認してからretryする。
+side effect前にintent、後にresult/remote identifierをdurable journalへ記録する。実行直前にcurrent fencing tokenを検証し、recovery時はownership取得後にremote actual stateを確認してからretryする。GitHub review/Issue投稿失敗時のfinding永続化・重複抑止・再発追跡には `scripts/review-findings/cli.mts` を使用する。
 
 `command returned no response = operation did not happen` と推測してはいけない。
 
-irreversible/destructive operationはengineering-decisionsのuser escalation policyも適用する。
+irreversible/destructive operationは[engineering-decisions](https://github.com/rebuildup/aude-skills/blob/main/skills/engineering-decisions/SKILL.md)のuser escalation policyも適用する。
 
 ## 10. Validation recovery
 
@@ -273,6 +276,10 @@ agentはcontext不足になる前に:
 
 長い会話要約やprivate reasoningを保存するのではなく、fresh agentが再実行可能なoperational stateへ圧縮する。
 
+checkpointにはcanonical requirement（Issue / Spec / ADR等）のrefと必要なrevision、未反映の重要な要求・決定を識別できる形で残す。要求の正本がない長期taskでは、compaction前に必要な内容を適切なdurable artifactへ選別して保存する。checkpointの要約を新たな仕様の正本にしない。
+
+復旧後のagentは正本を直接再読し、目的・制約・受入基準をcheckpointと照合する。原文へアクセスできない場合は出典・版が明確なimmutableな抜粋を使い、重要な差異や欠落を推測で補わず解決する。実行状態の復元だけで要求の保持を確認済みにしない。
+
 ## 12. Recovery test
 
 recovery policyはdocumentだけで終わらせない。
@@ -283,9 +290,10 @@ project/runtimeが許す範囲で定期的に:
 2. agent/sandboxを意図的に停止する
 3. fresh agent/sandboxからrecoveryする
 4. Issue/Project/branch/PR/stack/children/validation/side-effect journalを再構成する
-5. durable ticketではpublished remote head / Draft PR / metadata / predecessor baseを検証する
-6. release branchではzero-diff例外またはfirst-difference後Draft release PRの存在を検証する
-7. duplicate mutationなしで続行できることを確認する
+5. durable ticketではpublished remote head / PR identity/state / linked Issue / metadata / predecessor baseを検証し、missing PRをrepairできることを確認する
+6. Ready ticket PRのautonomous landing、target release landing後のIssue close、safe branch cleanupがrecovery後も重複mutationなしでreconcileできることを確認する
+7. release branchではzero-diff例外またはfirst-difference後Draft release PRの存在を検証し、release PRがexplicit authorizationなしにlandingされないことを確認する
+8. duplicate mutationなしで続行できることを確認する
 
 chaos/recovery drillをintegration infrastructureの一部として採用できる。
 
@@ -295,11 +303,12 @@ recovered taskを「再開成功」とみなす条件:
 
 - canonical Issue/Project/PR/release/dependencyとの対応が確認済み
 - active durable ticket branchはmeaningful stateがcanonical remoteへpublish済みで、remote head identityが確認済み
-- active durable ticket branchにDraft PRが存在し、base/assignee/reviewer/labels等のmetadataが現状と整合
-- release branchはzero-diffならDraft release PR不要、first meaningful integrated difference後ならDraft release PRが存在しmetadataが整合
+- active ticketにPRと現状に合うDraft/Ready state、Issue/base/metadataが存在
+- Ready ticketはblockerがなければlanding済みで、Issue close・safe cleanupまで整合
+- release PRはzero-diff例外・Draft/Ready・明示authorization boundaryを遵守
 - stackならpredecessor identity / exact base snapshotが確認済み
 - workspaceが追跡可能なsnapshot/commitから再構成済み
-- current execution generation/lease/fencing tokenを一意に所有している
+- current fencing identityを一意に所有している
 - stale executionがintegration/external-write権限を持たない
 - active childrenがreconciled済み
 - external side effectsの不明状態がない、または明示的blocker化済み

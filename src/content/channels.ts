@@ -325,8 +325,9 @@ export function getChannelPreviewByCategory(): ReadonlyArray<{
   );
   return featuredCategories.map((category) => ({
     category,
-    channels: CHANNELS.filter(
-      (channel) => channel.category === category && channel.featured,
-    ).slice(0, PREVIEW_PER_CATEGORY_LIMIT),
+    channels: CHANNELS.filter((channel) => channel.category === category && channel.featured).slice(
+      0,
+      PREVIEW_PER_CATEGORY_LIMIT,
+    ),
   }));
 }

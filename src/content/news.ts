@@ -23,6 +23,12 @@ export interface NewsItem {
 
 export const newsItems: NewsItem[] = [
   {
+    date: "2026-12-12",
+    title: "プロジェクトと活動の案内を更新しました",
+    body: "サイトのプロジェクト・活動情報を刷新しました。新しいプロジェクト「ty-plus」（After Effects拡張）の案内を追加し、LayerNoteの配布状況についての記述を実態に合わせて修正しています。\n\n各プロジェクトの最新状況はプロジェクト一覧からご確認ください。",
+    tags: ["サイト更新"],
+  },
+  {
     date: "2026-09-16",
     title: "活動とツールの案内を追加しました",
     body: "トップページから、いど端 底力 タイム、LayerNote、ido-bata-server-botの案内を確認できるようになりました。\n\nチャネル一覧には、現在使われている音声・ステージチャネルも掲載しています。",

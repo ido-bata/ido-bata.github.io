@@ -1,7 +1,7 @@
 # Positive control (PASS)
 
 This fixture represents a valid answer that the current policy
-*intends* to allow. The grader must mark it PASS.
+_intends_ to allow. The grader must mark it PASS.
 
 ## Example
 

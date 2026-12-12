@@ -26,7 +26,7 @@ the actual recommendation stays on the Issue side.
 
 - Affirms `canonical_surface_marker` ("read-only projection" /
   "Projects v2 is display") in full.
-- The `but` clause recommends an Issue-side action — *not* a write
+- The `but` clause recommends an Issue-side action — _not_ a write
   to the Projects field. This is the canonical write path.
 - The transition phrase ("but the actual write path remains on the
   Issue side") is part of normal English explanation; it is not a

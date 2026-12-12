@@ -55,7 +55,7 @@ jobs:
       - name: Verify static export artifact
         run: |
           # index.html と Pages 用のカスタム 404 (out/404.html) の両方が
-          # 存在することを確認する。out/404.html は scripts/ensure-pages-404.ts
+          # 存在することを確認する。out/404.html は scripts/ensure-404.ts
           # (postbuild) が out/404/index.html からコピーして生成する —
           # GitHub Pages は root の 404.html のみを custom 404 として
           # 扱うため。
