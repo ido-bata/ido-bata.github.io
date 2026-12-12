@@ -1,0 +1,73 @@
+name: discord-stats
+
+# Discord サーバー統計 (メンバー数 / オンライン数) の週次自動更新。
+#
+# spec §6.2 の自動化境界を満たす工程:
+#   - 認証不要の公開 invite API だけを参照 (bot token 不使用)
+#   - 取得日を値とともに記録
+#   - fetch 失敗時もスクリプトは既存ファイルを変更せず exit 0 (ビルド・CI を壊さない)
+#   - 更新は reviewable な PR diff としてリポジトリに入る
+#
+# push は main / release-* のみ (ADR-0003)。scheduled 実行は直接 push
+# せず、durable ticket branch (#145) への push + PR で提示する。
+
+on:
+  schedule:
+    # 毎週月曜 03:00 UTC (= 月曜 12:00 JST)
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: discord-stats-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Refresh Discord server stats
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # scheduled 実行は default branch (main) で走るため、統計を乗せる
+          # train を明示指定する (PR diff が release train だけになるように)。
+          ref: release-0-5-0
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      # 失敗しても exit 0 で既存ファイルを保持する (spec §6.2 条件 3)。
+      - name: Fetch public invite counts
+        run: bun run stats:fetch
+
+      - name: Create or update stats PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: 145
+          base: release-0-5-0
+          title: "chore(stats): Discord サーバー統計の週次更新 (#145)"
+          body: |
+            自動更新 (scheduled workflow)。`bun run stats:fetch` が Discord 公開
+            invite API から取得した集計値 (メンバー数 / オンライン数 + 取得日)。
+
+            spec §6.2 の自動化境界に従い、認証不要の公開データのみ・個別メンバー
+            データは取得しない。差分は merge 前に review すること。
+
+            Refs #145, #128
+          commit-message: "chore(stats): refresh Discord server counts (scheduled)"
+          labels: |
+            type: chore
+          add-paths: |
+            src/content/discord-stats.json

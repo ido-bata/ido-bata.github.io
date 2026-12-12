@@ -4,6 +4,7 @@ import { cluster, container, grid, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { DiscordJoinButton } from "@/components/DiscordJoinButton";
 import { DISCORD_INVITE } from "@/lib/env";
+import { DISCORD_STATS, DISCORD_STATS_DATE } from "@/content/discord-stats";
 import {
   CHANNELS,
   CHANNEL_CATEGORIES,
@@ -149,6 +150,11 @@ export default function ChannelsPage() {
               <dt className={css({ color: "fg.muted" })}>取得日時</dt>
               <dd className={css({ color: "fg.DEFAULT", fontFamily: "mono", margin: 0 })}>
                 {CHANNEL_SNAPSHOT_DATE}
+              </dd>
+              <dt className={css({ color: "fg.muted" })}>メンバー</dt>
+              <dd className={css({ color: "fg.DEFAULT", margin: 0 })}>
+                約{DISCORD_STATS.memberCount}人（オンライン 約{DISCORD_STATS.onlineCount}人、
+                {DISCORD_STATS_DATE} 時点）
               </dd>
             </dl>
           </aside>
