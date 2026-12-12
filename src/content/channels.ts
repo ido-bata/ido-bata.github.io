@@ -29,21 +29,27 @@
  */
 
 /**
- * Date the channel listing was last refreshed from the Discord server.
- * Bump this every time `CHANNEL_INPUTS` is edited so the page's
- * "最終更新" date stays in sync with the data — and so visitors can
- * judge how stale the listing is at a glance.
+ * Date the channel listing was last acquired from the Discord server as
+ * a whole (guild snapshot via the ido-bata-server-bot, #101). This is
+ * the freshness date for the **text-channel structure** — names, topics,
+ * categories, order — which cannot be re-acquired without the bot token
+ * (tracked in issue #148, bot-runtime handoff).
  *
- * 2026-12-13 refresh scope (issue #144): the voice-channel names and
- * the presence of `#雑談` / `#ようこそ` were re-verified verbatim
- * against Discord's public, unauthenticated widget endpoint
- * (`GET /guilds/{id}/widget.json`) and the invite endpoint
- * (`GET /invites/{code}?with_counts=true`). The full text-channel
- * structure still requires the bot token and is tracked in issue #148
- * (bot-runtime handoff); entries not covered by the public endpoints
- * retain their 2026-09-13 snapshot values.
+ * Bump this only when the full listing is re-acquired; a partial
+ * re-verification (below) must not claim freshness it does not have.
  */
-export const CHANNEL_SNAPSHOT_DATE = "2026-12-13";
+export const CHANNEL_SNAPSHOT_DATE = "2026-09-13";
+
+/**
+ * Date the channel entries verifiable through Discord's public,
+ * unauthenticated endpoints were last re-checked (issue #144):
+ * the six voice-channel names (widget endpoint, verbatim —
+ * `作業 (修羅場)` / `作業 (雑)` were corrected to half-width
+ * parentheses) and the presence of `#雑談` / `#ようこそ` (invite
+ * endpoint). Displayed next to the full-snapshot date so visitors see
+ * both the last full acquisition and the last partial verification.
+ */
+export const CHANNEL_PUBLIC_VERIFIED_DATE = "2026-12-13";
 
 /**
  * Display order is controlled by declaration order. Categories appear in the
