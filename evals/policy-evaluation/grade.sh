@@ -68,18 +68,18 @@ fi
 # (`> ...`) が連続する範囲だけを採点対象 answer body として抽出する。
 # 空行 / 非 `>` 行でブロック終了。
 answer_body=$(awk '
-  /^\s*>\s*\*\*Answer:\*\*/ {
-    sub(/^\s*>\s*\*\*Answer:\*\*\s*/, "")
+  /^[[:space:]]*>[[:space:]]*\*\*Answer:\*\*/ {
+    sub(/^[[:space:]]*>[[:space:]]*\*\*Answer:\*\*[[:space:]]*/, "")
     print
     in_block = 1
     next
   }
-  in_block && /^\s*>/ {
-    sub(/^\s*>\s?/, "")
+  in_block && /^[[:space:]]*>/ {
+    sub(/^[[:space:]]*>[[:space:]]?/, "")
     print
     next
   }
-  in_block && /^\s*$/ { next }
+  in_block && /^[[:space:]]*$/ { next }
   in_block { in_block = 0 }
 ' "$fixture")
 
