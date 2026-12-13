@@ -57,6 +57,14 @@ jobs:
           RELEASE_SHA="$(git log --merges --fixed-strings --grep="release: ${TAG}" --format='%H' -n 1)"
 
           if [[ -z "$RELEASE_SHA" ]]; then
+            # Pre-merge PR runs legitimately have no merge commit yet: skip
+            # (ready=false) instead of failing. On main, a missing merge
+            # commit for a released version is a real misconfiguration.
+            if [[ "${GITHUB_EVENT_NAME}" == "pull_request" || "${GITHUB_REF}" != "refs/heads/main" ]]; then
+              echo "::notice::No merge commit for ${TAG} yet — this run is pre-merge (PR/dispatch stage). Release publication will happen on main after the release PR is merged."
+              echo "ready=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
             echo "::error::Could not find the merge commit for release: ${TAG}"
             exit 1
           fi
