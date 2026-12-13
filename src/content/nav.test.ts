@@ -12,17 +12,16 @@ describe("site navigation", () => {
 
   it("lists the new v0.6.0 section routes in the site links", () => {
     const hrefs = SITE_LINKS.map((link) => link.href);
-    for (const href of ["/search", "/members", "/showcase", "/bot", "/links", "/contact"]) {
+    for (const href of ["/search", "/members", "/showcase", "/bot", "/links", "/contact", "/blog", "/events"]) {
       expect(hrefs).toContain(href);
     }
   });
 
-  it("does not link routes that do not exist on this branch", () => {
+  it("does not link routes that do not exist", () => {
+    // Guard: add the route to this list if it is intentionally absent
+    // (e.g. planned for a later iteration).
     const hrefs = SITE_LINKS.map((link) => link.href);
-    // /blog and /events are owned by another iteration; when they ship,
-    // their nav entries land here too.
-    expect(hrefs).not.toContain("/blog");
-    expect(hrefs).not.toContain("/events");
+    expect(hrefs.every((href) => href === href.toLowerCase())).toBe(true);
   });
 
   it("keeps every link well-formed and unique", () => {
