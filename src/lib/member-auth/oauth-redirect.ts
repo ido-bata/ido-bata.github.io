@@ -20,6 +20,15 @@ export const BFF_SESSION_PATH = "/api/auth/session";
 export const BFF_CALLBACK_PATH = "/api/auth/callback/discord";
 export const RETURN_TO_PARAM = "return_to";
 
+/**
+ * Query parameter carrying the BFF's ONE-TIME login hand-off code
+ * (`mboot_…`, short-lived, consumed at the session endpoint). The BFF
+ * appends it to the sanitized `return_to` on callback success so the page
+ * can obtain its API token WITHOUT depending on third-party cookies
+ * (ADR-0004, amended: cross-site cookies are not load-bearing).
+ */
+export const LOGIN_CODE_PARAM = "login_code";
+
 /** Default post-login landing on this site. */
 export const DEFAULT_RETURN_TO = "/";
 

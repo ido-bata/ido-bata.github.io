@@ -3,6 +3,7 @@ import { css, cx } from "@/styled-system/css";
 import { container, grid, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { DiscordJoinButton } from "@/components/DiscordJoinButton";
+import { MemberArea } from "@/components/member/MemberArea";
 import { DISCORD_INVITE } from "@/lib/env";
 import { MEMBERS } from "@/content/members";
 import { MEMBER_OPT_IN_GUIDE_EN } from "@/content/i18n/members.en";
@@ -250,6 +251,13 @@ export default function MembersPageEn() {
           </ul>
         </section>
       )}
+
+      {/*
+        Member-only area (issue #33 / ADR-0004). English twin of the
+        Japanese page. INERT unless NEXT_PUBLIC_MEMBER_API_BASE is set at
+        build time — unset it renders nothing at all.
+      */}
+      <MemberArea locale="en" />
 
       {invite ? (
         <section className={cx(section({ variant: "prose" }))}>

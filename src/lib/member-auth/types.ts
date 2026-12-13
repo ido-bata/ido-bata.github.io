@@ -8,11 +8,18 @@
  * - The BFF session is an HttpOnly + Secure + SameSite=Lax cookie holding
  *   an opaque session ID; the short-lived access token stays in Workers KV.
  *   JavaScript on this site CANNOT read the cookie.
+ * - AMENDED (2026-12, issue #33 implementation): the site and BFF origins
+ *   are cross-site in production, and third-party cookies must not be
+ *   load-bearing (Safari ITP blocks them; Chrome 3PCD). The BFF additionally
+ *   hands the page a SHORT-LIVED opaque API token via the session endpoint,
+ *   used as `Authorization: Bearer …`. It carries no identity and no
+ *   Discord data, lives only minutes, is revoked with the session, and is
+ *   never placed inside a `MemberSessionView` (see `api-token.ts`).
  * - The site therefore works with a *view* of the BFF session: the BFF
  *   endpoint `GET /api/auth/session` returns a non-secret descriptor
  *   (opaque member id, display name, expiry) for a valid session and 401
- *   otherwise. Nothing here is a credential; tokens never cross the
- *   BFF/browser boundary by design.
+ *   otherwise. No Discord access token, no refresh token and no raw member
+ *   payload may ever cross the BFF/browser boundary (ADR-0004).
  */
 
 /**

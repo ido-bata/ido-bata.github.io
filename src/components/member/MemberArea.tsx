@@ -5,10 +5,11 @@
  *
  * ## Mounting point
  *
- * NOT mounted anywhere yet. The intended mounting point is a members-only
- * page, e.g. `src/app/(site)/members/page.tsx`. Because `renderMember` is a
- * function (not serializable across the RSC boundary), it must be supplied
- * from a client component — mount this from a `"use client"` section:
+ * Mounted on the members pages (`src/app/(site)/members/page.tsx`,
+ * `src/app/(en)/en/members/page.tsx`). `renderMember` is a function (not
+ * serializable across the RSC boundary), so a server component mounts this
+ * WITHOUT it and the built-in default renderer displays the BFF payload;
+ * a custom renderer must be supplied from a `"use client"` section:
  *
  * ```tsx
  * // src/app/(site)/members/MembersClient.tsx  ("use client")
@@ -41,7 +42,8 @@
 
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 
-import { css } from "@/styled-system/css";
+import { css, cx } from "@/styled-system/css";
+import { stack } from "@/styles/recipes";
 
 import {
   MEMBER_API_BASE,
@@ -55,22 +57,74 @@ import {
 export type MemberAreaProps = {
   /**
    * BFF-relative path (starting with `/`) that serves the member-only
-   * JSON payload, e.g. `"/api/members/content"`.
+   * JSON payload. Defaults to the contract path `"/api/members/content"`.
+   * Override only when a second member endpoint exists; the default keeps
+   * the members pages' static export free of any BFF-path string.
    */
-  contentPath: string;
+  contentPath?: string;
   /**
    * Renders the member-only payload. Invoked ONLY with data fetched from
-   * the BFF while an active session existed — never with fixture data,
-   * never without a session.
+   * the BFF while an active session existed — never with fixture data
+   * from the build, never without a session. Optional: without it the
+   * built-in default renderer (`DefaultMemberContent`) renders the
+   * payload, which is currently the BFF's clearly-marked fixture.
    */
-  renderMember: (data: unknown) => ReactNode;
-  /** Label for the sign-in prompt (BFF login via Discord OAuth). */
+  renderMember?: (data: unknown) => ReactNode;
+  /**
+   * UI language for the built-in labels. Defaults to Japanese (site
+   * default). Kept INSIDE the client component on purpose: member-UI
+   * strings must never cross the RSC boundary as props, or they would be
+   * serialized into the static export's flight payload even while the
+   * area is inert.
+   */
+  locale?: "ja" | "en";
+  /** Overrides the built-in sign-in prompt label (rarely needed). */
   loginLabel?: string;
-  /** Label for the sign-out button. */
+  /** Overrides the built-in sign-out label (rarely needed). */
   logoutLabel?: string;
 };
 
+/** Built-in member-UI strings, per locale. Never serialized via props. */
+const MEMBER_AREA_LABELS = {
+  ja: {
+    signIn: "メンバーとしてサインイン",
+    signOut: "サインアウト",
+    memberOnly: "このコンテンツはメンバー限定です。",
+    fetchFailed: "メンバー限定コンテンツの取得に失敗しました。時間をおいて再試行してください。",
+  },
+  en: {
+    signIn: "Sign in as a member",
+    signOut: "Sign out",
+    memberOnly: "This content is for members only.",
+    fetchFailed: "Failed to load member-only content. Please try again later.",
+  },
+} as const;
+
 type AreaStatus = "checking" | "signedIn" | "signedOut";
+
+/**
+ * Built-in renderer for the BFF payload. The real member-only content is
+ * undecided (issue #33); today the BFF returns the clearly-marked contract
+ * fixture (`{ fixture: true, notice, content: { title, body } }`), and this
+ * renderer displays it defensively — unknown shapes never crash the page.
+ */
+function DefaultMemberContent({ data }: { data: unknown }) {
+  const payload = (typeof data === "object" && data !== null ? data : {}) as {
+    title?: unknown;
+    body?: unknown;
+    notice?: unknown;
+  };
+  const title = typeof payload.title === "string" ? payload.title : null;
+  const body = typeof payload.body === "string" ? payload.body : null;
+  const notice = typeof payload.notice === "string" ? payload.notice : null;
+  return (
+    <section className={cx(stack({ gap: 2 }))}>
+      {title ? <h2 className={css({ fontSize: "lg", fontWeight: "bold" })}>{title}</h2> : null}
+      {body ? <p className={css({ fontSize: "sm", color: "fg.muted" })}>{body}</p> : null}
+      {notice ? <p className={NOTE_STYLE}>{notice}</p> : null}
+    </section>
+  );
+}
 
 const NOTE_STYLE = css({
   fontSize: "sm",
@@ -88,12 +142,19 @@ const WRAPPER_STYLE = css({
  * confirms a valid session; renders nothing (null) before that check
  * completes — including the entire prerendered static HTML.
  */
+/** The BFF's member-content endpoint (contract path; see server/src/member/app.ts). */
+export const DEFAULT_MEMBER_CONTENT_PATH = "/api/members/content";
+
 export function MemberArea({
-  contentPath,
+  contentPath = DEFAULT_MEMBER_CONTENT_PATH,
   renderMember,
-  loginLabel = "メンバーとしてサインイン",
-  logoutLabel = "サインアウト",
+  locale = "ja",
+  loginLabel,
+  logoutLabel,
 }: MemberAreaProps) {
+  const labels = MEMBER_AREA_LABELS[locale];
+  const signInLabel = loginLabel ?? labels.signIn;
+  const signOutLabel = logoutLabel ?? labels.signOut;
   const apiBase = MEMBER_API_BASE;
 
   const [status, setStatus] = useState<AreaStatus>("checking");
@@ -178,26 +239,31 @@ export function MemberArea({
   if (status === "signedOut") {
     return (
       <div className={WRAPPER_STYLE}>
-        <p className={NOTE_STYLE}>このコンテンツはメンバー限定です。</p>
+        <p className={NOTE_STYLE}>{labels.memberOnly}</p>
         <button type="button" className={css({ cursor: "pointer" })} onClick={handleLogin}>
-          {loginLabel}
+          {signInLabel}
         </button>
       </div>
     );
   }
 
-  const memberData = content === undefined ? null : renderMember(content);
+  const memberData =
+    content === undefined ? null : renderMember ? (
+      renderMember(content)
+    ) : (
+      <DefaultMemberContent data={content} />
+    );
 
   return (
     <div className={WRAPPER_STYLE}>
       {memberData}
       {contentFailed ? (
         <p className={NOTE_STYLE} role="status">
-          メンバー限定コンテンツの取得に失敗しました。時間をおいて再試行してください。
+          {labels.fetchFailed}
         </p>
       ) : null}
       <button type="button" className={css({ cursor: "pointer" })} onClick={handleLogout}>
-        {logoutLabel}
+        {signOutLabel}
       </button>
     </div>
   );
