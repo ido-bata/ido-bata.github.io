@@ -1,82 +1,17 @@
 import type { Metadata } from "next";
 import { css, cx } from "@/styled-system/css";
-import { container, section, stack, surface } from "@/styles/recipes";
+import { container, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
-import { getEventsSortedByDateDesc, type EventRecord } from "@/content/events";
-import { formatJapaneseDate } from "@/lib/date";
+import { EventCard } from "@/components/EventCard";
+import { getEventsSortedByDateDesc } from "@/content/events";
+import { japanesePageAlternates } from "@/lib/i18n";
 
 export const metadata: Metadata = {
+  alternates: japanesePageAlternates("/events"),
   title: "イベント",
   description:
     "ido-bata で開催した勉強会・LT会などの記録。スライドや録画のリンクとあわせて掲載します。",
 };
-
-const tagStyle = css({
-  display: "inline-flex",
-  alignItems: "center",
-  bg: "bg.muted",
-  color: "fg.muted",
-  borderRadius: "full",
-  paddingInline: "3",
-  paddingBlock: "1",
-  fontSize: "xs",
-  fontWeight: "medium",
-});
-
-function EventCard({ event }: { event: EventRecord }) {
-  return (
-    <article
-      className={cx(
-        surface({ elevation: "flat" }),
-        css({
-          padding: { base: "5", md: "6" },
-          display: "flex",
-          flexDirection: "column",
-          gap: "2",
-        }),
-      )}
-    >
-      <time
-        dateTime={event.date}
-        className={css({ color: "fg.subtle", fontFamily: "mono", fontSize: "sm" })}
-      >
-        {formatJapaneseDate(event.date)}
-      </time>
-      <h2
-        className={css({
-          margin: 0,
-          fontSize: { base: "xl", md: "2xl" },
-          fontWeight: "semibold",
-          lineHeight: "tight",
-        })}
-      >
-        {event.title}
-      </h2>
-      <p className={css({ margin: 0, fontSize: "md", color: "fg.muted", lineHeight: "relaxed" })}>
-        {event.summary}
-      </p>
-      {event.tags && event.tags.length > 0 ? (
-        <ul
-          aria-label="話題タグ"
-          className={css({
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "2",
-            margin: 0,
-            padding: 0,
-            listStyleType: "none",
-          })}
-        >
-          {event.tags.map((tag) => (
-            <li key={tag} className={tagStyle}>
-              {tag}
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </article>
-  );
-}
 
 export default function EventsPage() {
   const events = getEventsSortedByDateDesc();

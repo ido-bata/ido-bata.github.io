@@ -56,7 +56,7 @@ describe("public routes (sitemap source of truth, Issue #26)", () => {
     expect(home?.changeFrequency).toBe("weekly");
   });
 
-  it("carries the post date as lastModified for blog posts only", () => {
+  it("carries the record date as lastModified for blog posts and events", () => {
     const entries = buildSitemapEntries();
 
     const post = entries.find((entry) => entry.url.includes("/blog/2026-12-12-v0-5-0-release/"));

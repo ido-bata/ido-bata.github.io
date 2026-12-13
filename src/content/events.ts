@@ -12,11 +12,11 @@
  * No real event has been held/logged yet, so the list ships empty and
  * `/events` renders an honest empty state. Do NOT fabricate entries.
  *
- * NOTE: the `/events/<slug>/` detail route is intentionally absent for now.
- * Next.js 16 with `output: "export"` requires `generateStaticParams()` to
- * return at least one route, so the detail page must be added together with
- * the first real event record (copy the shape of
- * `src/app/projects/[slug]/page.tsx`: `generateStaticParams` + `dynamicParams = false`).
+ * The `/events/<slug>/` detail route exists at
+ * `src/app/(site)/events/[slug]/page.tsx` (`generateStaticParams` +
+ * `dynamicParams = false`), so a static export with zero events builds
+ * cleanly (no prerendered detail pages) and the first real event record
+ * only needs a new entry appended here.
  */
 export interface EventRecord {
   slug: string;
