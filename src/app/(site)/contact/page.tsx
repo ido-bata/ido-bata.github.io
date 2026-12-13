@@ -3,10 +3,14 @@ import { css, cx } from "@/styled-system/css";
 import { container, grid, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { DiscordIcon } from "@/components/ui/DiscordIcon";
-import { DISCORD_INVITE } from "@/lib/env";
-import { CONTACT_CHANNELS, CONTACT_FORM_STUB } from "@/content/contact";
+import { DISCORD_INVITE, CONTACT_FORM_ENDPOINT } from "@/lib/env";
+import { CONTACT_CHANNELS, CONTACT_FORM } from "@/content/contact";
+import { ContactForm } from "./ContactForm";
+import { ContactFormFallback } from "./ContactFormFallback";
+import { japanesePageAlternates } from "@/lib/i18n";
 
 export const metadata: Metadata = {
+  alternates: japanesePageAlternates("/contact"),
   title: "お問い合わせ",
   description:
     "ido-bata コミュニティへのお問い合わせ。Discord サーバが基本の窓口です。サイトやプロジェクトに関する不具合は GitHub Issues でも受け付けています。",
@@ -17,17 +21,23 @@ export const metadata: Metadata = {
  *
  * Static-safe boundary (spec `docs/spec/site-expansion-0-6-0.md` §B2,
  * issue #43): the Discord server is the primary channel; public GitHub
- * Issues cover site / project feedback. The form below is a
- * NON-SUBMITTING stub — it exists so that activating an external form
- * service (account / registration approval pending on the operations
- * side, see `src/content/contact.ts`) is a data change, not a redesign.
- * The honeypot input is wired per CONTACT_FORM_STUB but the submit
- * button stays disabled until a real endpoint exists.
+ * Issues cover site / project feedback.
+ *
+ * The form section has two build-time modes (see `docs/contact-form.md`):
+ *
+ *   - ENDPOINT mode: `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT` is configured,
+ *     so `ContactForm` (client component) posts to the external form
+ *     service with honeypot + timing spam checks.
+ *   - NO-ENDPOINT mode (default): the env var is unset, so we render
+ *     `ContactFormFallback` — an honest pointer to Discord / GitHub
+ *     Issues. No form, no fetch, no third-party call. Activating the
+ *     form is purely a deployment-env change, never a code change.
  *
  * Refs: issue #43.
  */
 export default function ContactPage() {
   const invite = DISCORD_INVITE;
+  const endpoint = CONTACT_FORM_ENDPOINT;
 
   return (
     <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
@@ -200,146 +210,19 @@ export default function ContactPage() {
       </section>
 
       <section aria-labelledby="contact-form-heading" className={cx(section({ variant: "flow" }))}>
-        <form
-          className={cx(
-            stack({ gap: 4 }),
-            css({
-              bg: "bg.subtle",
-              borderRadius: "lg",
-              padding: { base: "5", md: "6" },
-              maxWidth: "640px",
-            }),
-          )}
+        <h2
+          id="contact-form-heading"
+          className={css({ fontSize: "lg", fontWeight: "bold", color: "fg.DEFAULT" })}
         >
-          <h2
-            id="contact-form-heading"
-            className={css({ fontSize: "lg", fontWeight: "bold", color: "fg.DEFAULT" })}
-          >
-            {CONTACT_FORM_STUB.title}
-          </h2>
-          <p
-            role="status"
-            className={css({ fontSize: "sm", color: "fg.muted", lineHeight: "relaxed", margin: 0 })}
-          >
-            {CONTACT_FORM_STUB.statusNote}
-          </p>
-
-          {CONTACT_FORM_STUB.fields.map((field) => (
-            <div key={field.id} className={cx(stack({ gap: 1 }))}>
-              <label
-                htmlFor={field.id}
-                className={css({ fontSize: "sm", fontWeight: "medium", color: "fg.DEFAULT" })}
-              >
-                {field.label}
-              </label>
-              {field.type === "textarea" ? (
-                <textarea
-                  id={field.id}
-                  name={field.name}
-                  required={field.required}
-                  disabled
-                  rows={5}
-                  className={css({
-                    width: "100%",
-                    padding: "3",
-                    fontSize: "md",
-                    color: "fg.DEFAULT",
-                    bg: "bg.canvas",
-                    border: "1px solid",
-                    borderColor: "border",
-                    borderRadius: "md",
-                    opacity: 0.7,
-                  })}
-                />
-              ) : (
-                <input
-                  id={field.id}
-                  name={field.name}
-                  type={field.type}
-                  required={field.required}
-                  disabled
-                  className={css({
-                    width: "100%",
-                    height: "10",
-                    paddingX: "3",
-                    fontSize: "md",
-                    color: "fg.DEFAULT",
-                    bg: "bg.canvas",
-                    border: "1px solid",
-                    borderColor: "border",
-                    borderRadius: "md",
-                    opacity: 0.7,
-                  })}
-                />
-              )}
-            </div>
-          ))}
-
-          {/* Honeypot: hidden from users and assistive tech, bots fill it. */}
-          <div
-            aria-hidden="true"
-            className={css({
-              position: "absolute",
-              width: "1px",
-              height: "1px",
-              overflow: "hidden",
-              clipPath: "inset(50%)",
-              whiteSpace: "nowrap",
-            })}
-          >
-            <label htmlFor={CONTACT_FORM_STUB.honeypot.name}>
-              {CONTACT_FORM_STUB.honeypot.label}
-            </label>
-            <input
-              id={CONTACT_FORM_STUB.honeypot.name}
-              name={CONTACT_FORM_STUB.honeypot.name}
-              type="text"
-              tabIndex={-1}
-              autoComplete="off"
-            />
+          {CONTACT_FORM.title}
+        </h2>
+        {endpoint ? (
+          <div className={css({ maxWidth: "640px" })}>
+            <ContactForm endpoint={endpoint} />
           </div>
-
-          <button
-            type="submit"
-            disabled
-            aria-disabled="true"
-            className={css({
-              alignSelf: "flex-start",
-              display: "inline-flex",
-              alignItems: "center",
-              height: "10",
-              paddingX: "4",
-              fontSize: "sm",
-              fontWeight: "medium",
-              borderRadius: "full",
-              bg: "bg.muted",
-              color: "fg.subtle",
-              border: "1px solid",
-              borderColor: "transparent",
-              cursor: "not-allowed",
-            })}
-          >
-            {CONTACT_FORM_STUB.submitLabel}
-          </button>
-
-          <p
-            className={css({ fontSize: "sm", color: "fg.muted", lineHeight: "relaxed", margin: 0 })}
-          >
-            送信内容のお取り扱いについては
-            <a
-              href={CONTACT_FORM_STUB.privacy.href}
-              className={css({
-                color: "fg.DEFAULT",
-                textDecoration: "underline",
-                textDecorationColor: "border",
-                _hover: { color: "accent.DEFAULT" },
-              })}
-            >
-              {CONTACT_FORM_STUB.privacy.label}
-            </a>
-            をご確認ください。
-          </p>
-        </form>
+        ) : (
+          <ContactFormFallback discordHref={invite} />
+        )}
       </section>
     </main>
   );

@@ -18,6 +18,9 @@ cd ido-bata.github.io
 bun install
 ```
 
+公開環境変数（`NEXT_PUBLIC_*`）の契約は `.env.example` のコメントを参照。
+お問い合わせフォームの送信先設定は [`docs/contact-form.md`](./contact-form.md)。
+
 ## よく使うコマンド
 
 | コマンド                   | 用途                                         |
