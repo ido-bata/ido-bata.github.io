@@ -125,6 +125,16 @@ bun run dev   # 数秒起動して停止
 - ESLint は静的解析と import 規則
 - `bun run format` を commit 前に一度通す
 
+## 画像の最適化 (Issue #58)
+
+`public/` 配下のラスタ画像は `bun scripts/optimize-images.ts` で最適化する
+(JPEG は mozjpeg q85、PNG / WebP は可逆。SHA-256 状態ファイルにより冪等)。
+
+`bun run build` の prebuild は `--check` モードで走り、未最適化の画像が
+あると build を失敗させる。画像を追加・更新したら commit 前に optimizer を
+実行し、`public/` の画像と `scripts/optimize-images.state.json` をセットで
+コミットすること。
+
 ## 新規依存の追加
 
 1. 必要性・最終更新・メンテナ・ライセンス・脆弱性を確認
