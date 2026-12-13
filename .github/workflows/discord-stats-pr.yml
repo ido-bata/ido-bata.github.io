@@ -1,0 +1,165 @@
+# Discord サーバ統計の PR 経路更新 (issues #42 / #157, spec §C)。
+#
+# ⛔ 設計決定 (2026-12-13, #157):
+# - scheduled trigger は**復活させない**。.github/workflows/discord-stats.yml.disabled
+#   (weekly cron + train への direct push) は GITHUB_TOKEN push が push workflow
+#   を起動しないため「required CI 再実行」の説明が成立せず、freeze 中の候補
+#   SHA 自動変更の保護もない。恒久自動化は #157 を open のまま後続にする。
+# - 本 workflow は **workflow_dispatch のみ** を持ち、実行しても train に
+#   direct push しない。代わりに `stats-refresh-*` branch へ commit し、
+#   train への PR を作成する (reviewable ticket/PR 経路)。
+# - 安全性:
+#   - active な `release-*` train が無い場合は no-op で終了
+#     (main は protected であり automation は更新しない)
+#   - train の release PR に `release-freeze` ラベルが付いている場合
+#     (docs/release.md の freeze 可視化契約) は更新を skip する
+#     (freeze 保護)
+#   - fetch 失敗 / 値不変時は PR を作らず終了 (既存ファイル保持は
+#     scripts/fetch-discord-stats.ts の契約どおり)
+#   - secret は一切使わない (bot token 不使用。公開 invite API のみ)
+# - 既知の制限: GITHUB_TOKEN で作成した PR は GitHub の仕様上、後続の
+#   workflow (ci.yml) を起動しない。その場合 PR 上で required CI は
+#   手動実行 (`workflow_dispatch` / empty commit) が必要である。後続の
+#   workflow 起動まで自動化したい場合は PAT を secrets.STATS_BOT_TOKEN
+#   として登録する (登録は samuido の承認事項)。本 workflow は PAT が
+#   あればそれを使い、無ければ GITHUB_TOKEN + warning で続行する。
+#
+# 統計の値そのものの更新は常にこの PR 経路か手動 `bun run stats:fetch`
+# → ticket PR のいずれかで行う (spec §6.2 automation boundary)。
+
+name: discord-stats-pr
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: discord-stats-pr
+  cancel-in-progress: false
+
+jobs:
+  open-refresh-pr:
+    name: Open a PR with refreshed Discord stats
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Resolve active train and freeze state
+        id: train
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          # 最大 SemVer の release-* branch を active train とする。
+          TRAIN="$(git ls-remote --heads "$REPO_URL" 'release-*' \
+            | awk '{print $2}' | sed 's|refs/heads/||' \
+            | sort -V | tail -1)"
+          if [[ -z "$TRAIN" ]]; then
+            echo "::notice::active な release-* train が存在しません。統計の更新は次の train 切り出し後に行います。"
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # freeze 保護: train の release PR に release-freeze ラベルが
+          # 付いていれば更新しない (freeze 期間中は bug fix のみ可)。
+          if gh pr list --repo "$GITHUB_REPOSITORY" \
+              --head "$TRAIN" --state open \
+              --label release-freeze --json number --jq 'length' | grep -q '^1$'; then
+            echo "::notice::train $TRAIN は freeze 期間中 (release-freeze ラベル付き release PR あり) です。統計の自動 PR を skip しました。"
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          echo "found=true" >> "$GITHUB_OUTPUT"
+          echo "train=$TRAIN" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout active train
+        if: steps.train.outputs.found == 'true'
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.train.outputs.train }}
+          fetch-depth: 0
+
+      - name: Setup Bun
+        if: steps.train.outputs.found == 'true'
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - name: Install dependencies
+        if: steps.train.outputs.found == 'true'
+        run: bun install --frozen-lockfile
+
+      # 失敗しても既存ファイルを保持して exit 0 (spec §6.2 条件 3)。
+      - name: Fetch public invite counts
+        if: steps.train.outputs.found == 'true'
+        run: bun run stats:fetch
+        env:
+          DISCORD_STATS_INVITE_URL: ${{ vars.NEXT_PUBLIC_DISCORD_INVITE }}
+
+      - name: Detect changes
+        if: steps.train.outputs.found == 'true'
+        id: diff
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- src/content/discord-stats.json; then
+            echo "::notice::統計の値は変化しませんでした。PR は作成しません。"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit refreshed stats
+        if: steps.train.outputs.found == 'true' && steps.diff.outputs.changed == 'true'
+        id: commit
+        run: |
+          set -euo pipefail
+          VALUES="$(python3 -c "import json; d=json.load(open('src/content/discord-stats.json')); print(f\"member {d['memberCount']} / online {d['onlineCount']}\")")"
+          BRANCH="stats-refresh-$(date -u +%Y%m%d-%H%M%S)"
+          git config user.name "ido-bata stats bot"
+          git config user.email "stats@ido-bata.invalid"
+          git checkout -b "$BRANCH"
+          git add src/content/discord-stats.json
+          git commit -m "chore(stats): refresh Discord server counts ($VALUES)
+
+          Manual dispatch of discord-stats-pr.yml. Fetched from the
+          public, unauthenticated invite API (spec §6.2 automation
+          boundary; no bot token, aggregate counts only, acquisition
+          date recorded beside the values). Refs #42 #157."
+          git push origin "$BRANCH"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          echo "values=$VALUES" >> "$GITHUB_OUTPUT"
+
+      - name: Open PR to the active train
+        if: steps.train.outputs.found == 'true' && steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.STATS_BOT_TOKEN || github.token }}
+          STATS_BOT_TOKEN: ${{ secrets.STATS_BOT_TOKEN }}
+          BRANCH: ${{ steps.commit.outputs.branch }}
+          TRAIN: ${{ steps.train.outputs.train }}
+          VALUES: ${{ steps.commit.outputs.values }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$STATS_BOT_TOKEN" ]]; then
+            echo "::warning::secrets.STATS_BOT_TOKEN が未設定のため GITHUB_TOKEN で PR を作成します。GitHub の仕様上、この PR では ci.yml が自動起動しません。required checks は手動実行してください (恒久対応は #157)。"
+          fi
+          printf '%s\n' \
+            "自動取得 (workflow_dispatch) による Discord サーバ統計の更新です。" \
+            "" \
+            "- 取得経路: 公開・認証不要の invite API (bot token 不使用、集計値のみ)" \
+            "- 取得日時: \`src/content/discord-stats.json\` の \`fetchedAt\` を参照" \
+            "- 対象 train: \`$TRAIN\`" \
+            "" \
+            "Refs #42, #157." > /tmp/stats-pr-body.md
+          gh pr create \
+            --repo "$GITHUB_REPOSITORY" \
+            --base "$TRAIN" \
+            --head "$BRANCH" \
+            --title "chore(stats): refresh Discord server counts ($VALUES)" \
+            --body-file /tmp/stats-pr-body.md
