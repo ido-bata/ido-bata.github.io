@@ -13,8 +13,10 @@ export default defineConfig({
     environment: "happy-dom",
     globals: false,
     setupFiles: ["./tests/unit/web-storage-globals.ts"],
-    include: ["src/**/*.{test,spec}.{ts,tsx}"],
+    include: ["src/**/*.{test,spec}.{ts,tsx}", "server/**/*.test.ts"],
     exclude: ["node_modules/**", ".next/**", "out/**", "tests/e2e/**"],
+    // server/ tests are pure Node (Hono app.request(), no DOM).
+    environmentMatchGlobs: [["server/**", "node"]],
     css: false,
   },
 });
