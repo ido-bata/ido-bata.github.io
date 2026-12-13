@@ -47,35 +47,33 @@ jobs:
             exit 1
           fi
 
-          if ! grep -Fq "## [${VERSION}] - " docs/CHANGELOG.md; then
-            echo "CHANGELOG has no finalized section for ${TAG}; publication is not ready yet."
-            echo "::notice::Release publication skipped (no-op): docs/CHANGELOG.md has no finalized section for ${TAG}. This job will succeed without creating a release."
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
+          if [[ "${GITHUB_EVENT_NAME}" == "pull_request" || "${GITHUB_REF}" != "refs/heads/main" ]]; then
+            # PR / pre-merge stage: the release merge commit does not exist
+            # yet, so the real tag target cannot be resolved. Validate the
+            # candidate release metadata against the PR head SHA instead:
+            # the CHANGELOG section check and the release-notes extraction
+            # below must both pass here, so a broken release candidate fails
+            # the PR check before merge. Publication itself only runs on main
+            # after the release PR is merged (see the publish step condition).
+            RELEASE_SHA="$(git rev-parse HEAD)"
+            echo "::notice::Validating release candidate ${TAG} at pre-merge SHA ${RELEASE_SHA}; publication runs on main after the release PR is merged."
+          else
+            # Post-merge stage (push to main): resolve the real tag target
+            # from the release merge commit. A missing merge commit for a
+            # released version here is a real misconfiguration and must fail.
+            RELEASE_SHA="$(git log --merges --fixed-strings --grep="release: ${TAG}" --format='%H' -n 1)"
 
-          RELEASE_SHA="$(git log --merges --fixed-strings --grep="release: ${TAG}" --format='%H' -n 1)"
-
-          if [[ -z "$RELEASE_SHA" ]]; then
-            # Pre-merge PR runs legitimately have no merge commit yet: skip
-            # (ready=false) instead of failing. On main, a missing merge
-            # commit for a released version is a real misconfiguration.
-            if [[ "${GITHUB_EVENT_NAME}" == "pull_request" || "${GITHUB_REF}" != "refs/heads/main" ]]; then
-              echo "::notice::No merge commit for ${TAG} yet — this run is pre-merge (PR/dispatch stage). Release publication will happen on main after the release PR is merged."
-              echo "ready=false" >> "$GITHUB_OUTPUT"
-              exit 0
+            if [[ -z "$RELEASE_SHA" ]]; then
+              echo "::error::Could not find the merge commit for release: ${TAG}"
+              exit 1
             fi
-            echo "::error::Could not find the merge commit for release: ${TAG}"
-            exit 1
           fi
 
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "release_sha=${RELEASE_SHA}" >> "$GITHUB_OUTPUT"
-          echo "ready=true" >> "$GITHUB_OUTPUT"
 
       - name: Extract CHANGELOG release notes
-        if: steps.metadata.outputs.ready == 'true'
         env:
           VERSION: ${{ steps.metadata.outputs.version }}
         shell: bash
@@ -100,7 +98,7 @@ jobs:
           PY
 
       - name: Publish tag and GitHub Release
-        if: steps.metadata.outputs.ready == 'true' && github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.metadata.outputs.tag }}
