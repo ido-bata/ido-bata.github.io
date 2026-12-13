@@ -172,8 +172,7 @@ export const CONTACT_FORM: ContactFormCopy = {
   },
   honeypotLabel: "入力しないでください",
   messages: {
-    idle:
-      "フォームからも送信できますが、確実なのは上記の Discord サーバと GitHub Issues です。",
+    idle: "フォームからも送信できますが、確実なのは上記の Discord サーバと GitHub Issues です。",
     success: "送信を受け付けました。返信をお待ちください。",
     error:
       "送信に失敗しました。時間をおいて再度お試しください。緊急の場合は Discord サーバをご利用ください。",
@@ -194,7 +193,8 @@ export const CONTACT_FORM: ContactFormCopy = {
     discordCta: "Discord サーバに参加",
     discordPending: "招待リンクは準備中です。",
     issuesTitle: "GitHub Issues",
-    issuesDescription: "サイトやプロジェクトの不具合・改善提案は、公開の場で Issue として共有できます。",
+    issuesDescription:
+      "サイトやプロジェクトの不具合・改善提案は、公開の場で Issue として共有できます。",
     issuesCta: "Issues を開く",
   },
 };

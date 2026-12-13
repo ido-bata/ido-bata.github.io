@@ -15,15 +15,26 @@ export const dynamicParams = false;
  *
  * Page 1 deliberately has no `/blog/page/1` copy — `/blog/` is the
  * canonical first page (`src/app/(site)/blog/page.tsx`), so this route
- * only emits params from 2 upward. With the current two seeded posts
- * `totalPages` is 1 and the array is empty: Next.js then writes no
- * `out/blog/page/*` files at all (and `dynamicParams = false` 404s any
- * direct hit on `/blog/page/<n>/`).
+ * only emits params from 2 upward.
+ *
+ * `output: "export"` requires a dynamic route to prerender at least one
+ * param, even when no pagination pages exist (the
+ * "returned an empty array from generateStaticParams()" build error is
+ * NOT PPR-gated in 16.3.5). When `totalPages < 2` we therefore emit a
+ * sentinel param that falls through the integer guard below into
+ * `notFound()` — the route exports a client-rendered 404 shell at
+ * `/blog/page/empty/` (hydrates to the not-found UI; blank without JS,
+ * which is the accepted static-export trade-off) and no real
+ * pagination URL is affected.
  */
 export function generateStaticParams() {
   const { totalPages } = paginatePosts(getPublishedPosts(), 1, POSTS_PER_PAGE);
 
-  return Array.from({ length: Math.max(0, totalPages - 1) }, (_, index) => ({
+  if (totalPages < 2) {
+    return [{ page: "empty" }];
+  }
+
+  return Array.from({ length: totalPages - 1 }, (_, index) => ({
     page: String(index + 2),
   }));
 }

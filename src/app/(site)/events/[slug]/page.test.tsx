@@ -19,8 +19,7 @@ vi.mock("@/content/events", async (importOriginal) => {
     ...actual,
     EVENTS: state.events,
     getEventBySlug: (slug: string) => state.events.find((event) => event.slug === slug),
-    getEventsSortedByDateDesc: () =>
-      [...state.events].sort((a, b) => b.date.localeCompare(a.date)),
+    getEventsSortedByDateDesc: () => [...state.events].sort((a, b) => b.date.localeCompare(a.date)),
   };
 });
 
@@ -67,9 +66,7 @@ describe("Event detail page (Issue #32)", () => {
       expect(withoutMaterials).toBeTruthy();
 
       render(await EventPage({ params: Promise.resolve({ slug: withoutMaterials!.slug }) }));
-      expect(
-        screen.getByText("このイベントの資料・録画はまだ公開されていません。"),
-      ).toBeTruthy();
+      expect(screen.getByText("このイベントの資料・録画はまだ公開されていません。")).toBeTruthy();
     });
 
     it("derives metadata title / description from the record", async () => {
@@ -88,8 +85,8 @@ describe("Event detail page (Issue #32)", () => {
       state.events.length = 0;
     });
 
-    it("generates zero static routes, so the export builds with an empty registry", () => {
-      expect(generateStaticParams()).toEqual([]);
+    it("emits the notFound() sentinel param — output:export requires >=1 static route", () => {
+      expect(generateStaticParams()).toEqual([{ slug: "empty" }]);
     });
 
     it("404s for any slug via notFound()", async () => {

@@ -22,11 +22,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { ContactForm } from "./ContactForm";
 import { ContactFormFallback } from "./ContactFormFallback";
-import {
-  CONTACT_FORM,
-  CONTACT_FORM_FIELDS,
-  CONTACT_FORM_HONEYPOT_NAME,
-} from "@/content/contact";
+import { CONTACT_FORM, CONTACT_FORM_FIELDS, CONTACT_FORM_HONEYPOT_NAME } from "@/content/contact";
 
 const ENDPOINT = "https://formspree.io/f/test-form-id";
 
@@ -119,7 +115,9 @@ describe("ContactForm — spam resistance", () => {
     expect(fetchMock).not.toHaveBeenCalled();
     expect(screen.getByRole("status").textContent).toContain(CONTACT_FORM.messages.success);
     // Inputs are cleared so a bot cannot replay the same values.
-    expect((screen.getByLabelText(CONTACT_FORM.fieldLabels.name) as HTMLInputElement).value).toBe("");
+    expect((screen.getByLabelText(CONTACT_FORM.fieldLabels.name) as HTMLInputElement).value).toBe(
+      "",
+    );
   });
 
   it("silently drops an immediate (bot-speed) submission when the default timing threshold applies", () => {
@@ -231,14 +229,10 @@ describe("ContactFormFallback (no-endpoint mode)", () => {
   it("renders the always-working channels and no form", () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
-    const { container } = render(
-      <ContactFormFallback discordHref="https://discord.gg/example" />,
-    );
+    const { container } = render(<ContactFormFallback discordHref="https://discord.gg/example" />);
 
     expect(container.querySelector("form")).toBeNull();
-    expect(screen.getByRole("status").textContent).toContain(
-      CONTACT_FORM.fallback.note,
-    );
+    expect(screen.getByRole("status").textContent).toContain(CONTACT_FORM.fallback.note);
     const discordLink = screen.getByRole("link", { name: "Discord サーバに参加" });
     expect(discordLink.getAttribute("href")).toBe("https://discord.gg/example");
     const issuesLink = screen.getByRole("link", { name: "Issues を開く" });

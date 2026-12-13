@@ -13,7 +13,18 @@ type EventPageProps = {
 
 export const dynamicParams = false;
 
+/**
+ * `output: "export"` requires a dynamic route to prerender at least one
+ * param even when the registry is empty (the
+ * "returned an empty array from generateStaticParams()" build error is
+ * NOT PPR-gated in 16.3.5). With no events we emit a sentinel param
+ * that falls through `getEventBySlug` into `notFound()` below, so the
+ * route exports a single 404 page instead of breaking the build.
+ */
 export function generateStaticParams() {
+  if (EVENTS.length === 0) {
+    return [{ slug: "empty" }];
+  }
   return EVENTS.map(({ slug }) => ({ slug }));
 }
 

@@ -27,11 +27,13 @@ test("renders the English top page at /en/ with lang=en", async ({ page }) => {
 
 test("language switcher routes between the two locale entry pages", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "英語版トップページへ切り替える" }).click();
+  // The top page HAS an en twin (/en/), so the accessible name is the
+  // "view this page in English" variant of the switcher contract.
+  await page.getByRole("link", { name: "このページを英語で表示する" }).click();
   await expect(page).toHaveURL(/\/en\/$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 
-  await page.getByRole("link", { name: "Switch to the Japanese top page" }).click();
+  await page.getByRole("link", { name: "View this page in Japanese" }).click();
   await expect(page).toHaveURL(/:\/\/[^/]+\/$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
 });
