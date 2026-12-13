@@ -23,18 +23,34 @@ bun install
 
 ## よく使うコマンド
 
-| コマンド                   | 用途                                         |
-| -------------------------- | -------------------------------------------- |
-| `bun run dev`              | ローカル開発 (http://localhost:3000)         |
-| `bun run build`            | 本番ビルド (`./out` に静的書き出し)          |
-| `bun run lint`             | ESLint                                       |
-| `bun run typecheck`        | TypeScript 型チェック                        |
-| `bun run format`           | Prettier で一括整形                          |
-| `bun run format:check`     | CI 用: 整形済みかを検査                      |
-| `bun run test`             | テスト実行（`test:unit` + `test:e2e`）       |
-| `bun run test:unit`        | Vitest（happy-dom, React Testing Library）   |
-| `bun run test:e2e`         | Playwright（Chromium, `tests/e2e/**`）       |
-| `bun run test:e2e:install` | Playwright ブラウザ初期化（Chromium + 依存） |
+| コマンド                   | 用途                                            |
+| -------------------------- | ----------------------------------------------- |
+| `bun run dev`              | ローカル開発 (http://localhost:3000)            |
+| `bun run build`            | 本番ビルド (`./out` に静的書き出し)             |
+| `bun run lint`             | ESLint                                          |
+| `bun run typecheck`        | TypeScript 型チェック                           |
+| `bun run format`           | Prettier で一括整形                             |
+| `bun run format:check`     | CI 用: 整形済みかを検査                         |
+| `bun run test`             | テスト実行（`test:unit` + `test:e2e`）          |
+| `bun run test:unit`        | Vitest（happy-dom, React Testing Library）      |
+| `bun run test:e2e`         | Playwright（Chromium, `tests/e2e/**`）          |
+| `bun run test:e2e:install` | Playwright ブラウザ初期化（Chromium + 依存）    |
+| `bun run catalog`          | コンポーネントカタログを `.catalog-out/` に生成 |
+
+## コンポーネントカタログ (Issue #41)
+
+`bun run catalog` で、Breadcrumb / EventCard / DiscordJoinButton / ThemeToggle /
+BlogPager / NotFoundContent / Analytics をサーバーサイド (`react-dom/server`)
+で静的 HTML として `.catalog-out/`（gitignore 済み）に書き出す。各エントリは
+コンポーネント名と `src/content` モジュール・既存 fixture からの実サンプル
+データ付きで表示され、Analytics は未設定時に何もレンダリングしないこと
+(ADR-0006) を検証する。実装の詳細は `src/catalog/README.md` を参照。
+
+Storybook / Histoire は採用していない。静的エクスポートサイトに対する新規
+ツールチェーン（依存・ビルドランタイム・メンテナンスコスト）の導入コストが
+メリットを上回るとの判断による（2026-12-13 監査で #41 は v0.6.0 scope 外と
+記録済み）。コンポーネントの動作保証は既存の unit / e2e テストが担い、
+カタログは開発時の参照用に最小実装として留めている。
 
 ## 開発フロー
 

@@ -8,9 +8,10 @@
     "dev": "next dev",
     "build": "next build",
     "analyze": "ANALYZE=true next build --webpack",
-    "postbuild": "bun scripts/ensure-404.ts && bun run search:index",
+    "postbuild": "bun scripts/ensure-404.ts && bun run search:index && bun run qa:index",
     "search:index": "bun scripts/pagefind-index.ts",
     "icons:generate": "bun scripts/gen-icons.ts",
+    "catalog": "bun scripts/catalog.ts",
     "stats:fetch": "bun scripts/fetch-discord-stats.ts",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
@@ -24,7 +25,8 @@
     "gate:worker": "bash scripts/quality-gate.sh worker",
     "gate:integration": "bash scripts/quality-gate.sh integration",
     "gate:e2e": "bash scripts/quality-gate.sh e2e",
-    "gate:release": "bash scripts/quality-gate.sh release"
+    "gate:release": "bash scripts/quality-gate.sh release",
+    "qa:index": "bun scripts/qa-index.ts"
   },
   "dependencies": {
     "@ark-ui/react": "^5.39.1",
