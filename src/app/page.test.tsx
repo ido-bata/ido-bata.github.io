@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import Home from "./page";
+import { FEATURED_PROJECTS } from "@/content/projects";
 
 describe("Home page", () => {
   it("renders site navigation before newcomer guidance", () => {
@@ -8,12 +9,14 @@ describe("Home page", () => {
 
     expect(screen.getByRole("heading", { level: 1, name: /いど端/ })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 2, name: "使えるもの" })).toBeTruthy();
-    expect(screen.getByRole("link", { name: /LayerNote/ }).getAttribute("href")).toBe(
-      "/projects/layer-note",
-    );
-    expect(screen.getByRole("link", { name: /ido-bata-server-bot/ }).getAttribute("href")).toBe(
-      "/projects/server-bot",
-    );
+    // The featured row is curation-driven (HOMEPAGE_FEATURED_PROJECT_SLUGS),
+    // so assert that exactly the curated projects appear — not a fixed
+    // pair of names.
+    for (const project of FEATURED_PROJECTS) {
+      expect(
+        screen.getByRole("link", { name: new RegExp(project.name) }).getAttribute("href"),
+      ).toBe(`/projects/${project.slug}`);
+    }
     expect(screen.getAllByRole("link", { name: /いど端 底力 タイム/ }).length).toBeGreaterThan(0);
     expect(
       screen.getByRole("link", { name: "すべてのプロジェクトを見る" }).getAttribute("href"),
