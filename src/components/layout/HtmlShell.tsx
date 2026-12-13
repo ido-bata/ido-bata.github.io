@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ViewTransition } from "react";
+import localFont from "next/font/local";
 import { Noto_Sans_JP, Zen_Kaku_Gothic_New } from "next/font/google";
 import { css } from "@/styled-system/css";
 import { Header } from "@/components/layout/Header";
@@ -25,17 +26,27 @@ import "@/app/globals.css";
  * `display: "swap"` keeps text visible during font load so the FCP
  * is not blocked by the network round-trip.
  *
+ * CJK fonts have no `subsets` parameter (Google serves them as one
+ * huge pre-split set), and `next/font` therefore preloads *every*
+ * subset file when `preload` is left at its default `true` — measured
+ * at ~4.9 MB of font bytes during a cold top-page load (359 woff2
+ * requests, Lighthouse 12, issue #58 investigation). `preload: false`
+ * makes the browser fetch only the subsets whose glyphs are actually
+ * rendered, which is the recommended pattern for CJK fonts.
+ *
  * Material Icons (the icon font) is not in `next/font/google`'s
- * bundled font catalogue, so it is loaded via a CDN `<link>` in
- * `<head>` below. The `.material-icons` class is registered in
- * `panda.config.mjs#globalCss`; ligatures in span text drive the
- * glyph.
+ * bundled font catalogue, so it is self-hosted (Apache 2.0 licensed,
+ * byte-identical to the Google Fonts CDN copy) via `next/font/local`
+ * instead of a third-party CDN `<link>`. This removes the only
+ * third-party request from the page (privacy + reliability: no
+ * fonts.googleapis.com round-trip, no CDN availability dependency).
  */
 const notoSansJP = Noto_Sans_JP({
   subsets: ["latin"],
   weight: ["400", "500", "700"],
   variable: "--font-noto-sans-jp",
   display: "swap",
+  preload: false,
 });
 
 const zenKakuGothicNew = Zen_Kaku_Gothic_New({
@@ -43,6 +54,22 @@ const zenKakuGothicNew = Zen_Kaku_Gothic_New({
   weight: ["400", "500", "700", "900"],
   variable: "--font-zen-kaku",
   display: "swap",
+  preload: false,
+});
+
+/**
+ * Material Icons (ligature icon font), self-hosted.
+ *
+ * `display: "block"` matches the value Google Fonts itself serves for
+ * Material Icons: a brief invisible period is preferable to flashing
+ * raw ligature text ("settings", "close", ...) while the icon font
+ * loads.
+ */
+const materialIcons = localFont({
+  src: "../../fonts/material-icons-v145.woff2",
+  weight: "400",
+  variable: "--font-material-icons",
+  display: "block",
 });
 
 /**
@@ -138,18 +165,14 @@ export function HtmlShell({ locale, children }: { locale: Locale; children: Reac
       lang={HTML_LANG[locale]}
       data-theme="light"
       suppressHydrationWarning
-      className={`${notoSansJP.variable} ${zenKakuGothicNew.variable}`}
+      className={`${notoSansJP.variable} ${zenKakuGothicNew.variable} ${materialIcons.variable}`}
     >
       <head>
         {/* Referrer-Policy via meta tag — GitHub Pages cannot set the
             HTTP header (Issue #37). */}
         <meta name="referrer" content="strict-origin-when-cross-origin" />
-        {/* Material Icons is not in next/font/google's bundled font
-            catalogue, so it is loaded via a CDN `<link>` in `<head>`
-            below. The `.material-icons` class is registered in
-            `panda.config.mjs#globalCss`; ligatures in span text drive
-            the glyph. */}
-        <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+        {/* Material Icons is self-hosted via next/font/local (see the
+            `materialIcons` constant above); no CDN link is needed. */}
         {/* RSS feed discovery (Issue #25). The feed itself is prerendered
             by src/app/feed.xml/route.ts at build time. */}
         <link

@@ -140,14 +140,17 @@ export function QaBot({ generator, rateLimiter }: QaBotProps) {
       const trimmed = query.trim();
       if (trimmed.length === 0) return;
 
-      const attempt = limiterRef.current.tryAcquire();
+      // The limiter is initialized during render (`??=` above), so it is
+      // always present by the time a submit callback runs. The non-null
+      // assertion is type-only: TS cannot track ref mutation across closures.
+      const attempt = limiterRef.current!.tryAcquire();
       if (!attempt.allowed) {
         setView({ kind: "rate-limited", retryAfterSeconds: attempt.retryAfterSeconds });
         return;
       }
 
       setView({ kind: "loading" });
-      const activeGenerator = generatorRef.current;
+      const activeGenerator = generatorRef.current ?? createDefaultAnswerGenerator();
       try {
         const answer = await activeGenerator.generate(trimmed);
         setView(
