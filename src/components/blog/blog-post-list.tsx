@@ -3,6 +3,7 @@ import { css, cx } from "@/styled-system/css";
 import { surface } from "@/styles/recipes";
 import type { Post } from "@/content/posts";
 import { formatJapaneseDate } from "@/lib/date";
+import { TranslationBadge } from "@/components/TranslationBadge";
 
 const tagStyle = css({
   display: "inline-flex",
@@ -31,10 +32,15 @@ export function BlogPostList({
   posts,
   formatDate = formatJapaneseDate,
   emptyLabel = "まだ公開済みの記事はありません。",
+  jaOnlyBadgeLabel = "日本語のみ",
+  englishBadgeLabel = "英語版",
 }: {
   posts: readonly Post[];
   formatDate?: (isoDate: string) => string;
   emptyLabel?: string;
+  /** Per-item translation-state chip (Issue #23); en pages pass their own labels. */
+  jaOnlyBadgeLabel?: string;
+  englishBadgeLabel?: string;
 }) {
   if (posts.length === 0) {
     return (
@@ -97,6 +103,11 @@ export function BlogPostList({
                   {tag}
                 </span>
               ))}
+              <TranslationBadge
+                item={post}
+                jaOnlyLabel={jaOnlyBadgeLabel}
+                englishLabel={englishBadgeLabel}
+              />
             </div>
             <h2
               className={css({

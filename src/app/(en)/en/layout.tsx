@@ -12,12 +12,11 @@ import { EN_TOP_PATH } from "@/lib/i18n";
  * attribute per request. Japanese keeps the bare paths as the canonical
  * locale; everything in this group is served under `/en`.
  *
- * English coverage: the top page plus the common public info pages
- * (about / projects / faq / events / contact / channels / links /
- * community rules). The remaining content routes (activity details,
- * members, showcase, blog posts) are Japanese-only; the language
- * switcher and the hreflang alternates only ever point at pages that
- * actually exist (see `src/lib/i18n.ts`, the locale route contract).
+ * English coverage: the top page plus all public content routes
+ * (welcome / activities / members / showcase / bot / news included —
+ * see `EN_COVERED_JA_PATHS` in `src/lib/i18n.ts`). Blog posts and event
+ * records stay Japanese-only as items; their records may declare their
+ * own translation state in data (`src/lib/translations.ts`).
  */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

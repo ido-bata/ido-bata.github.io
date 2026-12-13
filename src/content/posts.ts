@@ -3,6 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { remark } from "remark";
 import remarkHtml from "remark-html";
+import { assertValidItemTranslations, type ItemTranslations } from "@/lib/translations";
 
 /**
  * Blog posts backed by Markdown files in `src/content/posts/`.
@@ -23,9 +24,14 @@ import remarkHtml from "remark-html";
  *       tags: [リリース, サイト]  # optional list of labels
  *       draft: true               # optional, default false
  *       summary: 一行あらすじ     # optional, used on list cards and in RSS
+ *       translations:            # optional, per-item translation state
+ *         en: false              #   see `src/lib/translations.ts`
  *       ---
  *   - `draft: true` posts are read by tests / preview tooling but are
  *     excluded from every build artifact (list, detail routes, RSS)
+ *   - posts are authored in Japanese; `translations` declares (never
+ *     fabricates) whether an English version exists — see
+ *     `src/lib/translations.ts` (Issue #23)
  */
 
 /** Directory that holds the Markdown source files. */
@@ -48,6 +54,12 @@ export interface Post {
   /** One-line abstract used on list cards and as the RSS description. */
   summary: string;
   draft: boolean;
+  /**
+   * Per-item translation state (Issue #23). Absent = Japanese-only;
+   * see `src/lib/translations.ts`. Posts are not translated into the
+   * en tree item-by-item — this field only *declares* availability.
+   */
+  translations?: ItemTranslations;
   /** Markdown body rendered to HTML by remark. */
   html: string;
 }
@@ -84,6 +96,7 @@ function parsePost(slug: string, raw: string): Post {
   if (data.draft !== undefined && typeof data.draft !== "boolean") {
     throw new Error(`Blog post "${slug}.md": "draft" frontmatter must be a boolean.`);
   }
+  assertValidItemTranslations(data.translations, `Blog post "${slug}.md"`);
 
   // Content is authored in-repo by trusted maintainers, so rendering with
   // remark-html (which applies its default sanitizer) is the intended
@@ -97,6 +110,9 @@ function parsePost(slug: string, raw: string): Post {
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     summary: typeof data.summary === "string" ? data.summary.trim() : "",
     draft: data.draft === true,
+    ...(data.translations !== undefined
+      ? { translations: data.translations as ItemTranslations }
+      : {}),
     html,
   };
 }

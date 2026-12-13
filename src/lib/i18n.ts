@@ -3,10 +3,13 @@
  *
  * Japanese is the default and canonical locale: every existing route stays
  * at its bare path (`/about/`, `/blog/`, …) and is rendered in Japanese.
- * English lives under the `/en` subpath. The common public info pages
- * (about / projects + detail / faq / events / blog list / contact /
- * channels / links / community rules) have English twins under `/en`;
- * the remaining content routes are Japanese-only and are a recorded
+ * English lives under the `/en` subpath. All public content routes —
+ * the common info pages (about / projects + detail / faq / events / blog
+ * list / contact / channels / links / community rules) and the community
+ * pages (welcome / activities / members / showcase / bot / news /
+ * search) — have English twins under `/en`. Blog posts and event records
+ * are Japanese-only as items (their per-item translation state is
+ * declared in data — see `src/lib/translations.ts`) and are a recorded
  * backlog item (see docs/spec/site-expansion-0-6-0.md §B3 実装記録).
  *
  * The static export cannot run locale negotiation middleware, so there is
@@ -90,6 +93,12 @@ export const EN_PATH_PREFIX = "/en";
 export const EN_COVERED_JA_PATHS: readonly string[] = [
   "/",
   "/about/",
+  "/welcome/",
+  "/activities/idobata-time/",
+  "/members/",
+  "/showcase/",
+  "/bot/",
+  "/news/",
   "/projects/",
   "/faq/",
   "/events/",
@@ -98,6 +107,7 @@ export const EN_COVERED_JA_PATHS: readonly string[] = [
   "/channels/",
   "/links/",
   "/community/rules/",
+  "/search/",
 ];
 
 /** Normalize a route path to trailing-slash form ("/" stays "/"). */

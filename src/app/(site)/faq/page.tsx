@@ -4,6 +4,7 @@ import { container, grid, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { DiscordJoinButton } from "@/components/DiscordJoinButton";
+import { QaBot } from "@/components/qa";
 import { DISCORD_INVITE } from "@/lib/env";
 import { FAQ_ITEMS } from "@/content/faq";
 import { japanesePageAlternates } from "@/lib/i18n";
@@ -125,6 +126,10 @@ export default function FaqPage() {
           </aside>
         </div>
       </section>
+
+      {/* サイト内 Q&A (Issue #57 / ADR-0005 暫定契約)。既定 build では
+          ブラウザ内のローカル検索のみで応答し、外部送信はゼロ。 */}
+      <QaBot />
 
       {FAQ_ITEMS.length === 0 ? (
         <section className={cx(section({ variant: "tight" }))}>

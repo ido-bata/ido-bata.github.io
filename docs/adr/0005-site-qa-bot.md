@@ -41,42 +41,53 @@ browser (静的 export)
 - LLM API key は Workers secrets のみに置く。フロント・リポジトリには置かない
 - 課金上限 (例: 月額上限、abuse 検知時の自動停止) を設定してから有効化する
 
-## 暫定決定 (Interim, issue #57 — 2026-12-13): クライアント完結検索を Q&A の暫定 Q&A 経路とする
+## 暫定決定 (Interim, issue #57 — 2026-12-13): クライアント完結の検索回答を Q&A の暫定経路とする
 
 本 ADR の本決定 (edge function + LLM) は未承認のため、承認前の暫定 Q&A
-経路として **既存の `/search` ページ (Pagefind クライアント完結検索) を
-暫定契約とする**。本決定セクションは LLM 承認後に本決定へ置き換えられる
-まで有効。
+経路として **LLM を使わないクライアント完結の検索回答コンポーネントを実装する**。
+当初の暫定契約は既存の `/search` ページ (Pagefind クライアント完結検索) だったが、
+Issue #57 の実装で専用コンポーネントに置き換わった。`/search` は通常のサイト内
+検索として並存し、Q&A が答えられない場合の導線としても使う。
+本決定セクションは LLM 承認後に本決定へ置き換えられるまで有効。
 
-暫定契約:
+### 実装済みの暫定契約 (issue #57 実装 — 本決定が承認されるまでの暫定モード)
 
-- **検索経路**: `/search` (`src/app/(site)/search/`)。Pagefind がブラウザ内で
-  完結して動作し、ビルド済みインデックス (`out/pagefind/`) を静的配信から
-  取得する。検索クエリ・入力内容は **どこにも送信されない** (ブラウザ内
-  処理のみ、保持データゼロ)
-- **インデックス範囲**: 本決定と同一の「公開 docs のみ」境界。
-  `scripts/pagefind-index.ts` が `postbuild` で `<main>` 内容のみを
-  インデックスし (`header, footer, nav, [data-pagefind-ignore]` は除外)、
-  メンバー限定・未公開情報はインデックスされない
-- **保持データ**: なし。クエリも結果も永続化されず、サーバー側ログも
-  存在しない (静的配信のみ)
-- **LLM**: 不使用。回答生成ではなく、インデックスされた公開ドキュメント
-  への直接リンク (出典 URL + 抜粋) を返す
+- **Q&A UI**: `src/components/qa/QaBot.tsx` (`"use client"`)。質問入力、
+  loading / error / empty 各状態、出典表示を持つ。この実装タスクでは
+  **どのページにもマウントしない** (ページへの配線はコーディネーターが
+  `/faq` に対して行う。マウント契約はコンポーネント先頭のコメント)
+- **インデックス**: `scripts/qa-index.ts` が `postbuild` で `out/` 内の
+  公開ページ HTML から `<main>` 内容のみを抽出し、静的アセット
+  `out/qa-index.json` を生成する。ソースリストと除外条件
+  (`header, footer, nav, [data-pagefind-ignore]`) は
+  `scripts/pagefind-index.ts` と同一。`out/` はデプロイされる静的
+  書き出しそのものなので、「公開 docs のみ」境界は構成的に成立する
+  (メンバー限定・未公開情報はそもそも `out/` に存在しない)
+- **回答生成**: `AnswerGenerator` インターフェース
+  (`src/lib/qa/types.ts`) の下に2実装がある。
+  既定は `LocalRetrievalAnswerGenerator`
+  (`src/lib/qa/local-generator.ts`) — ブラウザ内でインデックスを検索し、
+  上位チャンクの抽出型回答 + 出典リンク (常に対象サイト内部 URL) を返す。
+  LLM は不使用で、回答文はインデックス済み公開テキストの部分文字列のみ
+- **env 契約**: `NEXT_PUBLIC_QA_ENDPOINT` (`src/lib/qa/env.ts`)。
+  未設定 (既定) の場合、UI は local retrieval のみを使用し、質問・入力は
+  **どこにも送信されず**、サードパーティ script も読まない。
+  同一オリジンの `/qa-index.json` 取得以外の network 呼び出しは存在しない。
+  設定された場合のみ `RemoteLlmAdapter`
+  (`src/lib/qa/remote-llm-adapter.ts`) が有効になり、承認済み Workers
+  endpoint への POST のみを行う (LLM API key はクライアントに置かない)。
+  `https://` 以外の endpoint 値は未設定扱い
+- **rate limit**: 本決定のサーバー側上限 (10 req / 10 min / IP) を
+  クライアント側でミラーする (`src/lib/qa/rate-limit.ts`)。超過時は
+  「しばらく待ってから再試行」表示。保持データなし (永続化しない)
+- **テスト**: 単体テスト (`src/lib/qa/*.test.ts`,
+  `src/components/qa/QaBot.test.tsx`) が、fixture に対する検索精度、
+  出典リンクの存在とサイト内部限定、rate limit、error handling、
+  未設定時の non-active 性 (外部 fetch なし) を検証する
 
-検証 (2026-12-13):
-
-- `bun run search:index` が `out/` に対して 31 ページ (ja 30 + en 1) の
-  インデックスを生成することを確認。公開 docs (`/about`, `/faq`,
-  `/community/rules`, `/channels`, `/projects/*`) と blog 記事
-  (`/blog/2026-12-12-v0-5-0-release/`) が含まれ、site chrome
-  (header / footer / nav) は除外されることを確認
-- `tests/e2e/search.spec.ts` (新設): 公開 project / blog 内容の実クエリが
-  出典リンク付きでヒットすること、結果リンクがすべてサイト内 URL である
-  ことを Playwright chromium で合格 (3/3)
-
-暫定契約の限界: LLM による回答生成がないため「その場で聞ける」要件は
-完全には満たさない。質問が検索で見つからない場合の導線は /contact と
-Discord CTA に委ねる。
+暫定モードの限界: LLM による回答生成がないため「その場で聞ける」要件は
+完全には満たさない。回答は検索による抽出のみで、質問がインデックスに
+見つからない場合は `/search` と `/contact`、Discord CTA に導線を委ねる。
 
 ## 承認が必要な操作 (無断実行しない)
 
@@ -88,9 +99,12 @@ Discord CTA に委ねる。
 
 ## 実装可能範囲 (承認後)
 
-1. `/qa` UI (静的側。未承認の間は表示しない)
+1. `/qa` UI (静的側)。コンポーネント本体は暫定モードとして実装済み
+   (`src/components/qa/QaBot.tsx`)。承認後は `RemoteLlmAdapter` への
+   切り替えと、LLM モードであることの明示表示を追加する
 2. Workers の RAG endpoint (retrieval + generation + rate limit)
-3. インデックス生成の build 統合 (pagefind index の再利用)
+3. インデックス生成の build 統合 (pagefind index の再利用) — 済み
+   (`scripts/qa-index.ts`)
 4. rate limit / 429 / 出典表示の e2e
 
 # Alternatives Considered
@@ -125,5 +139,6 @@ Negative:
 # Follow-ups
 
 - LLM API 選定・課金上限の承認 (samuido)
-- 承認後: Workers endpoint 実装、`/qa` UI、e2e
-- 承認前の暫定措置: FAQ ページ (`src/content/faq.ts`) の拡充
+- 承認後: Workers endpoint 実装、`RemoteLlmAdapter` の有効化 (`NEXT_PUBLIC_QA_ENDPOINT`)、e2e
+- 承認前: コーディネーターによる `QaBot` の `/faq` マウント、FAQ ページ
+  (`src/content/faq.ts`) の拡充

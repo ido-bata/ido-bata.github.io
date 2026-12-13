@@ -4,6 +4,7 @@ import { surface } from "@/styles/recipes";
 import { formatJapaneseDate } from "@/lib/date";
 import type { EventRecord } from "@/content/events";
 import { EventMaterialLinks } from "@/components/EventMaterialLinks";
+import { TranslationBadge } from "@/components/TranslationBadge";
 
 const tagStyle = css({
   display: "inline-flex",
@@ -32,9 +33,14 @@ const tagStyle = css({
 export function EventCard({
   event,
   formatDate = formatJapaneseDate,
+  jaOnlyBadgeLabel = "日本語のみ",
+  englishBadgeLabel = "英語版",
 }: {
   event: EventRecord;
   formatDate?: (isoDate: string) => string;
+  /** Per-item translation-state chip (Issue #23); en pages pass their own labels. */
+  jaOnlyBadgeLabel?: string;
+  englishBadgeLabel?: string;
 }) {
   return (
     <article
@@ -54,6 +60,11 @@ export function EventCard({
       >
         {formatDate(event.date)}
       </time>
+      <TranslationBadge
+        item={event}
+        jaOnlyLabel={jaOnlyBadgeLabel}
+        englishLabel={englishBadgeLabel}
+      />
       <h2
         className={css({
           margin: 0,

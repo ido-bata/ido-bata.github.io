@@ -64,6 +64,8 @@ export function BlogIndexView({
   totalPages,
   copy = JA_COPY,
   formatDate = formatJapaneseDate,
+  jaOnlyBadgeLabel = "日本語のみ",
+  englishBadgeLabel = "英語版",
 }: {
   posts: readonly Post[];
   page: number;
@@ -71,6 +73,9 @@ export function BlogIndexView({
   copy?: BlogIndexCopy;
   /** Date renderer (the en tree passes `formatEnglishDate`). */
   formatDate?: (isoDate: string) => string;
+  /** Per-item translation-state chip labels (Issue #23); en pages pass their own. */
+  jaOnlyBadgeLabel?: string;
+  englishBadgeLabel?: string;
 }) {
   return (
     <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
@@ -110,7 +115,13 @@ export function BlogIndexView({
       </section>
 
       <section className={cx(section({ variant: "flow" }))} aria-label="記事一覧">
-        <BlogPostList posts={posts} formatDate={formatDate} emptyLabel={copy.emptyLabel} />
+        <BlogPostList
+          posts={posts}
+          formatDate={formatDate}
+          emptyLabel={copy.emptyLabel}
+          jaOnlyBadgeLabel={jaOnlyBadgeLabel}
+          englishBadgeLabel={englishBadgeLabel}
+        />
       </section>
 
       <section className={cx(section({ variant: "flow" }))} aria-label="ページ送り">

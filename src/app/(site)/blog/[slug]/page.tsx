@@ -8,6 +8,7 @@ import { Separator } from "@/components/ui/separator";
 import { getPostBySlug, getPublishedPosts, getRelatedPosts } from "@/content/posts";
 import { formatJapaneseDate } from "@/lib/date";
 import { buildArticleJsonLd } from "@/lib/structured-data";
+import { TranslationBadge } from "@/components/TranslationBadge";
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
@@ -167,6 +168,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 {tag}
               </span>
             ))}
+            {/* Per-item translation state (Issue #23, src/lib/translations.ts). */}
+            <TranslationBadge item={post} />
           </div>
           <h1
             className={css({

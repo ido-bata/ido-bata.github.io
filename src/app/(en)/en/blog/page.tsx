@@ -28,6 +28,8 @@ export default function BlogPageEn() {
       posts={items}
       page={1}
       totalPages={totalPages}
+      jaOnlyBadgeLabel="Japanese only"
+      englishBadgeLabel="Read in English"
       copy={{
         breadcrumb: { homeLabel: "Home", homeHref: "/en/", currentLabel: "Blog" },
         eyebrow: "Blog",

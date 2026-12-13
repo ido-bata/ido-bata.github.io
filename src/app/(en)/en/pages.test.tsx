@@ -9,6 +9,13 @@ import BlogPageEn from "./blog/page";
 import ContactPageEn from "./contact/page";
 import ChannelsPageEn from "./channels/page";
 import RulesPageEn from "./community/rules/page";
+import WelcomePageEn from "./welcome/page";
+import IdobataTimePageEn from "./activities/idobata-time/page";
+import MembersPageEn from "./members/page";
+import ShowcasePageEn from "./showcase/page";
+import BotPageEn from "./bot/page";
+import NewsPageEn from "./news/page";
+import SearchPageEn from "./search/page";
 import ProjectDetailPageEn from "./projects/[slug]/page";
 import * as ProjectDetailRouteModule from "./projects/[slug]/page";
 import { PROJECTS } from "@/content/projects";
@@ -97,5 +104,67 @@ describe("English tree pages (route existence, Issue #23)", () => {
     );
     expect(dynamicParams).toBe(false);
     expect(typeof ProjectDetailPageEn).toBe("function");
+  });
+});
+
+describe("newly covered en pages (Issue #23)", () => {
+  afterEach(cleanup);
+
+  it("renders the en welcome page with the start guide", () => {
+    render(<WelcomePageEn />);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Joining ido-bata");
+    expect(screen.getByText("Once you have joined")).toBeTruthy();
+    // Categories use the same English labels as the en channels page.
+    expect(screen.getAllByText("Topics")[0]).toBeTruthy();
+    // Related links point at the en twins.
+    const channelLink = screen
+      .getAllByRole("link")
+      .find((anchor) => anchor.getAttribute("href") === "/en/channels");
+    expect(channelLink).toBeTruthy();
+  });
+
+  it("renders the en idobata-time page with the shared schedule", () => {
+    render(<IdobataTimePageEn />);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("いど端 底力 タイム");
+    expect(screen.getByText("How the session runs")).toBeTruthy();
+    expect(screen.getByText("Work 1")).toBeTruthy();
+    // Two break phases share the translated label.
+    expect(screen.getAllByText("Break").length).toBe(2);
+  });
+
+  it("renders the en members page with the honest opt-in empty state", () => {
+    render(<MembersPageEn />);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Members");
+    expect(screen.getByText(/No members have consented to be listed yet/)).toBeTruthy();
+    expect(screen.getByText("If you would like to be listed")).toBeTruthy();
+  });
+
+  it("renders the en showcase page with the submission contract", () => {
+    render(<ShowcasePageEn />);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Showcase");
+    expect(screen.getByText(/No works with the author's permission/)).toBeTruthy();
+    expect(screen.getByText("What a submission needs")).toBeTruthy();
+  });
+
+  it("renders the en bot page with the translated bot copy", () => {
+    render(<BotPageEn />);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Bot");
+    expect(screen.getByRole("heading", { level: 2, name: "ido-bata-server-bot" })).toBeTruthy();
+    expect(screen.getByText("What it can do")).toBeTruthy();
+  });
+
+  it("renders the en news page with entries verbatim and a language note", () => {
+    render(<NewsPageEn />);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("News");
+    // Entries are shown as published (Japanese), never paraphrased.
+    expect(screen.getByText(/Announcements are currently written in Japanese/)).toBeTruthy();
+  });
+
+  it("renders the en search page with English labels around the shared widget", () => {
+    render(<SearchPageEn />);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Site search");
+    const input = screen.getByRole("searchbox");
+    expect(input.getAttribute("placeholder")).toBe("Search the site");
+    expect(input.getAttribute("aria-label")).toBe("Site search");
   });
 });

@@ -6,6 +6,7 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { EventMaterialLinks } from "@/components/EventMaterialLinks";
 import { EVENTS, getEventBySlug } from "@/content/events";
 import { formatJapaneseDate } from "@/lib/date";
+import { TranslationBadge } from "@/components/TranslationBadge";
 
 type EventPageProps = {
   params: Promise<{ slug: string }>;
@@ -58,6 +59,10 @@ export default async function EventPage({ params }: EventPageProps) {
         >
           {formatJapaneseDate(event.date)}
         </time>
+        {/* Per-item translation state (Issue #23, src/lib/translations.ts). */}
+        <div>
+          <TranslationBadge item={event} />
+        </div>
         <h1
           className={css({
             fontSize: { base: "3xl", md: "4xl" },

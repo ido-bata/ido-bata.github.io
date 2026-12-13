@@ -96,10 +96,14 @@ describe("public routes (sitemap source of truth, Issue #26)", () => {
       "x-default": "/projects/ty-plus/",
     });
 
-    // Japanese-only routes carry no en entry and no alternates.
-    const welcome = entries.find((entry) => entry.url === `${SITE_URL}/welcome/`);
-    expect(welcome?.alternates).toBeUndefined();
-    expect(entries.find((entry) => entry.url === `${SITE_URL}/en/welcome/`)).toBeUndefined();
+    // The newly covered community pages now carry en twins + alternates.
+    const welcomeEn = entries.find((entry) => entry.url === `${SITE_URL}/en/welcome/`);
+    expect(welcomeEn).toBeTruthy();
+    expect(welcomeEn?.alternates?.languages).toEqual({
+      ja: "/welcome/",
+      en: "/en/welcome/",
+      "x-default": "/welcome/",
+    });
 
     // Blog posts are Japanese-only — no en twins in the sitemap.
     expect(entries.find((entry) => entry.url.startsWith(`${SITE_URL}/en/blog/2`))).toBeUndefined();

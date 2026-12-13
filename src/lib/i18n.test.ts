@@ -102,6 +102,12 @@ describe("locale route contract (Issue #23)", () => {
   const covered = [
     "/",
     "/about/",
+    "/welcome/",
+    "/activities/idobata-time/",
+    "/members/",
+    "/showcase/",
+    "/bot/",
+    "/news/",
     "/projects/",
     "/projects/ae-a8n/",
     "/faq/",
@@ -113,16 +119,7 @@ describe("locale route contract (Issue #23)", () => {
     "/community/rules/",
   ];
 
-  const uncovered = [
-    "/welcome/",
-    "/activities/idobata-time/",
-    "/members/",
-    "/showcase/",
-    "/bot/",
-    "/news/",
-    "/search/",
-    "/blog/2026-12-12-v0-5-0-release/",
-  ];
+  const uncovered = ["/blog/2026-12-12-v0-5-0-release/"];
 
   it("maps every covered ja path to its /en twin and back", () => {
     for (const jaPath of covered) {
@@ -159,8 +156,19 @@ describe("locale route contract (Issue #23)", () => {
       en: "/en/about/",
       "x-default": "/about/",
     });
-    // Japanese-only pages get no languages block.
-    expect(localeAlternates("/welcome/")).toBeUndefined();
+    // The newly covered community pages get the same hreflang set.
+    expect(localeAlternates("/welcome/")).toEqual({
+      ja: "/welcome/",
+      en: "/en/welcome/",
+      "x-default": "/welcome/",
+    });
+    expect(localeAlternates("/search/")).toEqual({
+      ja: "/search/",
+      en: "/en/search/",
+      "x-default": "/search/",
+    });
+    // Blog posts are Japanese-only items: no languages block.
+    expect(localeAlternates("/blog/2026-12-12-v0-5-0-release/")).toBeUndefined();
   });
 
   it("builds alternates metadata with the en canonical for en pages", () => {
@@ -175,7 +183,10 @@ describe("locale route contract (Issue #23)", () => {
       canonical: "/about/",
       languages: { ja: "/about/", en: "/en/about/", "x-default": "/about/" },
     });
-    expect(japanesePageAlternates("/welcome")).toEqual({ canonical: "/welcome/" });
+    expect(japanesePageAlternates("/welcome")).toEqual({
+      canonical: "/welcome/",
+      languages: { ja: "/welcome/", en: "/en/welcome/", "x-default": "/welcome/" },
+    });
   });
 
   it("keeps the BCP 47 / og:locale mappings", () => {

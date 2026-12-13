@@ -101,7 +101,9 @@ export default function EventsPageEn() {
                 src/content/events.ts
               </a>{" "}
               following its data contract, and then appear in this list. Events that never happened
-              are never listed.
+              are never listed. Each record is published in the language the event was held in
+              (currently Japanese); a record declares its own English-translation state through the
+              optional <code>translations</code> field of that contract.
             </p>
           </div>
         ) : (
@@ -117,7 +119,12 @@ export default function EventsPageEn() {
           >
             {events.map((event) => (
               <li key={event.slug}>
-                <EventCard event={event} formatDate={formatEnglishDate} />
+                <EventCard
+                  event={event}
+                  formatDate={formatEnglishDate}
+                  jaOnlyBadgeLabel="Japanese only"
+                  englishBadgeLabel="Read in English"
+                />
               </li>
             ))}
           </ol>

@@ -1,5 +1,24 @@
 import { describe, expect, it } from "vitest";
 import { ABOUT_SECTIONS, ADMINISTRATOR } from "@/content/community";
+import { START_GUIDE, RELATED_LINKS } from "@/content/welcome";
+import { IDOBATA_TIME, type ActivityPhase } from "@/content/activities";
+import { BOTS } from "@/content/bots";
+import { getPublishedPosts } from "@/content/posts";
+import { hasEnglishTranslation } from "@/lib/translations";
+import {
+  RELATED_LINKS_EN,
+  START_GUIDE_BODIES_EN,
+  assertWelcomeTranslationsComplete,
+} from "./welcome.en";
+import {
+  IDOBATA_TIME_NAME_EN,
+  PHASE_LABELS_EN,
+  assertActivityTranslationsComplete,
+} from "./activities.en";
+import { MEMBER_OPT_IN_GUIDE_EN, assertMemberTranslationsComplete } from "./members.en";
+import { SHOWCASE_SUBMISSION_GUIDE_EN, assertShowcaseTranslationsComplete } from "./showcase.en";
+import { BOT_PAGE_EN, assertBotTranslationsComplete } from "./bot.en";
+import { NEWS_PAGE_EN } from "./news.en";
 import { FAQ_ITEMS } from "@/content/faq";
 import { CHANNELS, CHANNEL_CATEGORIES, CHANNEL_TYPE_LABELS } from "@/content/channels";
 import { CONTACT_FORM_FIELDS } from "@/content/contact";
@@ -120,6 +139,59 @@ describe("en translations completeness (Issue #23)", () => {
     }
     for (const project of PROJECTS) {
       expect(project.slug in PROJECT_COPY_EN, project.slug).toBe(true);
+    }
+  });
+});
+
+describe("en translations of the community pages (Issue #23)", () => {
+  it("mirrors every welcome start-guide entry and related link", () => {
+    expect(() => assertWelcomeTranslationsComplete()).not.toThrow();
+    expect(START_GUIDE.length).toBeGreaterThan(0);
+    for (const entry of START_GUIDE) {
+      expect(START_GUIDE_BODIES_EN[entry.category]?.length, entry.category).toBeGreaterThan(0);
+    }
+    for (const link of RELATED_LINKS) {
+      // hrefs stay canonical; the en page maps them to their /en twins.
+      expect(RELATED_LINKS_EN[link.href], link.href).toBeDefined();
+    }
+  });
+
+  it("mirrors every schedule phase label and keeps the activity name verbatim", () => {
+    expect(() => assertActivityTranslationsComplete()).not.toThrow();
+    expect(IDOBATA_TIME_NAME_EN).toBe(IDOBATA_TIME.name);
+    for (const phase of IDOBATA_TIME.schedule as readonly ActivityPhase[]) {
+      expect(PHASE_LABELS_EN[phase.label].length, phase.label).toBeGreaterThan(0);
+    }
+  });
+
+  it("mirrors the members empty state and opt-in guide", () => {
+    expect(() => assertMemberTranslationsComplete()).not.toThrow();
+    expect(MEMBER_OPT_IN_GUIDE_EN.emptyStateLead.length).toBeGreaterThan(0);
+  });
+
+  it("mirrors the showcase empty state and submission contract", () => {
+    expect(() => assertShowcaseTranslationsComplete()).not.toThrow();
+    expect(SHOWCASE_SUBMISSION_GUIDE_EN.submissionFields.length).toBeGreaterThan(0);
+  });
+
+  it("mirrors every bot with matching feature counts and page labels", () => {
+    expect(() => assertBotTranslationsComplete()).not.toThrow();
+    expect(BOTS.length).toBeGreaterThan(0);
+    expect(BOT_PAGE_EN.title).toBe("Bot");
+  });
+
+  it("keeps news entries Japanese-only and translates only the page chrome", () => {
+    // The announcements themselves are not translated item-by-item —
+    // the en page shows them verbatim with an explicit language note.
+    expect(NEWS_PAGE_EN.languageNote).toContain("Japanese");
+    expect(NEWS_PAGE_EN.title).toBe("News");
+  });
+
+  it("declares per-item translation state for posts (currently none translated)", () => {
+    // No post carries an English translation yet — the badge data must
+    // reflect that honestly instead of fabricating availability.
+    for (const post of getPublishedPosts()) {
+      expect(hasEnglishTranslation(post), post.slug).toBe(false);
     }
   });
 });

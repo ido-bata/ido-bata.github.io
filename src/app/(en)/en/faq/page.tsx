@@ -4,6 +4,7 @@ import { container, grid, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { DiscordJoinButton } from "@/components/DiscordJoinButton";
+import { QaBot } from "@/components/qa";
 import { DISCORD_INVITE } from "@/lib/env";
 import { FAQ_ITEMS_EN } from "@/content/i18n/faq.en";
 import { englishPageAlternates } from "@/lib/i18n";
@@ -115,6 +116,11 @@ export default function FaqPageEn() {
           </aside>
         </div>
       </section>
+
+      {/* Site Q&A (Issue #57 / ADR-0005 interim contract). The default
+          build answers from the local in-browser index only — nothing is
+          transmitted anywhere. */}
+      <QaBot />
 
       {FAQ_ITEMS_EN.length === 0 ? (
         <section className={cx(section({ variant: "tight" }))}>
