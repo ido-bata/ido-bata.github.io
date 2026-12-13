@@ -24,7 +24,7 @@
 
 ## 自明な判断は agent 側で決定する
 
-project evidence（`docs/`, `CONTRIBUTING.md`, `CHANGELOG.md`, 既存コード）で答えが出る質問は user に返さない。
+project evidence（`docs/`, `CONTRIBUTING.md`, `docs/CHANGELOG.md`, 既存コード）で答えが出る質問は user に返さない。
 
 返してよい質問:
 
@@ -44,7 +44,7 @@ project-local で参照すべき SoT:
 - GitHub Issue (canonical dependency SoT)
 - GitHub Projects v2 (release planning control plane、Status / Priority / Target Version のみ。dependency metadata は GitHub Issue が canonical)
 - `release-x-y-z` / `<issue-number>` / `main` の commit graph
-- `docs/` (architecture / development / release / security / troubleshooting / **agent-collaboration**), `CONTRIBUTING.md`, `CHANGELOG.md`
+- `docs/` (architecture / development / release / security / troubleshooting / **agent-collaboration**), `CONTRIBUTING.md`, `docs/CHANGELOG.md`
 - structured checkpoint comment（必要に応じて agent が残す）
 
 fresh agent は chat history なしで上記から再構成する。詳細: [`docs/agent-collaboration.md`](./docs/agent-collaboration.md)

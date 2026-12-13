@@ -49,15 +49,15 @@ main                 released source (protected)
 
 ## 2. Main branch protection (public repo)
 
-| 設定                       | 値                                                                |
-| -------------------------- | ----------------------------------------------------------------- |
-| `required_linear_history`  | true                                                              |
-| `allow_force_pushes`       | false                                                             |
-| `allow_deletions`          | false                                                             |
-| `required_conversation_resolution` | true                                                      |
-| `enforce_admins`           | true                                                              |
-| `required_pull_request_reviews` | `required_approving_review_count: 1`, `dismiss_stale_reviews: true` |
-| `required_status_checks`   | `Quality gate`, `E2E gate (Playwright)`, `release-source-check` (strict) |
+| 設定                               | 値                                                                       |
+| ---------------------------------- | ------------------------------------------------------------------------ |
+| `required_linear_history`          | true                                                                     |
+| `allow_force_pushes`               | false                                                                    |
+| `allow_deletions`                  | false                                                                    |
+| `required_conversation_resolution` | true                                                                     |
+| `enforce_admins`                   | true                                                                     |
+| `required_pull_request_reviews`    | `required_approving_review_count: 1`, `dismiss_stale_reviews: true`      |
+| `required_status_checks`           | `Quality gate`, `E2E gate (Playwright)`, `release-source-check` (strict) |
 
 required status check context は各 workflow job の `name:` フィールドと一致する
 (workflow 名は prefix されない)。Check Runs API の `check-run.name` も job

@@ -102,10 +102,7 @@ export default function WelcomePage() {
               参加したら
             </h2>
             <ul
-              className={cx(
-                stack({ gap: 3 }),
-                css({ listStyle: "none", margin: 0, padding: 0 }),
-              )}
+              className={cx(stack({ gap: 3 }), css({ listStyle: "none", margin: 0, padding: 0 }))}
             >
               {START_GUIDE.map((item) => (
                 <li

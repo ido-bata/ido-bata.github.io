@@ -98,8 +98,7 @@ unknownを「安全側に2倍」等の任意倍率で補完しない。
 id:
 description:
 type:
-weight: # positive number (> 0) — WU 定義時に producer が保存する canonical field
-original_WU: # positive number (> 0) — `weight === original_WU` を初期値として producer が同時生成する。sampled rework 反映の計算過程でだけ分岐する。bootstrap 入力・rework 比率計算の canonical input。
+weight: # positive number (> 0)
 dependencies: []
 parallelizable: true
 human_required: false
@@ -114,7 +113,6 @@ risk:
 ~~~
 
 Work Unitは絶対時間ではなくproject内の相対作業量である。
-`weight` は WU 定義時に producer が保存する **canonical field** である。後続の `(actual_total_WU - original_WU) / original_WU` 計算および bootstrap 入力は `original_WU` を要求するため、producer は保存時に同値で `original_WU` も生成する（`weight === original_WU` を初期値とし、sampled rework が反映される計算過程でだけ分岐する）。schema を読む側・書く側どちらもこの alias 規則を前提とし、`weight` だけ書き残して `original_WU` を欠落させない。
 `weight` / `original_WU` は必ず正の値とし、0以下のWork Unitを作らない。作業量を持たないgateやmilestoneはWork UnitではなくDAG上のgate / eventとして表現する。
 
 ## Anchor-based WU calibration
@@ -350,7 +348,7 @@ unknownを発見したら、まず4種類へ分類する。
 
 ## Structural unknown
 
-scope、dependency、architecture等が未確定でWork Graph自体が安定しない。
+scope、dependency、architecture等が未確定でWork Graph自体が安定しない。[`github-delivery`](https://github.com/rebuildup/aude-skills/blob/main/skills/github-delivery/SKILL.md) の release scope admission gate（[adaptive-release-batching.md](https://github.com/rebuildup/aude-skills/blob/main/skills/github-delivery/references/adaptive-release-batching.md)）で `critical-path` 基準（`requirement_confirmed`、`bug_reproduced_or_pinpointed`［`bug` は `true`、`feature`/`chore` は `"not-applicable"`］、`acceptance_executable`、`dependency_owner_identified`、`validation_path_defined`、`promoted_by_calendar_only: false`）を満たさない項目は、calendar target だけで `critical-path` へ昇格せず `research-discovery` / `backlog` へ分離する。
 
 結果:
 
@@ -664,88 +662,23 @@ Human review capacity:
 Main bottleneck:
 
 ## Forecast
-
-`Status` に応じて P50 / P80 / P95 の `provenance` と `value` を必ず分岐する。template は次の 3 形を Status ごとに切り替える。
-
-### Status: complete (全 quantile が evidence-backed)
-
-~~~yaml
-Status: complete
+Status:
 P50:
-  value: 2026-09-23
+  value:
   unit: calendar-duration
   provenance: derived
   evidence_ref:
-    - forecast-input-snapshot: 2026-09-16
-    - bootstrap-run: 2026-09-16T18:00Z
 P80:
-  value: 2026-09-30
+  value:
   unit: calendar-duration
   provenance: derived
   evidence_ref:
-    - forecast-input-snapshot: 2026-09-16
-    - bootstrap-run: 2026-09-16T18:00Z
 P95:
-  value: 2026-10-07
+  value:
   unit: calendar-duration
   provenance: derived
   evidence_ref:
-    - forecast-input-snapshot: 2026-09-16
-    - bootstrap-run: 2026-09-16T18:00Z
-~~~
-
-### Status: conditional (sample policy 上、利用できない quantile がある)
-
-値が存在して暫定的な quantile は `provenance: provisional`、値が unavailable な quantile は `value: unavailable` + `provenance: unknown` + `evidence_ref.reason` で表す。
-
-~~~yaml
-Status: conditional
-P50:
-  value: 2026-09-25
-  unit: calendar-duration
-  provenance: provisional
-  evidence_ref:
-    - forecast-input-snapshot: 2026-09-16
-    - bootstrap-run: 2026-09-16T18:00Z
-P80:
-  value: unavailable
-  unit: calendar-duration
-  provenance: unknown
-  evidence_ref:
-    - reason: P80 bootstrap が sample policy 上算出不可
-P95:
-  value: unavailable
-  unit: calendar-duration
-  provenance: unknown
-  evidence_ref:
-    - reason: P95 bootstrap が sample policy 上算出不可
-~~~
-
-### Status: unavailable (forecast 全体を decision-grade に出せない)
-
-~~~yaml
-Status: unavailable
-P50:
-  value: unavailable
-  unit: calendar-duration
-  provenance: unknown
-  evidence_ref:
-    - reason: forecast input の capacity 数値が provisional のまま
-P80:
-  value: unavailable
-  unit: calendar-duration
-  provenance: unknown
-  evidence_ref:
-    - reason: forecast input の capacity 数値が provisional のまま
-P95:
-  value: unavailable
-  unit: calendar-duration
-  provenance: unknown
-  evidence_ref:
-    - reason: forecast input の capacity 数値が provisional のまま
-~~~
-
-decision-grade data として保存する前に必ず `Status` を見て上の template を分岐する。`Status: conditional` / `Status: unavailable` の quantile を `provenance: derived` として保存しない。
+Evidence confidence:
 
 ## Evidence fallbacks
 ...
@@ -760,31 +693,38 @@ decision-grade data として保存する前に必ず `Status` を見て上の t
 ...
 ~~~
 
+P50 / P80 / P95の各`evidence_ref`は、少なくともforecast input snapshotとbootstrap / simulation runを個別に参照する。WU calibration、throughput、agent count、human capacity等、forecastへ入るcapacity数値にも同じrecord形式を適用する。
+
+sample policy上利用できないquantileは、値を捏造せずunavailable / provisionalと表示する。
+
+Acceleration candidateへ数値効果を付ける場合もobserved evidenceまたはsimulationを必要とする。
 
 ---
 
 # Integration with other Skills
 
-## github-delivery
+## [github-delivery](https://github.com/rebuildup/aude-skills/blob/main/skills/github-delivery/SKILL.md)
 
 release / sprint scope、target date、capacity、carry-over判断を行う時は本Skillを参照する。
 IssueのSizeはcalendar durationと同義にしない。
 
 週次sprint cadenceはplanning cadenceであり、「すべてのscopeが1週間で完了する」というestimateではない。
 
-## parallel-orchestration
+active release の進捗・滞留・連続 delta の読み取り専用 evidence snapshot には `scripts/delivery-status/index.mts`（`--snapshot-out` / `--prev-snapshot`）を利用する。GitHub snapshot 単体では calibrated WU や joint observation を供給しないため、sample policy を満たすまで `forecastStatus: unavailable` とし P50/P80/P95 を生成しない。
+
+## [parallel-orchestration](https://github.com/rebuildup/aude-skills/blob/main/skills/parallel-orchestration/SKILL.md)
 
 agent数、WIP、spawn数を増やす前に、現在のbottleneckとparallelism evidenceを確認する。
 agent count増加を線形speedupとして扱わない。
 
 orchestrationから得られるactive agents、blocked time、generation/retry、usage limits等はestimation observationへ利用できる。
 
-## quality-gate
+## [quality-gate](https://github.com/rebuildup/aude-skills/blob/main/skills/quality-gate/SKILL.md)
 
 validation level、CI delay、E2E/manual requirementはdelivery durationへ影響する入力である。
 quality gateをestimate短縮のために弱めない。
 
-## agent-recovery
+## [agent-recovery](https://github.com/rebuildup/aude-skills/blob/main/skills/agent-recovery/SKILL.md)
 
 interruption / reassignment / recoveryによるwall-clock delayやreworkは観測対象とする。
 recovery policy自体をestimate達成のために省略しない。

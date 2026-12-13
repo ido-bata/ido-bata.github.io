@@ -34,25 +34,25 @@ const SOURCE = resolve(OUT_DIR, "404", "index.html");
 function ensure(): void {
   if (!existsSync(OUT_DIR)) {
     throw new Error(
-      `[ensure-pages-404] ${OUT_DIR} が見つかりません。先に 'bun run build' を実行してください。`,
+      `[ensure-404] ${OUT_DIR} が見つかりません。先に 'bun run build' を実行してください。`,
     );
   }
 
   if (existsSync(TARGET)) {
-    console.log(`[ensure-pages-404] ${TARGET} は既に存在します (Pages custom-404 OK)`);
+    console.log(`[ensure-404] ${TARGET} は既に存在します (Pages custom-404 OK)`);
     return;
   }
 
   if (!existsSync(SOURCE)) {
     throw new Error(
-      `[ensure-pages-404] ${SOURCE} が見つかりません。` +
+      `[ensure-404] ${SOURCE} が見つかりません。` +
         `trailingSlash + not-found.tsx の組合せで期待されるパスなので、` +
         `Next.js の出力形式が変わった可能性があります。`,
     );
   }
 
   copyFileSync(SOURCE, TARGET);
-  console.log(`[ensure-pages-404] ${SOURCE} -> ${TARGET} をコピー (Pages custom-404 root)`);
+  console.log(`[ensure-404] ${SOURCE} -> ${TARGET} をコピー (Pages custom-404 root)`);
 }
 
 ensure();

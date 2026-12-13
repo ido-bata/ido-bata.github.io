@@ -9,6 +9,21 @@ export type DiscordJoinButtonProps = {
   className?: string;
 };
 
+/**
+ * Discord brand colors. Intentionally hardcoded (not tokenized): the
+ * button must read as Discord's own surface in both themes.
+ */
+const DISCORD_BLURPLE = "#5865F2";
+const DISCORD_BLURPLE_HOVER = "#4752C4";
+const DISCORD_WHITE = "#FFFFFF";
+
+/** Discord glyph edge length per button size. */
+const ICON_SIZE_BY_BUTTON_SIZE: Record<ButtonSize, number> = {
+  sm: 16,
+  md: 18,
+  lg: 18,
+};
+
 export function DiscordJoinButton({
   href,
   label = "Discord サーバーに参加",
@@ -22,16 +37,16 @@ export function DiscordJoinButton({
       size={size}
       className={cx(
         css({
-          bg: "#5865F2",
-          color: "#FFFFFF",
-          _hover: { bg: "#4752C4", color: "#FFFFFF" },
-          _focusVisible: { color: "#FFFFFF" },
+          bg: DISCORD_BLURPLE,
+          color: DISCORD_WHITE,
+          _hover: { bg: DISCORD_BLURPLE_HOVER, color: DISCORD_WHITE },
+          _focusVisible: { color: DISCORD_WHITE },
         }),
         className,
       )}
     >
       <a href={href} target="_blank" rel="noopener noreferrer">
-        <DiscordIcon size={size === "sm" ? 16 : 18} />
+        <DiscordIcon size={ICON_SIZE_BY_BUTTON_SIZE[size]} />
         <span>{label}</span>
       </a>
     </Button>

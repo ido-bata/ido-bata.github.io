@@ -82,8 +82,7 @@ export const rules: RulesContent = {
   prohibited: {
     id: "prohibited",
     title: "禁止行為",
-    body:
-      "禁止行為の全体は次の行動規範を参照してください。主なものは次の通りです。",
+    body: "禁止行為の全体は次の行動規範を参照してください。主なものは次の通りです。",
     links: [
       {
         label: "行動規範",

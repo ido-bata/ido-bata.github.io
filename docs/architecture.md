@@ -39,6 +39,7 @@
 │   ├── release.md
 │   ├── security.md
 │   ├── troubleshooting.md
+│   ├── CHANGELOG.md
 │   └── adr/                # Architecture Decision Records
 ├── src/
 │   ├── app/                # Next.js App Router
@@ -54,7 +55,6 @@
 ├── .prettierrc.json
 ├── README.md
 ├── CONTRIBUTING.md
-├── CHANGELOG.md
 ├── AGENTS.md               # AI エージェント向け dispatcher
 └── CLAUDE.md               # Claude Code 向け dispatcher
 ```

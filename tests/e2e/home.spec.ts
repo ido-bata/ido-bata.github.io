@@ -43,3 +43,32 @@ test.describe("Home page (static export)", () => {
     });
   }
 });
+
+/**
+ * CommunityVisual responsive layout (#105).
+ *
+ * The Discord-window mockup folds into a horizontal channel strip on
+ * base and keeps the 3/9 two-rail split from `md`. Pixel snapshots are
+ * not used (font rendering differs across runner environments); the
+ * functional invariant is that the mockup never widens the document
+ * beyond the viewport at any of the reference widths.
+ */
+test.describe("CommunityVisual responsive layout (#105)", () => {
+  for (const width of [375, 768, 1024, 1280, 1440]) {
+    test(`no horizontal overflow at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      const visual = page.getByLabel("いど端の活動イメージ");
+      await expect(visual).toBeVisible();
+
+      // The active channel and its category context stay readable in
+      // the folded strip and the two-rail layout alike.
+      await expect(visual.getByText("ひとりごと").first()).toBeVisible();
+
+      const overflowPx = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflowPx, `horizontal overflow at ${width}px viewport`).toBeLessThanOrEqual(0);
+    });
+  }
+});

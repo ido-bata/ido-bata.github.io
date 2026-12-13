@@ -1,9 +1,29 @@
 ---
 name: quality-gate
 description: project固有のstack・framework・runtimeに合わせてquality gateと動作確認レベルを設計・実行・更新する時に使用する。
+keywords:
+  - release verification
+  - checks
+  - repeatable checks
+  - clean machine
+  - test suite
+  - ci
+  - quality gate
+  - verification
+  - lint
+  - test
+  - quality checks
+metadata:
+  requires-skills: system-quality
 ---
 
 # Quality Gate
+
+## 全体品質との接続
+
+[system-quality](https://github.com/rebuildup/aude-skills/blob/main/skills/system-quality/SKILL.md) が扱う要求保存、アンチケース排除、改善比較をproject-local gateへ接続する。必要解析と自前コード・script・設定・Skillの適用範囲を照合し、無分類・未実行を成功にしない。違反混入は固有診断による拒否を確認し、crashやtimeoutは検出成功にしない。検査・抑制・対象除外・期待値の変更は信頼された比較元と照合する。候補自身がgateを変更・迂回できるなら独立強制は未成立である。
+
+要求充足、既知違反の排除、実証された改善の取込みを区別する。必須の未成立条件や実証された劣位を残して完了にしない。検査合格は最適性の証明ではない。検査の実行段階は既存のstage契約に従い、早期検証とrelease検証を混同しない。
 
 quality gateは固定bundleではない。
 
@@ -137,6 +157,29 @@ UI/UX、native platform、hardware integration等でautomationが十分でない
 
 manual verificationを暗黙の「見た感じOK」にしない。手順・期待結果・artifactを残す。
 
+UI/native変更の視覚検証・レビュー handoff（検証摩擦低減・最終revision鮮度・機械検査の限界・独立コールドレビュー分離を含む）は [visual/native review handoff](references/visual-review-handoff.md) に従う。非視覚taskへ一律適用しない。
+
+複数OSで動作する対象は [execution placement](https://github.com/rebuildup/aude-skills/blob/main/organization/execution-placement.md) を適用し、実OS/deviceで検証する。WSL/Windows/macOSは互換ではない。
+
+### Verification Executor / native environment
+
+verificationはimplementation workerと同じworkspace topologyを必須にしない。ADR-0020に従い、検証対象をimmutable candidate identityへpinし、environment identityとevidence provenanceを記録する。
+
+最低限のevidence shape:
+
+```text
+candidate_identity
+environment_identity
+procedure_or_command
+observed_result
+evidence_artifacts
+source_mutation_observed
+```
+
+Windows-native、macOS-native、GUI application、physical device、installed build、CI runner等のsingleton environmentは、必要ならexclusive lease / serializationで安全に使用する。worktreeを作れないこと自体をverification skip理由にしない。実機確認・lease・release gateは前面操作や代替GUI手段の承認ではない。[debug-execution](https://github.com/rebuildup/aude-skills/blob/main/skills/debug-execution/SKILL.md) に従い、許可経路がなければBLOCKED/NOT_RUN。
+
+unexpectedなtracked source/config mutationが確認されたvalidationは、current candidateのclean evidenceとして扱わずreconcile/re-runする。
+
 ## 3. 動作確認ゲートを変更riskから決める
 
 全ticketに全test levelを機械的に要求しない。
@@ -164,16 +207,16 @@ manual verificationを暗黙の「見た感じOK」にしない。手順・期�
 | user journey/navigation/auth | integration/contract + E2E |
 | external API adapter | unit + contract/integration + failure-path test |
 | build/package/container | build/package + smoke |
-| release branch | full applicable integration + critical E2E/smoke + release-specific checks |
-| security fix | regression test + vulnerable-path verification + applicable integration/E2E |
+| frozen release candidate | full applicable integration + critical E2E/smoke + release-specific checks |
+| security fix | regression test + vulnerable-path verification + applicable integration/E2E + affected [`security-audit`](https://github.com/rebuildup/aude-skills/blob/main/skills/security-audit/SKILL.md) coverage revalidation when applicable |
 
-これはfixed universal matrixではない。framework official guidanceとproject architectureでcompileする。
+これはfixed universal matrixではない。framework official guidanceとproject architectureでcompileする。詳細: [stage placement](references/verification-stage-placement.md)（ADR-0036）。
 
 ## 4. Quality profileをproject-localにcompileする
 
 通常taskで毎回再調査しなくて済むよう、**再現可能なcanonical quality profileをrepository-controlled stateとして必ず保存する。**
 
-profileはproject conventionsに合う場所へ置く。標準候補は `quality/profile.yaml`、`quality/profile.json`、または同等のmachine-readable project-local configとし、既存のcanonical configがある場合はそれを再利用する。
+profileはnative canonical configを再利用し、独立設定が必要な場合は `.config/quality.json` に限定する。test種別は実行条件でありdirectory分類ではない。[配置契約](https://github.com/rebuildup/aude-skills/blob/main/skills/onboarding/SKILL.md#2-mandatory-artifact-placement) に従う。
 
 profileには最低限:
 
@@ -188,9 +231,10 @@ profileには最低限:
 - stack reconciliation/revalidation policy
 - release gate
 - canonical validation entry points
-- required CI checks
+- configured CI checks when present
 - coverage policy when meaningful
 - browser/device/OS/architecture matrix
+- native/device/GUI verificationのcandidate materializationとenvironment ownership policy
 - CI trigger semantics (`pull_request` / `push` / schedule / dispatch / comment/review event)
 - runner policyとplatform matrixの起動条件
 - expensive/native/platform-specific gateの適用条件
@@ -215,6 +259,28 @@ validate:release
 実command名はproject conventionに合わせる。
 
 例外として、platform制約等で1つのlocal commandへ完全統合できない場合は、profileにその適用条件・runner/platform・required evidenceを明示し、agent/CIが別々の暗黙gateを選ばないようにする。
+
+## 4.1 Semantic validation evidence verification
+
+commit / PRのcombined statusが `success` であることだけをquality gate成功の証拠にしない。
+
+repository policy / quality profileは、release・ticket・runtime等の各candidateに対して **どのvalidationがapplicableか** をmachine-readableまたは一意に判定可能な形で持つ。validation identityはlocal deterministic commandでもCI job/checkでもよく、CIの存在や成功を全project共通の必須条件にはしない。
+
+CI/checkが存在する場合は最低限、次を確認する:
+
+- check context / job名がcandidate SHA上に実在する
+- checkが検証対象のcurrent SHA / current PR headを対象としている
+- known failureを無視していない
+- skipped / neutral / cancelled / unrelated bot successをapplicable validationの代替にしない
+- 同名checkでも別workflow / 別event semanticsなら誤同定しない
+- Draftのためreviewをskipしたbot status等をrelease validation成功として数えない
+- current SHAへ更新後、staleな以前のgreenを再利用しない
+
+**validation implementation exists** と **branch protection enforcement** は別invariantとして扱う。
+
+ADR-0016のdefault `main` protectionではfixed required status checksを設定しない。workflowやdeterministic gateが存在しても、それをrulesetのrequired statusへ自動登録しない。repositoryが明示的に安定したrequired status checkを採用する場合だけ、quality profileにそのidentityと適用範囲を記録する。
+
+release-source制約は架空のrequired checkで補わず、merge executor / release automationが `base == main` のとき `head == current release-*` を検証する。
 
 ## 5. 調査だけで終わらず実装する
 
@@ -263,7 +329,7 @@ frameworkが特定領域をE2E/real runtimeで検証することを推奨する�
 
 ## 7.1 Delivery-estimation integration
 
-`agent-delivery-estimation` がdelivery forecastを行う場合、quality gateは次の観測値を提供できる形にする。
+[`agent-delivery-estimation`](https://github.com/rebuildup/aude-skills/blob/main/skills/agent-delivery-estimation/SKILL.md) がdelivery forecastを行う場合、quality gateは次の観測値を提供できる形にする。
 
 - validation level / required gate
 - CI started/completed duration
@@ -314,7 +380,7 @@ expected CI usage ≈ trigger frequency × started jobs × billed duration × ru
 通常のdefault:
 
 - ticket/feature branch: `pull_request` でintegration gate
-- `main` / release trunk / tag: `push` でpost-mergeまたはrelease-specific gate
+- `main` / tag: post-merge確認。release trunk pushは軽量health、full release gateはfreeze後に実行
 - manual deep verification: `workflow_dispatch`
 - periodic verificationに実際の意味がある場合のみ `schedule`
 
@@ -334,7 +400,7 @@ Windows/macOS/native/device/browser matrix等のexpensive platform verification�
 
 - platform/native関連pathが変更された
 - platform-specific behavior / packaging / process invocationが変更された
-- release candidate / release trunk / tag
+- frozen release candidate / tag
 - explicit label / manual dispatchによるfull verification
 - required compatibility matrixを定期的に再確認する必要がある
 
@@ -386,7 +452,7 @@ hung process / deadlock / unavailable serviceで数十分〜数時間runnerを�
 
 PR verificationの一時artifactとrelease artifactを同じretention policyにしない。
 
-- CI evidence / debug artifact: 必要な期間だけ短く保持
+- CI evidence / debug artifact: 必要な期間だけ短く保持。生データは [project-local .tmp contract](https://github.com/rebuildup/aude-skills/blob/main/skills/onboarding/references/temporary-artifacts.md) に集約し、永続証跡は必要なものだけ昇格
 - release deliverable: release policyに従う
 - artifactが不要ならuploadしない
 - cacheは実測でbuild/test時間を改善する場合に使う
@@ -399,7 +465,7 @@ storage削減とActions minutes削減を混同しない。現在のbottleneckを
 
 - quota不足を理由にrequired verificationを無断削除する
 - native/platform testを単に消してgreenにする
-- required checkをdisableしてusage問題を隠す
+- required verificationをdisableしてusage問題を隠す
 - self-hosted runnerへ移せば安全性検討不要とみなす
 
 高コストverificationが必要なら、PR every-commitからrelease gate / change-sensitive gate / manual full gateへ移せないか評価する。
@@ -419,6 +485,20 @@ budgetはworkflow設計の代替ではない。
 3. optimized baselineを1 billing cycle観測
 4.通常利用 + 合理的headroomにbudgetを設定
 5. usage spike時は「回数」ではなくrunner/job単位で再計測
+
+### 8.11 反復テストの適応的な頻度制御
+
+初期化・再整備時は既存runnerの差分実行とcacheを優先して調査する。必要であれば、**決定的な任意workerテスト**だけに履歴ベースの頻度減衰をopt-inで導入する（[実装例と適用条件](https://github.com/rebuildup/aude-skills/blob/main/templates/quality/README.md)、ADR-0033）。
+
+検証入力・環境・commandの同一性が不明、または変更・失敗・履歴欠損時は実行する。延期は成功ではない。required worker / integration / CI / release / security / native / deviceのgateは減衰によって省略しない。
+
+quality profileに対象check、入力・環境の識別、最大間隔、強制実行入口、延期結果、測定・撤去条件を残す。状態はworkerごとに隔離し、他の環境へ流用しない。
+
+### 8.12 増分変更の構造品質
+
+新規実装・追加時はformatter・lint・型検査とは別に、[code-naming](https://github.com/rebuildup/aude-skills/blob/main/skills/code-naming/SKILL.md) と [system-quality](https://github.com/rebuildup/aude-skills/blob/main/skills/system-quality/SKILL.md) に基づき、影響範囲の新旧ファイル・兄弟entry・責務の所有者・import・利用側をコードで評価する。今回の変更が生んだ重複・曖昧な命名・階層不整合は、同じticketで解消する。後日のリファクタリングは受入の代わりにならない。
+
+機械判定可能な違反は低コストのproject-local検査で拒否する。新規Pythonスクリプト導入のPR差分検査とADR例外境界は [python-guard](references/python-guard.md)（実装: [check-python.mts](https://github.com/rebuildup/aude-skills/blob/main/checks/gates/check-python.mts) / 根拠: [ADR-0001](https://github.com/rebuildup/aude-skills/blob/main/docs/adr/ADR-0001.md) §11）に従う。ファイル数や共通prefixだけで意味の良否を決めず、残る意味判断は実コードの差分と周辺構造で確認する。自己申告を独立強制と呼ばず、通常ticketへrelease候補のGUI・full E2Eを追加しない。
 
 ## 9. Worker gate
 
@@ -442,10 +522,10 @@ PR topologyは固定しない:
 最低限:
 
 - acceptance criteriaに対応するverification
-- changed boundaryに必要なunit/smoke/integration/contract/E2E
-- formatter/lint/type/static/build等のapplicable checks
+- changed boundaryに必要なticket-applicable focused unit/contract/targeted integration
+- formatter/lint/type/static/必要なtargeted build等のapplicable checks
 - required CI checks
-- current head SHAとvalidation evidenceの一致
+- current head SHAまたはcurrent head SHA / snapshotにprovenanceで結び付いたimmutable artifact identityとvalidation evidenceの一致
 - immediate PR base / target release trunkとのstaleness確認
 
 「all unit tests green」だけをintegration completionにしない。
@@ -459,7 +539,7 @@ stack predecessorがreview/rebase/updateで変化した場合、affected downstr
 - previous `validated_sha` とcurrent head SHAを比較
 - SHAが変わったdownstream ticketではaffected required verificationを再実行
 - old green resultをcurrent headのpassとして流用しない
-- required CI/checksをcurrent headで再評価
+- configured CI/checksが存在する場合はcurrent headで再評価
 - predecessor contract/API/schema変更時はdependent contract/integration testを優先して再評価
 
 単なるbranch ref名ではなくresolved immutable SHAをvalidation identityにする。
@@ -481,18 +561,28 @@ stack predecessorがreview/rebase/updateで変化した場合、affected downstr
 - upgrade/backward-compatibility
 - release-like environment smoke
 
-## 13. PR Done gate
+## 13. PR readiness gate
 
 - Issue acceptance criteriaを満たす
 - required verification levelを満たす
-- required CI/checksがcurrent SHAで成功
+- configured CI/checksが存在する場合はcurrent SHAで失敗を残していない
 - blocking review解消
 - known limitationを隠さない
 - target release trunk / immediate predecessorとのstaleness確認
 - stack update後のaffected revalidation完了
 - PR metadata / linked Issueがcurrent delivery stateと一致
 
+このreadiness gateを満たしたopen PRはDraftのまま残さず、速やかにReady for reviewへ遷移する。userからの明示的なReady化指示を待たない。PR作成時点ですでにこのgateを満たしている場合は最初からReadyとして作成し、形式的なDraft -> Ready往復を行わない。Draftはこのgate未達でimplementation/integrationがactiveな場合だけ使用する。
+
+**Readyはticket Doneではない。** ticket-class PRは[`github-delivery`](https://github.com/rebuildup/aude-skills/blob/main/skills/github-delivery/SKILL.md) / ADR-0027に従ってそのままautonomous landingへ進み、target release trunk到達後のlinked Issue closeとsafe branch cleanupまで完了して初めてticket lifecycleが完遂する。release-classだけはReady後にexplicit release authorization gateで停止する。
+
+### 13.1 Review finding persistence / recurrence tracking
+
+GitHub への Issue / PR review 投稿が権限・rate-limit・validation・own-PR `REQUEST_CHANGES` 制約・network 障害で失敗した場合は、finding を揮発させず `scripts/review-findings/cli.mts`（詳細: [`scripts/review-findings/README.md`](https://github.com/rebuildup/aude-skills/blob/main/scripts/review-findings/README.md)）へ永続化する。再送時の重複起票防止・`own-pr-request-changes` 時のコメントフォールバック・40 桁 exact head SHA による解消検証・再発検出・scope 変更の owner 承認分離は同台帳で管理する。
+
 ## 14. False green禁止
+
+actual executionとreported claimの照合（fail-closedと0件実行silent passの区別、CI event/ref一致、prose invariant乖離防止）は [gate-honesty](references/gate-honesty.md) に従う。
 
 禁止:
 

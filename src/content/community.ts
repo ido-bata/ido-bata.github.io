@@ -6,8 +6,7 @@ export const ADMINISTRATOR = {
   // 管理者のプロフィール写真は Twitter (pbs.twimg.com) から直接読み込む。
   // 配信側で CDN が長期キャッシュしてくれるため静的書き出しと相性が良い。
   // next.config.ts の images.remotePatterns でこの hostname のみ許可している。
-  profileImageUrl:
-    "https://pbs.twimg.com/profile_images/2034243179176960000/ZcmwOt4U_400x400.jpg",
+  profileImageUrl: "https://pbs.twimg.com/profile_images/2034243179176960000/ZcmwOt4U_400x400.jpg",
   summary: "いど端の運営と、サーバーを支えるツール・活動の設計を行っています。",
 } as const;
 

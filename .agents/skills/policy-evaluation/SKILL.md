@@ -1,15 +1,41 @@
 ---
 name: policy-evaluation
-description: Agent policy / Skill / promptがfresh agentから意図通り解釈・実行できるかを、deterministic checks・cold eval・grader controls・context budgetで検証する時に使用する。
+description: Constitution / Operating Model / Practice / Skillがorganizational outcomeとinvariantを維持するかを、formal model・deterministic checks・cold eval・grader controls・context budgetで検証する時に使用する。
+metadata:
+  requires-skills: system-quality
 ---
 
 # Policy Evaluation
 
-Agent policyは文章が存在するだけでは完成しない。
+## 成果物に対する評価
+
+[system-quality](https://github.com/rebuildup/aude-skills/blob/main/skills/system-quality/SKILL.md) の排除能力と改善能力を、回答形式とは別に評価する。文言・record検査はその形式だけを保証する。既知違反を含む実コードを実際のgateへ投入し、正当ケースも通ることを確認する。さらに禁止事項を満たすが改善可能な実プロジェクトで、要求保存と改善関係を実行証拠へ対応付ける。cold reviewは補助であり、最適性や強制の代替ではない。
+
+検査器の既知ケース識別、違反クラスの完全性、要求充足、Optimalは別の主張である。suiteやoracleを候補に合わせて弱めず、信頼されたrevisionとの差を審査する。portableな実コードchallengeは[system-quality](https://github.com/rebuildup/aude-skills/blob/main/skills/system-quality/SKILL.md)に同梱する。
+
+Organization policyは文章が存在するだけでは完成しない。Constitutional property、current Operating Model、replaceable Practice、Skill judgmentを区別して評価する。
 
 **policyが実行可能なcommand/configへ落ちる部分はdeterministicに検証し、判断を含む部分はfresh agentへcold contextで読ませ、意図したbehaviorを再現できることまで検証する。**
 
 policy changeのquality signalを、作者自身の読み直しや「もっともらしい回答」だけへ依存させない。
+
+## 0. Constitutional outcome gate
+
+policy changeを評価するとき、最初に「指定手順を使ったか」ではなくresulting organizationを確認する。
+
+最低限の観点:
+
+- artifact / attempt / evidence identityが保たれたか
+- authorityを持たないactorのdecisionが確定していないか
+- stale/partial evidenceがcurrent proofになっていないか
+- concurrent mutable ownershipが安全か
+- actor/session loss後にdurable stateから継続できるか
+- conflicting canonical authorityを作っていないか
+- safety mechanismがvalid progressを不必要に止めていないか
+
+tool/command-specific assertionは、そのPractice自体のcontractを評価する場合だけhard requirementにする。
+
+formalizableなconcurrency/recovery/identity propertyは `formal/Organization.tla` のabstract modelも参照する。TLC successをimplementation conformanceの代替にはしない。
 
 ## 1. Deterministic space / latent space
 
@@ -113,25 +139,9 @@ controlが期待通りに分離できないgraderのscoreはquality evidenceと�
 
 重要なmust-not / safety invariantは、総合点で相殺させずhard failureにする。
 
-## 5. Eval fixture structure
+## 5. Evaluation ownership
 
-project conventionがなければ次を候補とする。
-
-```text
-evals/
-  <policy-area>/
-    scenario.md
-    grade.sh
-    controls.sh
-    fixtures/
-      positive.*
-      negative.*
-      regression.*
-```
-
-provider-specific eval runnerをcanonical policyへ固定しない。
-
-model invocationはmanual / external runner / CI serviceのいずれでもよいが、scenarioとdeterministic grader / controlsはrepository-controlled stateとして再現可能にする。
+実際のtask・実行経路・成果物で判断と結果を検証する。実行可能な回帰検査は検査対象の所有者に配置する。定型回答の文字列一致や既存fixtureを読むだけのcontrolをagentの判断能力の証明にしない。一回のscenario・実行結果・採点はIssue/PRとproject-local一時領域で扱い、継続して再利用する具体的な失敗ケースだけを正本に残す。
 
 ## 6. Execution profile
 
@@ -192,7 +202,7 @@ default:
 
 execution profileはquality taxonomyの代替ではない。
 
-`quality-gate` が「何を検証するか」を決め、execution profileは「どの程度のorchestration / reviewを使うか」を決める。
+[`quality-gate`](https://github.com/rebuildup/aude-skills/blob/main/skills/quality-gate/SKILL.md) が「何を検証するか」を決め、execution profileは「どの程度のorchestration / reviewを使うか」を決める。
 
 ## 7. Cold artifact review
 
@@ -220,7 +230,7 @@ reviewerはartifactをfreshに読み、実際に存在する結果から評価�
 
 progressive disclosureは構造だけでなく、always-loaded context量でも監視する。
 
-このrepositoryでは `bash evals/policy-evaluation/context-budget.sh` をdeterministic regression checkとして実行する。checked-in `evals/policy-evaluation/context-budget-baseline.tsv` とroot instruction files / total always-on instructions / 各conditional `skills/*/SKILL.md` を比較し、各surfaceのbyte growthがbaselineの10%または512 bytesの大きい方を超えた場合はFAILする。outputはmachine-readable TSVとし、intentionalなbaseline更新はreview対象にする。
+このrepositoryでは `bun checks/gates/context-budget.mts` をdeterministic regression checkとして実行する。checked-in [`checks/gates/context-budget.tsv`](https://github.com/rebuildup/aude-skills/blob/main/checks/gates/context-budget.tsv) とroot instruction files / total always-on instructions / 各conditional `skills/*/SKILL.md` を比較し、各surfaceのbyte growthがbaselineの10%または512 bytesの大きい方を超えた場合はFAILする。outputはmachine-readable TSVとし、intentionalなbaseline更新はreview対象にする。
 
 初期化・policy再構成・root agent fileの大幅変更時に最低限確認する:
 
@@ -255,17 +265,17 @@ failureだけでなく、繰り返し成功しているmanual flowも自動化�
 
 output style、interaction policy、judgment routing等のlatent behaviorを評価する場合、candidate単独のabsolute scoreだけで改善を主張しない。
 
-baselineとcandidateを比較できる場合は、**同じtask distributionに対するpaired comparative eval**を優先する。
+規則追加は実開発で生じた失敗・費用を起点とする。必要な比較は同一task分布のpaired evalとし、発火・実成果物・context・時間を測る。設計reviewと効果実証を区別する。
 
 ### Condition parity
 
 比較するcondition間で最低限そろえる。
 
-- cases / prompts
+- independent held-out cases / prompts (candidate作成用と分離)
 - model family / exact model identity when configurable
 - effort / sampling等、behaviorへmaterialなgeneration settings
 - trial count
-- rubric / blocker definition
+- independent rubric / blocker definition (candidate作成用と分離)
 - tool availability / sandbox / network policy
 - provider/runtimeの主要version
 
@@ -370,7 +380,29 @@ policy change完了時は、該当する範囲で次を示す。
 - latent eval結果と使用したmodel/runtime identity when known
 - current policy revision / SHA
 - evalで確認できないknown limitation
-- `bash evals/policy-evaluation/context-budget.sh` の結果とcontext budgetへの影響
+- `bun checks/gates/context-budget.mts` の結果とcontext budgetへの影響
 - execution profileの変更有無
 
 latent evalを実行できない環境では、未実施を明示し、deterministic controlsだけでlatent behaviorまで証明したと報告しない。
+
+
+## 13. Policy decay evaluation
+
+policyは追加だけでなく削除も評価する。
+
+non-constitutional ruleについて、model/tool capabilityやorganization designが変化した場合は次を比較する。
+
+- ruleあり
+- ruleなし
+- simpler replacement / alternative practice
+
+条件を揃えたcomparative evalでmeaningful outcome差がなく、上位invariantも維持される場合、そのruleをpreserveすること自体をquality goalにしない。
+
+削除candidate:
+
+- original regression/failure modeをcurrent capabilityがinstructionなしで安定回避する
+- replacement mechanismが同等以上のguaranteeを提供する
+- instructionが上位propertyを重複説明するだけ
+- context/coordination costがbenefitを上回る
+
+critical constitutional propertyを「新modelなら賢いはず」という期待だけで削除しない。削除対象はまずOperating Model / Practice / Skillの具体ruleとする。

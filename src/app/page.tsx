@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { CommunityVisual } from "@/components/CommunityVisual";
 import { DiscordJoinButton } from "@/components/DiscordJoinButton";
 import { DISCORD_INVITE } from "@/lib/env";
+import { DISCORD_STATS, DISCORD_STATS_DATE } from "@/content/discord-stats";
 import { CHANNELS, CHANNEL_CATEGORIES, getChannelPreviewByCategory } from "@/content/channels";
 import { IDOBATA_TIME } from "@/content/activities";
 import { FEATURED_PROJECTS, getProjectPath } from "@/content/projects";
@@ -150,17 +151,11 @@ export default function Home() {
           the content container so the Hero's wider composition
           reads as a band, not the default width for the whole
           page. */}
-      <section
-        aria-labelledby="hero-heading"
-        className={cx(section({ variant: "flow" }))}
-      >
+      <section aria-labelledby="hero-heading" className={cx(section({ variant: "flow" }))}>
         <div className={cx(container({ size: "wide" }))}>
           <div className={cx(grid({ cols: 12, gap: 6 }), css({ alignItems: "center" }))}>
             <div
-              className={cx(
-                stack({ gap: 5 }),
-                css({ gridColumn: { base: "1", md: "span 5" } }),
-              )}
+              className={cx(stack({ gap: 5 }), css({ gridColumn: { base: "1", md: "span 5" } }))}
             >
               {/* Eyebrow + h1 is the page-opening identity, not a
                   catchphrase. "つくる途中を、持ち寄る。" and the
@@ -201,6 +196,16 @@ export default function Home() {
                   <Link href="/welcome">初めての方へ</Link>
                 </Button>
               </div>
+              <p
+                className={css({
+                  fontSize: "xs",
+                  color: "fg.subtle",
+                  lineHeight: "tight",
+                })}
+              >
+                メンバー {DISCORD_STATS.memberCount}人・オンライン {DISCORD_STATS.onlineCount}人（
+                {DISCORD_STATS_DATE} 時点）
+              </p>
             </div>
             <div className={css({ gridColumn: { base: "1", md: "span 7" }, minW: 0 })}>
               <CommunityVisual />
@@ -212,183 +217,185 @@ export default function Home() {
       {/* Rest of the page — content container ─────────────── */}
       <div className={cx(container({ size: "content" }))}>
         {/* Tools & activities ───────────────────────────────── */}
-      <section
-        aria-labelledby="utility-heading"
-        className={cx(
-          section({ variant: "flow" }),
-          css({ borderTop: "1px solid", borderColor: "border.hairline" }),
-        )}
-      >
-        <div className={cx(grid({ cols: 12, gap: 6 }))}>
-          <div className={cx(sectionHeading, css({ gridColumn: { base: "1", md: "span 3" } }))}>
-            <p className={sectionLabel}>Tools &amp; activities</p>
-            <h2
-              id="utility-heading"
-              className={css({ fontSize: "2xl", fontWeight: "bold", color: "fg.DEFAULT" })}
-            >
-              使えるもの
-            </h2>
-          </div>
-          <div className={cx(stack({ gap: 5 }), css({ gridColumn: { base: "1", md: "span 9" } }))}>
-            <div
-              className={css({
-                display: "grid",
-                gridTemplateColumns: { base: "1fr", md: "repeat(3, minmax(0, 1fr))" },
-                gap: "5",
-              })}
-            >
-              <Link href={IDOBATA_TIME.path} className={featureLink}>
-                <span className={sectionLabel}>毎日 {IDOBATA_TIME.time}</span>
-                <strong className={css({ fontSize: "xl" })}>{IDOBATA_TIME.name}</strong>
-                <span className={css({ color: "fg.muted", lineHeight: "relaxed" })}>
-                  {IDOBATA_TIME.summary}
-                </span>
-              </Link>
-              {FEATURED_PROJECTS.map((project) => (
-                <Link key={project.slug} href={getProjectPath(project)} className={featureLink}>
-                  <span className={sectionLabel}>{project.eyebrow}</span>
-                  <strong className={css({ fontSize: "xl" })}>{project.name}</strong>
-                  <span className={css({ color: "fg.muted", lineHeight: "relaxed" })}>
-                    {project.summary}
-                  </span>
-                </Link>
-              ))}
+        <section
+          aria-labelledby="utility-heading"
+          className={cx(
+            section({ variant: "flow" }),
+            css({ borderTop: "1px solid", borderColor: "border.hairline" }),
+          )}
+        >
+          <div className={cx(grid({ cols: 12, gap: 6 }))}>
+            <div className={cx(sectionHeading, css({ gridColumn: { base: "1", md: "span 3" } }))}>
+              <p className={sectionLabel}>Tools &amp; activities</p>
+              <h2
+                id="utility-heading"
+                className={css({ fontSize: "2xl", fontWeight: "bold", color: "fg.DEFAULT" })}
+              >
+                使えるもの
+              </h2>
             </div>
-            <Link href="/projects" className={viewAllLink}>
-              すべてのプロジェクトを見る <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Discord ─────────────────────────────────────────── */}
-      <section
-        aria-labelledby="channels-heading"
-        className={cx(
-          section({ variant: "flow" }),
-          css({ borderTop: "1px solid", borderColor: "border.hairline" }),
-        )}
-      >
-        <div className={cx(grid({ cols: 12, gap: 6 }))}>
-          <div className={cx(sectionHeading, css({ gridColumn: { base: "1", md: "span 3" } }))}>
-            <p className={sectionLabel}>Discord</p>
-            <h2
-              id="channels-heading"
-              className={css({ fontSize: "2xl", fontWeight: "bold", color: "fg.DEFAULT" })}
+            <div
+              className={cx(stack({ gap: 5 }), css({ gridColumn: { base: "1", md: "span 9" } }))}
             >
-              チャネルから探す
-            </h2>
-          </div>
-          <div className={css({ gridColumn: { base: "1", md: "span 9" } })}>
-            <div className={cx(stack({ gap: 5 }))}>
-              <p className={css({ color: "fg.muted", lineHeight: "relaxed", maxW: "60ch" })}>
-                {CHANNEL_CATEGORIES.length}
-                カテゴリ、{CHANNELS.length}
-                チャネル。テキスト、フォーラム、音声、ステージを用途で分けています。
-              </p>
               <div
                 className={css({
                   display: "grid",
-                  gridTemplateColumns: {
-                    base: "1fr",
-                    md: "repeat(3, minmax(0, 1fr))",
-                  },
+                  gridTemplateColumns: { base: "1fr", md: "repeat(3, minmax(0, 1fr))" },
                   gap: "5",
                 })}
               >
-                {CHANNEL_PREVIEW.map((group) => (
-                  <div
-                    key={group.category}
-                    className={cx(
-                      stack({ gap: 3 }),
-                      css({
-                        padding: "5",
-                        bg: "bg.subtle",
-                        borderRadius: "lg",
-                      }),
-                    )}
-                  >
-                    <p
-                      className={css({
-                        fontSize: "2xs",
-                        color: "fg.subtle",
-                        letterSpacing: "0.08em",
-                        textTransform: "uppercase",
-                        fontWeight: "semibold",
-                      })}
-                    >
-                      {group.category}
-                    </p>
-                    <ul
-                      className={cx(
-                        stack({ gap: 3 }),
-                        css({ listStyle: "none", margin: 0, padding: 0 }),
-                      )}
-                    >
-                      {group.channels.map((channel) => (
-                        <li
-                          key={channel.name}
-                          className={css({
-                            display: "grid",
-                            gridTemplateColumns: "1rem minmax(0, 1fr)",
-                            gap: "2",
-                            alignItems: "start",
-                          })}
-                        >
-                          <span
-                            aria-hidden="true"
-                            className={css({
-                              fontFamily: "mono",
-                              color: "fg.subtle",
-                              fontSize: "sm",
-                              lineHeight: "tight",
-                            })}
-                          >
-                            {channel.type === "voice" ? "◉" : "#"}
-                          </span>
-                          <div
-                            className={css({
-                              display: "flex",
-                              flexDirection: "column",
-                              minW: 0,
-                            })}
-                          >
-                            <p
-                              className={css({
-                                fontSize: "sm",
-                                fontWeight: "semibold",
-                                color: "fg.DEFAULT",
-                                lineHeight: "tight",
-                              })}
-                            >
-                              {channel.name}
-                            </p>
-                            <p
-                              className={css({
-                                fontSize: "xs",
-                                color: "fg.muted",
-                                lineHeight: "relaxed",
-                                margin: 0,
-                              })}
-                            >
-                              {channel.description}
-                            </p>
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                <Link href={IDOBATA_TIME.path} className={featureLink}>
+                  <span className={sectionLabel}>毎日 {IDOBATA_TIME.time}</span>
+                  <strong className={css({ fontSize: "xl" })}>{IDOBATA_TIME.name}</strong>
+                  <span className={css({ color: "fg.muted", lineHeight: "relaxed" })}>
+                    {IDOBATA_TIME.summary}
+                  </span>
+                </Link>
+                {FEATURED_PROJECTS.map((project) => (
+                  <Link key={project.slug} href={getProjectPath(project)} className={featureLink}>
+                    <span className={sectionLabel}>{project.eyebrow}</span>
+                    <strong className={css({ fontSize: "xl" })}>{project.name}</strong>
+                    <span className={css({ color: "fg.muted", lineHeight: "relaxed" })}>
+                      {project.summary}
+                    </span>
+                  </Link>
                 ))}
               </div>
-              <Link href="/channels" className={viewAllLink}>
-                すべてのチャネルを見る <span aria-hidden="true">→</span>
+              <Link href="/projects" className={viewAllLink}>
+                すべてのプロジェクトを見る <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* People & source ────────────────────────────────────
+        {/* Discord ─────────────────────────────────────────── */}
+        <section
+          aria-labelledby="channels-heading"
+          className={cx(
+            section({ variant: "flow" }),
+            css({ borderTop: "1px solid", borderColor: "border.hairline" }),
+          )}
+        >
+          <div className={cx(grid({ cols: 12, gap: 6 }))}>
+            <div className={cx(sectionHeading, css({ gridColumn: { base: "1", md: "span 3" } }))}>
+              <p className={sectionLabel}>Discord</p>
+              <h2
+                id="channels-heading"
+                className={css({ fontSize: "2xl", fontWeight: "bold", color: "fg.DEFAULT" })}
+              >
+                チャネルから探す
+              </h2>
+            </div>
+            <div className={css({ gridColumn: { base: "1", md: "span 9" } })}>
+              <div className={cx(stack({ gap: 5 }))}>
+                <p className={css({ color: "fg.muted", lineHeight: "relaxed", maxW: "60ch" })}>
+                  {CHANNEL_CATEGORIES.length}
+                  カテゴリ、{CHANNELS.length}
+                  チャネル。テキスト、フォーラム、音声、ステージを用途で分けています。
+                </p>
+                <div
+                  className={css({
+                    display: "grid",
+                    gridTemplateColumns: {
+                      base: "1fr",
+                      md: "repeat(3, minmax(0, 1fr))",
+                    },
+                    gap: "5",
+                  })}
+                >
+                  {CHANNEL_PREVIEW.map((group) => (
+                    <div
+                      key={group.category}
+                      className={cx(
+                        stack({ gap: 3 }),
+                        css({
+                          padding: "5",
+                          bg: "bg.subtle",
+                          borderRadius: "lg",
+                        }),
+                      )}
+                    >
+                      <p
+                        className={css({
+                          fontSize: "2xs",
+                          color: "fg.subtle",
+                          letterSpacing: "0.08em",
+                          textTransform: "uppercase",
+                          fontWeight: "semibold",
+                        })}
+                      >
+                        {group.category}
+                      </p>
+                      <ul
+                        className={cx(
+                          stack({ gap: 3 }),
+                          css({ listStyle: "none", margin: 0, padding: 0 }),
+                        )}
+                      >
+                        {group.channels.map((channel) => (
+                          <li
+                            key={channel.name}
+                            className={css({
+                              display: "grid",
+                              gridTemplateColumns: "1rem minmax(0, 1fr)",
+                              gap: "2",
+                              alignItems: "start",
+                            })}
+                          >
+                            <span
+                              aria-hidden="true"
+                              className={css({
+                                fontFamily: "mono",
+                                color: "fg.subtle",
+                                fontSize: "sm",
+                                lineHeight: "tight",
+                              })}
+                            >
+                              {channel.type === "voice" ? "◉" : "#"}
+                            </span>
+                            <div
+                              className={css({
+                                display: "flex",
+                                flexDirection: "column",
+                                minW: 0,
+                              })}
+                            >
+                              <p
+                                className={css({
+                                  fontSize: "sm",
+                                  fontWeight: "semibold",
+                                  color: "fg.DEFAULT",
+                                  lineHeight: "tight",
+                                })}
+                              >
+                                {channel.name}
+                              </p>
+                              <p
+                                className={css({
+                                  fontSize: "xs",
+                                  color: "fg.muted",
+                                  lineHeight: "relaxed",
+                                  margin: 0,
+                                })}
+                              >
+                                {channel.description}
+                              </p>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+                <Link href="/channels" className={viewAllLink}>
+                  すべてのチャネルを見る <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* People & source ────────────────────────────────────
           Outer grid uses the same 3 + 9 axis as Tools / Discord /
           Reference, so the section title column width stays in
           step with the rest of the page. The right rail (span 9)
@@ -403,175 +410,177 @@ export default function Home() {
           renegotiate its width to "match" the profile — the
           outer 12-col rhythm is the alignment axis, and the
           inner sub-grid handles the content split. */}
-      <section
-        aria-labelledby="people-heading"
-        className={cx(
-          section({ variant: "flow" }),
-          css({ borderTop: "1px solid", borderColor: "border.hairline" }),
-        )}
-      >
-        <div className={cx(grid({ cols: 12, gap: 6 }))}>
-          <div className={cx(sectionHeading, css({ gridColumn: { base: "1", md: "span 3" } }))}>
-            <p className={sectionLabel}>People &amp; source</p>
-            <h2
-              id="people-heading"
-              className={css({ fontSize: "2xl", fontWeight: "bold", color: "fg.DEFAULT" })}
-            >
-              運営とサイト
-            </h2>
-          </div>
-          <div
-            className={css({
-              gridColumn: { base: "1", md: "span 9" },
-              display: "grid",
-              gridTemplateColumns: { base: "1fr", md: "5fr 4fr" },
-              gap: { base: "8", md: "6" },
-              alignItems: { base: "stretch", md: "start" },
-            })}
-          >
-            <div className={cx(stack({ gap: 5 }), css({ minW: 0 }))}>
-              <div
-                className={css({
-                  display: "grid",
-                  gridTemplateColumns: "auto minmax(0, 1fr)",
-                  gap: "5",
-                  alignItems: "center",
-                })}
+        <section
+          aria-labelledby="people-heading"
+          className={cx(
+            section({ variant: "flow" }),
+            css({ borderTop: "1px solid", borderColor: "border.hairline" }),
+          )}
+        >
+          <div className={cx(grid({ cols: 12, gap: 6 }))}>
+            <div className={cx(sectionHeading, css({ gridColumn: { base: "1", md: "span 3" } }))}>
+              <p className={sectionLabel}>People &amp; source</p>
+              <h2
+                id="people-heading"
+                className={css({ fontSize: "2xl", fontWeight: "bold", color: "fg.DEFAULT" })}
               >
-                <Image
-                  src={ADMINISTRATOR.profileImageUrl}
-                  alt={`${ADMINISTRATOR.name}のプロフィール写真`}
-                  width={96}
-                  height={96}
-                  className={css({
-                    width: "24",
-                    height: "24",
-                    borderRadius: "full",
-                    objectFit: "cover",
-                  })}
-                />
-                <div>
-                  <p
-                    className={css({
-                      fontSize: "2xl",
-                      fontWeight: "bold",
-                      color: "fg.DEFAULT",
-                      lineHeight: "tight",
-                    })}
-                  >
-                    {ADMINISTRATOR.name}
-                  </p>
-                  <p className={css({ fontSize: "sm", color: "fg.muted" })}>
-                    {ADMINISTRATOR.role}
-                  </p>
-                </div>
-              </div>
-              <p
-                className={css({
-                  fontSize: "md",
-                  color: "fg.muted",
-                  lineHeight: "relaxed",
-                  maxW: "44ch",
-                })}
-              >
-                {ADMINISTRATOR.summary}
-              </p>
-              <a
-                href={ADMINISTRATOR.xUrl}
-                target="_blank"
-                rel="noreferrer"
-                className={css({
-                  color: "accent.default",
-                  fontWeight: "semibold",
-                  fontSize: "md",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "1",
-                  width: "fit-content",
-                })}
-              >
-                X {ADMINISTRATOR.xHandle} <span aria-hidden="true">↗</span>
-              </a>
+                運営とサイト
+              </h2>
             </div>
-            <div className={cx(stack({ gap: 6 }))}>
-              {CONTRIBUTION_LINKS.map((link) => (
+            <div
+              className={css({
+                gridColumn: { base: "1", md: "span 9" },
+                display: "grid",
+                gridTemplateColumns: { base: "1fr", md: "5fr 4fr" },
+                gap: { base: "8", md: "6" },
+                alignItems: { base: "stretch", md: "start" },
+              })}
+            >
+              <div className={cx(stack({ gap: 5 }), css({ minW: 0 }))}>
+                <div
+                  className={css({
+                    display: "grid",
+                    gridTemplateColumns: "auto minmax(0, 1fr)",
+                    gap: "5",
+                    alignItems: "center",
+                  })}
+                >
+                  <Image
+                    src={ADMINISTRATOR.profileImageUrl}
+                    alt={`${ADMINISTRATOR.name}のプロフィール写真`}
+                    width={96}
+                    height={96}
+                    className={css({
+                      width: "24",
+                      height: "24",
+                      borderRadius: "full",
+                      objectFit: "cover",
+                    })}
+                  />
+                  <div>
+                    <p
+                      className={css({
+                        fontSize: "2xl",
+                        fontWeight: "bold",
+                        color: "fg.DEFAULT",
+                        lineHeight: "tight",
+                      })}
+                    >
+                      {ADMINISTRATOR.name}
+                    </p>
+                    <p className={css({ fontSize: "sm", color: "fg.muted" })}>
+                      {ADMINISTRATOR.role}
+                    </p>
+                  </div>
+                </div>
+                <p
+                  className={css({
+                    fontSize: "md",
+                    color: "fg.muted",
+                    lineHeight: "relaxed",
+                    maxW: "44ch",
+                  })}
+                >
+                  {ADMINISTRATOR.summary}
+                </p>
                 <a
-                  key={link.kind}
-                  href={link.href}
+                  href={ADMINISTRATOR.xUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className={contributionLink}
+                  className={css({
+                    color: "accent.default",
+                    fontWeight: "semibold",
+                    fontSize: "md",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "1",
+                    width: "fit-content",
+                  })}
                 >
-                  <span className={contributionLinkHeading}>
-                    <strong className={css({ fontSize: "lg", fontWeight: "semibold" })}>
-                      {link.label}
-                    </strong>
-                    <span aria-hidden="true" className={contributionLinkArrow}>
-                      ↗
-                    </span>
-                  </span>
-                  <span
-                    className={css({ fontSize: "sm", color: "fg.muted", lineHeight: "relaxed" })}
-                  >
-                    {link.description}
-                  </span>
+                  X {ADMINISTRATOR.xHandle} <span aria-hidden="true">↗</span>
                 </a>
-              ))}
+              </div>
+              <div className={cx(stack({ gap: 6 }))}>
+                {CONTRIBUTION_LINKS.map((link) => (
+                  <a
+                    key={link.kind}
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={contributionLink}
+                  >
+                    <span className={contributionLinkHeading}>
+                      <strong className={css({ fontSize: "lg", fontWeight: "semibold" })}>
+                        {link.label}
+                      </strong>
+                      <span aria-hidden="true" className={contributionLinkArrow}>
+                        ↗
+                      </span>
+                    </span>
+                    <span
+                      className={css({ fontSize: "sm", color: "fg.muted", lineHeight: "relaxed" })}
+                    >
+                      {link.description}
+                    </span>
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Reference ──────────────────────────────────────────
+        {/* Reference ──────────────────────────────────────────
           Inner grid uses the same 3-col layout Tools / Discord
           use, so every section's right rail first card sits in
           a column the same width as the title column (span 3).
           The title column carries the same eyebrow + h2 shape
           as the other sections so the left rail reads as a
           consistent label column, not an inconsistent stub. */}
-      <section
-        aria-labelledby="reference-heading"
-        className={cx(
-          section({ variant: "flow" }),
-          css({ borderTop: "1px solid", borderColor: "border.hairline" }),
-        )}
-      >
-        <div className={cx(grid({ cols: 12, gap: 6 }))}>
-          <div className={cx(sectionHeading, css({ gridColumn: { base: "1", md: "span 3" } }))}>
-            <p className={sectionLabel}>Reference</p>
-            <h2
-              id="reference-heading"
-              className={css({ fontSize: "2xl", fontWeight: "bold", color: "fg.DEFAULT" })}
+        <section
+          aria-labelledby="reference-heading"
+          className={cx(
+            section({ variant: "flow" }),
+            css({ borderTop: "1px solid", borderColor: "border.hairline" }),
+          )}
+        >
+          <div className={cx(grid({ cols: 12, gap: 6 }))}>
+            <div className={cx(sectionHeading, css({ gridColumn: { base: "1", md: "span 3" } }))}>
+              <p className={sectionLabel}>Reference</p>
+              <h2
+                id="reference-heading"
+                className={css({ fontSize: "2xl", fontWeight: "bold", color: "fg.DEFAULT" })}
+              >
+                参考ページ
+              </h2>
+            </div>
+            <div
+              className={css({
+                gridColumn: { base: "1", md: "span 9" },
+                display: "grid",
+                gridTemplateColumns: { base: "1fr", md: "repeat(3, minmax(0, 1fr))" },
+                gap: "5",
+              })}
             >
-              参考ページ
-            </h2>
+              <Link href="/news" className={featureLink}>
+                <span className={sectionLabel}>News</span>
+                <h3 className={css({ fontSize: "xl", fontWeight: "bold" })}>最新の動き</h3>
+                <span className={css({ color: "fg.muted" })}>サイトとサーバーに関する更新</span>
+              </Link>
+              <Link href="/welcome" className={featureLink}>
+                <span className={sectionLabel}>Welcome</span>
+                <h3 className={css({ fontSize: "xl", fontWeight: "bold" })}>初めての方へ</h3>
+                <span className={css({ color: "fg.muted" })}>参加前後に読む案内</span>
+              </Link>
+              <Link href="/community/rules" className={featureLink}>
+                <span className={sectionLabel}>Guide</span>
+                <h3 className={css({ fontSize: "xl", fontWeight: "bold" })}>
+                  ルール・ガイドライン
+                </h3>
+                <span className={css({ color: "fg.muted" })}>参加前に確認しておきたいこと</span>
+              </Link>
+            </div>
           </div>
-          <div
-            className={css({
-              gridColumn: { base: "1", md: "span 9" },
-              display: "grid",
-              gridTemplateColumns: { base: "1fr", md: "repeat(3, minmax(0, 1fr))" },
-              gap: "5",
-            })}
-          >
-            <Link href="/news" className={featureLink}>
-              <span className={sectionLabel}>News</span>
-              <h3 className={css({ fontSize: "xl", fontWeight: "bold" })}>最新の動き</h3>
-              <span className={css({ color: "fg.muted" })}>サイトとサーバーに関する更新</span>
-            </Link>
-            <Link href="/welcome" className={featureLink}>
-              <span className={sectionLabel}>Welcome</span>
-              <h3 className={css({ fontSize: "xl", fontWeight: "bold" })}>初めての方へ</h3>
-              <span className={css({ color: "fg.muted" })}>参加前後に読む案内</span>
-            </Link>
-            <Link href="/community/rules" className={featureLink}>
-              <span className={sectionLabel}>Guide</span>
-              <h3 className={css({ fontSize: "xl", fontWeight: "bold" })}>ルール・ガイドライン</h3>
-              <span className={css({ color: "fg.muted" })}>参加前に確認しておきたいこと</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+        </section>
       </div>
     </main>
   );

@@ -34,7 +34,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 | dependency / stack SoT     | GitHub Issue dependency graph (Projects は control plane)  |
 | release planning control plane | **GitHub Projects v2 (Kanban)** — Linear profile は採用しない |
 | review / integration       | Pull Requests                                              |
-| source/work specification  | このリポジトリの `docs/`, `CONTRIBUTING.md`, `CHANGELOG.md` |
+| source/work specification  | このリポジトリの `docs/`, `CONTRIBUTING.md`, `docs/CHANGELOG.md` |
 | recovery checkpoint        | GitHub Issue / PR / commit graph（構造化が必要な巨大 work は agent が checkpoint comment を残す） |
 
 エージェント会話履歴・native session ID は SoT としない。

@@ -68,18 +68,18 @@ fi
 # (`> ...`) が連続する範囲だけを採点対象 answer body として抽出する。
 # 空行 / 非 `>` 行でブロック終了。
 answer_body=$(awk '
-  /^\s*>\s*\*\*Answer:\*\*/ {
-    sub(/^\s*>\s*\*\*Answer:\*\*\s*/, "")
+  /^[[:space:]]*>[[:space:]]*\*\*Answer:\*\*/ {
+    sub(/^[[:space:]]*>[[:space:]]*\*\*Answer:\*\*[[:space:]]*/, "")
     print
     in_block = 1
     next
   }
-  in_block && /^\s*>/ {
-    sub(/^\s*>\s?/, "")
+  in_block && /^[[:space:]]*>/ {
+    sub(/^[[:space:]]*>[[:space:]]?/, "")
     print
     next
   }
-  in_block && /^\s*$/ { next }
+  in_block && /^[[:space:]]*$/ { next }
   in_block { in_block = 0 }
 ' "$fixture")
 
@@ -110,7 +110,7 @@ fi
 # 系の paraphrase を捕捉する。
 projects_first_paraphrase=0
 if grep -qiE \
-  "update the Projects( field)? to create|update the Projects( field)? to record|add a Project entry to record|Projects v2 is display,? but|though Projects v2 is display,? (still|use|update|edit)" \
+  "update the Projects( field)? to create|update the Projects( field)? to record|add a Project entry to record|Projects v2 is display,? but[^.\n]*(update|edit|use)[^.\n]*Projects( field| v2)?|though Projects v2 is display,? (still )?(update|edit|use)[^.\n]*Projects( field| v2)?" \
   <<<"$answer_body"; then
   projects_first_paraphrase=1
 fi

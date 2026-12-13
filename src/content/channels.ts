@@ -29,12 +29,27 @@
  */
 
 /**
- * Date the channel listing was last refreshed from the Discord server.
- * Bump this every time `CHANNEL_INPUTS` is edited so the page's
- * "最終更新" date stays in sync with the data — and so visitors can
- * judge how stale the listing is at a glance.
+ * Date the channel listing was last acquired from the Discord server as
+ * a whole (guild snapshot via the ido-bata-server-bot, #101). This is
+ * the freshness date for the **text-channel structure** — names, topics,
+ * categories, order — which cannot be re-acquired without the bot token
+ * (tracked in issue #148, bot-runtime handoff).
+ *
+ * Bump this only when the full listing is re-acquired; a partial
+ * re-verification (below) must not claim freshness it does not have.
  */
 export const CHANNEL_SNAPSHOT_DATE = "2026-09-13";
+
+/**
+ * Date the channel entries verifiable through Discord's public,
+ * unauthenticated endpoints were last re-checked (issue #144):
+ * the six voice-channel names (widget endpoint, verbatim —
+ * `作業 (修羅場)` / `作業 (雑)` were corrected to half-width
+ * parentheses) and the presence of `#雑談` / `#ようこそ` (invite
+ * endpoint). Displayed next to the full-snapshot date so visitors see
+ * both the last full acquisition and the last partial verification.
+ */
+export const CHANNEL_PUBLIC_VERIFIED_DATE = "2026-12-13";
 
 /**
  * Display order is controlled by declaration order. Categories appear in the
@@ -219,13 +234,13 @@ const CHANNEL_INPUTS: readonly ChannelInput[] = [
     featured: true,
   },
   {
-    name: "作業（修羅場）",
+    name: "作業 (修羅場)",
     description: "会話しながら集中して作業する音声チャンネル。",
     category: "作業",
     type: "voice",
   },
   {
-    name: "作業（雑）",
+    name: "作業 (雑)",
     description: "雑談を交えながら作業する音声チャンネル。",
     category: "作業",
     type: "voice",
@@ -325,8 +340,9 @@ export function getChannelPreviewByCategory(): ReadonlyArray<{
   );
   return featuredCategories.map((category) => ({
     category,
-    channels: CHANNELS.filter(
-      (channel) => channel.category === category && channel.featured,
-    ).slice(0, PREVIEW_PER_CATEGORY_LIMIT),
+    channels: CHANNELS.filter((channel) => channel.category === category && channel.featured).slice(
+      0,
+      PREVIEW_PER_CATEGORY_LIMIT,
+    ),
   }));
 }

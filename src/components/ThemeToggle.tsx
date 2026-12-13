@@ -147,7 +147,7 @@ export function ThemeToggle() {
     window.dispatchEvent(new StorageEvent("storage", { key: THEME_STORAGE_KEY }));
   }, [preference]);
 
-  const label = `Theme: ${PREFERENCE_LABEL[preference]} (${PREFERENCE_LABEL[resolved]})`;
+  const label = `テーマ: ${PREFERENCE_LABEL[preference]} (${PREFERENCE_LABEL[resolved]})`;
   const nextLabel = PREFERENCE_LABEL[nextPreference(preference)];
 
   return (
@@ -157,7 +157,7 @@ export function ThemeToggle() {
       size="md"
       onClick={onClick}
       aria-label={label}
-      title={`Switch theme (next: ${nextLabel})`}
+      title={`テーマを切り替える (次: ${nextLabel})`}
       data-theme-preference={preference}
       data-theme-resolved={resolved}
       data-theme-attr={THEME_ATTRIBUTE}

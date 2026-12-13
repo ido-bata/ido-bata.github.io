@@ -10,17 +10,17 @@ GitHub Issue / PR / commit graph / `docs/` / checkpoint comment から task を
 
 ## Source of Truth
 
-| 用途                  | 場所                                                                 |
-| --------------------- | -------------------------------------------------------------------- |
-| durable work items    | GitHub Issues (canonical)                                             |
-| dependency / stack    | GitHub Issue dependency graph (Projects は表示 mirror)               |
-| release planning UI   | GitHub Projects v2 (Kanban) — Status / Priority / Target Version     |
-| released source       | `main` ブランチ                                                       |
-| active sprint         | `release-x-y-z` ブランチ                                              |
-| ticket branch         | `<issue-number>` (1 Issue = 1 branch)                                 |
-| review / integration  | Pull Requests (Draft → Ready)                                        |
-| source specification  | `docs/`, `CONTRIBUTING.md`, `CHANGELOG.md`, `docs/adr/`             |
-| recovery checkpoint   | GitHub Issue / PR / commit graph + 必要なら structured checkpoint comment |
+| 用途                 | 場所                                                                      |
+| -------------------- | ------------------------------------------------------------------------- |
+| durable work items   | GitHub Issues (canonical)                                                 |
+| dependency / stack   | GitHub Issue dependency graph (Projects は表示 mirror)                    |
+| release planning UI  | GitHub Projects v2 (Kanban) — Status / Priority / Target Version          |
+| released source      | `main` ブランチ                                                           |
+| active sprint        | `release-x-y-z` ブランチ                                                  |
+| ticket branch        | `<issue-number>` (1 Issue = 1 branch)                                     |
+| review / integration | Pull Requests (Draft → Ready)                                             |
+| source specification | `docs/`, `CONTRIBUTING.md`, `docs/CHANGELOG.md`, `docs/adr/`              |
+| recovery checkpoint  | GitHub Issue / PR / commit graph + 必要なら structured checkpoint comment |
 
 conversation ID / agent ID / Supervisor local DB / shell history は SoT ではない。
 
@@ -210,14 +210,14 @@ user escalation) に従う。
 
 ## CI / quality gate
 
-| level       | command                                       | CI job              |
-| ----------- | --------------------------------------------- | ------------------- |
-| format      | `bun run format:check`                        | `ci / quality`      |
-| lint        | `bun run lint`                                | `ci / quality`      |
-| type        | `bun run typecheck`                           | `ci / quality`      |
-| unit        | `bun run test:unit`                           | `ci / quality`      |
-| build/smoke | `bun run build` → `out/index.html` 存在      | `ci / quality`      |
-| E2E         | `bun run test:e2e`                            | `ci / e2e`          |
+| level          | command                                      | CI job                 |
+| -------------- | -------------------------------------------- | ---------------------- |
+| format         | `bun run format:check`                       | `ci / quality`         |
+| lint           | `bun run lint`                               | `ci / quality`         |
+| type           | `bun run typecheck`                          | `ci / quality`         |
+| unit           | `bun run test:unit`                          | `ci / quality`         |
+| build/smoke    | `bun run build` → `out/index.html` 存在      | `ci / quality`         |
+| E2E            | `bun run test:e2e`                           | `ci / e2e`             |
 | release-source | head_ref matches `release-*` when base==main | `release-source-check` |
 
 CI と local gate は同じ deterministic entry point を使う。stacked PR で rebase / update が
@@ -225,14 +225,14 @@ CI と local gate は同じ deterministic entry point を使う。stacked PR で
 
 ## Verification taxonomy
 
-| 種別       | 役割                                                                 |
-| ---------- | -------------------------------------------------------------------- |
-| unit       | 局所 logic / component behavior                                     |
-| smoke      | startup / wiring / build artifact 存在                              |
-| integration| 複数 component 間の data flow                                       |
-| contract   | API / schema / generated interface の compatibility                  |
-| E2E        | user / system critical flow を release-like boundary で確認         |
-| manual     | automation が不足する UI / native / hardware 領域                    |
+| 種別        | 役割                                                        |
+| ----------- | ----------------------------------------------------------- |
+| unit        | 局所 logic / component behavior                             |
+| smoke       | startup / wiring / build artifact 存在                      |
+| integration | 複数 component 間の data flow                               |
+| contract    | API / schema / generated interface の compatibility         |
+| E2E         | user / system critical flow を release-like boundary で確認 |
+| manual      | automation が不足する UI / native / hardware 領域           |
 
 変更 surface / risk から required verification level を project-specific に決める。
 unit test だけで smoke / integration correctness を証明した扱いにしない。

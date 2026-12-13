@@ -12,6 +12,7 @@ export default defineConfig({
   test: {
     environment: "happy-dom",
     globals: false,
+    setupFiles: ["./tests/unit/web-storage-globals.ts"],
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
     exclude: ["node_modules/**", ".next/**", "out/**", "tests/e2e/**"],
     css: false,
