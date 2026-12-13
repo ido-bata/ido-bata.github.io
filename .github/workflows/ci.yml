@@ -197,6 +197,10 @@ jobs:
         uses: treosh/lighthouse-ci-action@v13
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+          # GitHub-hosted runner では unprivileged user namespace が無効なため
+          # sandbox が起動しない (初回実行 run 49101070971 で確認)。
+          # chrome-launcher は CHROME_FLAGS を Chrome 起動引数に渡す。
+          CHROME_FLAGS: --no-sandbox --disable-dev-shm-usage
         with:
           # 計測対象は代表 URL のみ (コスト管理)。対象を増やす場合はここに
           # localhost URL を追加する。assertion 設定ファイルは渡さない
