@@ -7,7 +7,7 @@ import { getPublishedPosts } from "@/content/posts";
 import { formatJapaneseDate } from "@/lib/date";
 
 export const metadata: Metadata = {
-  title: "ブログ | ido-bata",
+  title: "ブログ",
   description: "ido-bata コミュニティのブログ。リリースや活動の記録を投稿します。",
 };
 
@@ -34,7 +34,7 @@ export default function BlogPage() {
   const posts = getPublishedPosts();
 
   return (
-    <main className={cx(container({ size: "content" }))}>
+    <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: "ブログ" }]} />
 
       <section className={cx(section({ variant: "flow" }))}>

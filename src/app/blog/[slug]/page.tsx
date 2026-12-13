@@ -7,6 +7,7 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Separator } from "@/components/ui/separator";
 import { getPostBySlug, getPublishedPosts, getRelatedPosts } from "@/content/posts";
 import { formatJapaneseDate } from "@/lib/date";
+import { buildArticleJsonLd } from "@/lib/structured-data";
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
@@ -26,8 +27,13 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const post = getPostBySlug((await params).slug);
   if (!post) return {};
   return {
-    title: `${post.title} | ido-bata`,
+    title: post.title,
     description: post.summary || undefined,
+    openGraph: {
+      type: "article",
+      publishedTime: post.date,
+      tags: [...post.tags],
+    },
   };
 }
 
@@ -96,7 +102,25 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const related = getRelatedPosts(post);
 
   return (
-    <main className={cx(container({ size: "narrow" }))}>
+    <main id="main" tabIndex={-1} className={cx(container({ size: "narrow" }))}>
+      {/* Article structured data for search engines / SNS unfurlers
+          (Issue #27). Site-level Organization + WebSite graph is in the
+          root layout. `<` is escaped so a literal `</script>` inside a
+          string can never terminate the script element early. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            buildArticleJsonLd({
+              slug: post.slug,
+              title: post.title,
+              date: post.date,
+              summary: post.summary,
+              tags: post.tags,
+            }),
+          ).replace(/</g, "\\u003c"),
+        }}
+      />
       <Breadcrumb
         items={[
           { href: "/", label: "ホーム" },

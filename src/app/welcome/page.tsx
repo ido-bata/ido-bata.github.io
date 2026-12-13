@@ -8,7 +8,7 @@ import { DISCORD_INVITE } from "@/lib/env";
 import { RELATED_LINKS, START_GUIDE } from "@/content/welcome";
 
 export const metadata: Metadata = {
-  title: "初めての方へ | ido-bata",
+  title: "初めての方へ",
   description: "いど端 Discord サーバーへの参加案内。",
 };
 
@@ -31,7 +31,7 @@ const ledeParagraph = css({
  */
 export default function WelcomePage() {
   return (
-    <main className={cx(container({ size: "content" }))}>
+    <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: "初めての方へ" }]} />
 
       <section aria-labelledby="welcome-heading" className={cx(section({ variant: "flow" }))}>

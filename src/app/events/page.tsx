@@ -6,7 +6,7 @@ import { getEventsSortedByDateDesc, type EventRecord } from "@/content/events";
 import { formatJapaneseDate } from "@/lib/date";
 
 export const metadata: Metadata = {
-  title: "イベント | ido-bata",
+  title: "イベント",
   description:
     "ido-bata で開催した勉強会・LT会などの記録。スライドや録画のリンクとあわせて掲載します。",
 };
@@ -82,7 +82,7 @@ export default function EventsPage() {
   const events = getEventsSortedByDateDesc();
 
   return (
-    <main className={cx(container({ size: "content" }))}>
+    <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: "イベント" }]} />
 
       <section className={cx(section({ variant: "flow" }))}>
