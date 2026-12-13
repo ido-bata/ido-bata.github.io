@@ -1,4 +1,11 @@
 import type { NextConfig } from "next";
+import bundleAnalyzer from "@next/bundle-analyzer";
+
+// Issue #52: バンドル分析。`ANALYZE=true bun run build` でレポート HTML を出力する。
+// 無効時 (通常 build) は passthrough で build 出力に影響しない。
+const withBundleAnalyzer = bundleAnalyzer({
+  enabled: process.env.ANALYZE === "true",
+});
 
 // GitHub Pages (https://ido-bata.github.io/) への静的配信用設定。
 // 詳細: docs/release.md, docs/architecture.md
@@ -50,4 +57,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withBundleAnalyzer(nextConfig);
