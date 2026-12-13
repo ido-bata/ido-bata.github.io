@@ -9,6 +9,17 @@
  *
  * Last full data sweep: 2026-12-13 (gh api orgs/ido-bata/repos — 8
  * public repositories; `ae-farm` is private and intentionally absent).
+ * Second sweep pass, same day: re-fetched every README / release via
+ * `gh api`, re-verified all external links with curl (HTTP 200) and
+ * the npm registry. Resulting changes: aepic published v0.1.0
+ * (2026-12-13) — entry rewritten from pre-release to shipped PoC; the
+ * aepic design doc moved (`docs/design/…` → `docs/…`) and its link was
+ * fixed; server-bot's timekeeper copy now quotes its README config;
+ * ty-plus gained the only reusable real screenshot found in any org
+ * repo (MIT, copied into `public/projects/ty-plus/`). Repos without a
+ * reusable product screenshot (LayerNote, ae-a8n, ae-test, ae-devtools,
+ * aepic, server-bot, website) carry no image — see the ledger report
+ * for pending-external screenshot items.
  */
 
 /**
@@ -63,6 +74,29 @@ export type ProjectLink = {
   kind?: ProjectLinkKind;
 };
 
+/**
+ * A screenshot / diagram shown on the project detail page. The field
+ * is optional and may stay absent forever — an entry only ever gets
+ * one when the project's own repository contains a real screenshot or
+ * diagram under a license that permits reuse (MIT / Apache-2.0). No
+ * screenshot may be drawn, mocked up, or borrowed from a third party.
+ *
+ * `src` points at a binary copied into `public/projects/<slug>/` so
+ * the static export stays self-contained (no raw.githubusercontent
+ * hotlinking); `sourceUrl` records the in-repo origin of the file and
+ * `license` records the license it was reused under. The captured
+ * state can lag the latest release — the `caption` names the version
+ * actually shown, never the latest one.
+ */
+export type ProjectImage = {
+  src: string;
+  alt: string;
+  caption: string;
+  /** The screenshot's origin file inside the project's own repository. */
+  sourceUrl: string;
+  license: string;
+};
+
 export type Project = {
   slug: string;
   name: string;
@@ -82,6 +116,12 @@ export type Project = {
   distribution?: string;
   /** 現行状態 — current state prose, shown on the detail page. */
   status: string;
+  /**
+   * Real screenshot / diagram from the project's own repository (see
+   * `ProjectImage` for the sourcing contract). Absent for every
+   * project that has no reusable one.
+   */
+  image?: ProjectImage;
   links: readonly ProjectLink[];
   /**
    * Internal cross-references. Typed without `kind` so the
@@ -112,7 +152,7 @@ export type Project = {
 export const DEV_PLATFORM_RELATIONSHIP: readonly string[] = [
   "ae-devtoolsが開発面（CLI・JSX toolchain・capability catalog）を担い、実After Effectsとの通信はae-a8nの経路を使います。CLIは利用するae-a8nのバージョンを固定しています。",
   "ae-testはae-a8n経由でテストごとに新しいAfter Effectsセッションを用意し、テストがae-devtoolsのcapability IDを検証証跡として記録できます。",
-  "aepicはExtendScript / Node経由の自動化とは別に、AEGPネイティブプラグインをRustで作るための基盤で、pre-releaseの段階です。",
+  "aepicはExtendScript / Node経由の自動化とは別に、AEGPネイティブプラグインをRustで作るための基盤で、v0.1.0（macOS Apple Silicon PoC）を公開しています。",
 ];
 
 export const PROJECTS: readonly Project[] = [
@@ -184,11 +224,13 @@ export const PROJECTS: readonly Project[] = [
     /**
      * Facts sourced from the ido-bata-server-bot repository README and
      * the GitHub API (latest release v0.2.0, published 2026-09-21),
-     * fetched 2026-12-13.
+     * fetched 2026-12-13. The 21:00 JST start and the end-of-phase
+     * audio notice quote src/features/timekeeper/config.ts behaviour
+     * documented in the README's Timekeeper section.
      */
     audience: ["いど端のサーバー運営", "Discordコミュニティの運営に携わる人"],
     features: [
-      "作業と休憩の開始を音声とテキストで知らせる",
+      "毎晩21:00（JST）にボイスチャンネルへ参加し、作業と休憩の各フェーズの開始を音声とテキストで知らせる（フェーズ終了の1分前にも音声で告知）",
       "ボイスチャンネルとステージチャンネルのどちらでも進行できる",
       "リアクションロールなど、サーバー運営機能の基盤を備える",
       "同意登録（activity / presence / profile / message history）の仕組みを持つ",
@@ -260,6 +302,24 @@ export const PROJECTS: readonly Project[] = [
     ],
     status:
       "最新Stable版はv0.13.1です。GitHub ReleasesからZXPをダウンロードし、手動でインストールします。",
+    /**
+     * The only real screenshot found in any org repo that is licensed
+     * for reuse: ty-plus is MIT (LICENSE, Copyright (c) 2026
+     * 361do_sleep) and embeds this hero capture in its own README.
+     * Copied verbatim into public/projects/ty-plus/ (source verified
+     * reachable and byte-identical at copy time, 2026-12-13). The
+     * capture shows v0.10.1 — the version its README caption names —
+     * so the caption records that version instead of the latest.
+     */
+    image: {
+      src: "/projects/ty-plus/v0.10.1-hero.png",
+      alt: "After Effects 2026（macOS）のワークスペース内で動作するty-plusのパネル",
+      caption:
+        "ty-plus v0.10.1（Stable）がAfter Effects 2026（macOS）内で動作している様子。画像はty-plusリポジトリ（MIT License）より。",
+      sourceUrl:
+        "https://github.com/ido-bata/ty-plus/blob/main/docs/user-guide/assets/screenshots/v0.10.1-hero.png",
+      license: "MIT License（ty-plusリポジトリ）",
+    },
     distribution:
       "GitHub ReleasesからZXPをダウンロードし、CEP対応のZXPインストーラーでインストールします（自動インストールは行いません）。公式サイトからも情報を確認できます。",
     links: [
@@ -525,46 +585,56 @@ export const PROJECTS: readonly Project[] = [
     name: "aepic",
     eyebrow: "Rust / AEGP framework",
     category: "dev-platform",
-    statusTag: "pre-release",
+    statusTag: "distribution",
     summary:
-      "After EffectsのAEGPドッキングパネルプラグインをRustで作るためのフレームワークとテンプレート基盤です。bolt-cep相当の開発体験をネイティブSDKプラグイン開発に目指しています。",
+      "After EffectsのAEGPドッキングパネルプラグインをRustで作るためのフレームワークとテンプレート基盤です。v0.1.0を公開し、macOS Apple Siliconではスキャフォールドからビルド・インストール・テストまでを一連のコマンドで行えます。",
     /**
-     * Facts sourced from the aepic repository README and the GitHub
-     * API (no releases; description "Rust framework and template
-     * foundation for building After Effects AEGP dockable-panel
-     * plugins with bolt-cep-grade DX"), fetched 2026-12-13.
+     * Facts sourced from the aepic repository README, the GitHub
+     * release v0.1.0 "macOS AEGP framework PoC" (published
+     * 2026-12-13, not marked prerelease) and the GitHub API
+     * (description "Rust framework and template foundation for
+     * building After Effects AEGP dockable-panel plugins with
+     * bolt-cep-grade DX"; dual MIT OR Apache-2.0 license), fetched
+     * 2026-12-13 (second sweep — the same-day first sweep predates
+     * the v0.1.0 release by hours and described the repo as
+     * pre-release; this entry reflects the shipped v0.1.0).
      *
      * Honesty boundary (spec §A: 未公開機能を提供済みと書かない):
-     * this is a pre-release foundation. Implemented today: tooling,
-     * docs, specs and the first CLI command `aepic doctor`. The
-     * product features (plugin scaffolding, panel runtime, TS bridge)
-     * are planned for v0.1.0 — the README explicitly says not to
-     * expect `aepic new` / `aepic build` / `aepic test` to work yet.
-     * The copy below keeps that distinction explicit.
+     * v0.1.0 is the macOS Apple Silicon PoC. `aepic new` /
+     * `aepic build --install` / `aepic test` scaffold, build, install
+     * and verify a working AE panel plugin end to end on that
+     * platform (real AE 2027 E2E recorded in the release notes).
+     * Windows, Universal Binary, notarization and hot reload are
+     * post-PoC. The AE SDK is never bundled. The copy below keeps
+     * that scope explicit.
      */
     audience: [
       "RustでAfter Effectsプラグインを作りたい開発者",
       "AI支援でのネイティブプラグイン開発を進めたいチーム",
     ],
     features: [
-      "aepic doctor: After Effects SDK・After Effects本体・ビルド補助ツールの有無を診断する（最初のCLIコマンドとして実装済み）",
-      "aepic.tomlを単一の設定源とする環境構築・PiPL生成・バンドル・署名・インストール・TypeScriptブリッジの設計（実装はv0.1.0を計画）",
+      "aepic CLI: new（テンプレートからスキャフォールド）/ build（--install, --release, --e2e）/ test（--unit, --e2e）/ doctor",
+      "パネルランタイム: After EffectsのドックパネルにCPUIを組み込み、AEGPのメニュー・コマンドと統合する",
+      "TypeScript → ExtendScript ES3のブリッジと、生成される型付きRustスタブ（CPUI状態 / 直接AEGP / 型付きExtendScriptの3経路）",
+      "aepic.tomlを単一の設定源とするプロジェクトテンプレート（スモークテスト同梱、生成先のパスに依存しない依存解決）",
+      "aepic doctorによるAfter Effects SDK・After Effects本体・ビルド補助ツールの診断（SDKは同梱しない）",
     ],
     useCases: [
+      "aepic newでテンプレートからプラグインプロジェクトを作り、aepic build --installでAfter Effectsに組み込むまで進める",
+      "aepic test --e2eで実際のAfter Effectsをバックグラウンド起動してスモークテストを回す",
       "aepic doctorで自分のマシンにSDKとビルド環境が揃っているか確認する",
-      "設計ドキュメントとスペックを読んで、v0.1.0に向けた開発に参加する",
     ],
     environment: [
+      "v0.1.0（PoC）はmacOS Apple Siliconを先行対応（AE 2027でのE2E検証をリリースノートに記録）",
       "Rust + Bun（miseでバージョンを固定）",
-      "v0.1.0（PoC）はmacOS Apple Siliconを先行対応する計画",
+      "After Effects SDKはリポジトリに同梱しない（aepic doctor / AESDK_ROOTでローカルに解決）",
       "Windows / Universal Binary / notarization / hot reloadはPoC以降の予定",
       "エフェクトプラグイン（PF / ピクセル処理）はスコープ外",
-      "After Effects SDKはリポジトリに同梱しない（各自で用意）",
     ],
     status:
-      "pre-releaseの開発基盤です。現在はツール・ドキュメント・スペックとaepic doctorのみが実装済みで、GitHub Releasesはありません。プロダクト機能（スキャフォールド・パネルランタイム・TSブリッジ）はv0.1.0を計画中で、aepic new / build / testはまだ動きません。",
+      "v0.1.0を公開しています（2026-12-13）。macOS Apple SiliconのPoCで、aepic new / build --install / testが実機AE 2027のE2E検証つきで動作します。Windows・notarization・hot reloadはPoC以降の予定です。",
     distribution:
-      "配布はありません。リポジトリをcloneして、Contributeガイドに沿って検証・開発に参加する段階です。",
+      "cargo install --git https://github.com/ido-bata/aepic --tag v0.1.0 aepic-cli でCLIを導入できます（リポジトリのcheckoutは不要）。GitHub Releasesにもv0.1.0を公開しています。",
     links: [
       {
         label: "GitHubでソースを見る",
@@ -572,8 +642,13 @@ export const PROJECTS: readonly Project[] = [
         kind: "repository",
       },
       {
+        label: "Releasesを確認する",
+        href: "https://github.com/ido-bata/aepic/releases",
+        kind: "releases",
+      },
+      {
         label: "設計ドキュメントを読む",
-        href: "https://github.com/ido-bata/aepic/blob/main/docs/design/aepic-design-v0.1.md",
+        href: "https://github.com/ido-bata/aepic/blob/main/docs/aepic-design-v0.1.md",
         kind: "guide",
       },
       {

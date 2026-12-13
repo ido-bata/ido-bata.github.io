@@ -42,8 +42,10 @@ const EXPECTED_PROJECT_SLUGS = [
   "website",
 ];
 
-/** Repositories with no GitHub releases (verified 2026-12-13). */
-const SLUGS_WITHOUT_RELEASES = new Set(["layer-note", "ae-test", "aepic"]);
+/** Repositories with no GitHub releases (verified 2026-12-13, second
+ * sweep pass — aepic published v0.1.0 the same day and no longer
+ * belongs here). */
+const SLUGS_WITHOUT_RELEASES = new Set(["layer-note", "ae-test"]);
 
 describe("projects catalog", () => {
   it("lists all 8 public organization projects (ae-farm is private and excluded)", () => {
@@ -100,6 +102,35 @@ describe("projects catalog", () => {
         expect("kind" in related).toBe(false);
       }
     }
+  });
+
+  it("only embeds images sourced from the project's own repository under a recorded license", () => {
+    for (const project of PROJECTS) {
+      if (!project.image) continue;
+      // The binary lives inside this repo's static assets, not a
+      // third-party or hotlinked origin.
+      expect(
+        project.image.src.startsWith("/projects/"),
+        `${project.slug}: image src must be a self-hosted /projects/ asset`,
+      ).toBe(true);
+      // The source file it was copied from must be in the project's
+      // own GitHub repository.
+      expect(
+        project.image.sourceUrl.startsWith("https://github.com/ido-bata/"),
+        `${project.slug}: image sourceUrl must point into the org's repos`,
+      ).toBe(true);
+      // The reuse is licensed and described for the reader.
+      expect(project.image.license.length, project.slug).toBeGreaterThan(0);
+      expect(project.image.alt.length, project.slug).toBeGreaterThan(0);
+      expect(project.image.caption.length, project.slug).toBeGreaterThan(0);
+    }
+    // The screenshot contract is deliberately narrow: no entry may
+    // reference a fabricated image path that is not in the public
+    // assets directory. Keeping the set explicit makes an unverified
+    // addition visible in review.
+    expect(PROJECTS.filter((project) => project.image).map((project) => project.slug)).toEqual([
+      "ty-plus",
+    ]);
   });
 
   it("only claims a releases link where GitHub Releases exist", () => {
@@ -237,6 +268,18 @@ describe("Project detail page", () => {
       expect(screen.getByText(project.status)).toBeTruthy();
       if (project.distribution) {
         expect(screen.getByText(project.distribution)).toBeTruthy();
+      }
+
+      if (project.image) {
+        const image = screen.getByRole("img", { name: project.image.alt });
+        // With `images.unoptimized: true` the rendered src is the asset
+        // path itself; jsdom's next/image stub may wrap it in the
+        // percent-encoded optimizer URL, so decode before asserting.
+        const renderedSrc = decodeURIComponent(image.getAttribute("src") ?? "");
+        expect(renderedSrc).toContain(project.image.src);
+        expect(screen.getByText(project.image.caption)).toBeTruthy();
+      } else {
+        expect(screen.queryByRole("img")).toBeNull();
       }
     },
   );
