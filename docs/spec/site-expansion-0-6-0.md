@@ -67,6 +67,15 @@ v0.5.0 は既存サイトの保守・部分更新だった。v0.6.0 では (A) �
 - 不要/重複 close は実際に同じ受入条件が満たされた場合のみ行う。ユーザー未承認の「低優先度だから今回は実装しない」は不可。
 - #125 は素材納品 (PR #159) と CMS 反映を区別。CMS 反映は横断監督側担当。
 
+### C. backlog 対応表
+
+全 open backlog の対応状況 (implemented-in-v0.6.0 / in-progress /
+pending-external / superseded) と Proof は
+[backlog-ledger-0-6-0.md](./backlog-ledger-0-6-0.md) に記録する。
+C 領域の成果物: ADR-0004 (Discord OAuth #33) / ADR-0005 (Q&A bot #57) /
+ADR-0006 (analytics #55) / ADR-0007 (トーン&マナー #50) /
+`discord-announce.yml` (#54) / `discord-stats-pr.yml` (#42/#157)。
+
 ### Delivery chores (train 直下)
 
 - `publish-release.yml` の `docs/CHANGELOG.md` 整合 + no-op の明示化 (本 spec と同時 commit 済み)
