@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { ViewTransition } from "react";
 import { Noto_Sans_JP, Zen_Kaku_Gothic_New } from "next/font/google";
-import "./globals.css";
 import { css } from "@/styled-system/css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 import { buildSiteJsonLd } from "@/lib/structured-data";
+import { CHROME_COPY, HTML_LANG, type Locale } from "@/lib/i18n";
+import "@/app/globals.css";
 
 /**
  * Brand fonts.
@@ -42,44 +43,6 @@ const zenKakuGothicNew = Zen_Kaku_Gothic_New({
   variable: "--font-zen-kaku",
   display: "swap",
 });
-
-/**
- * Root metadata.
- *
- * - `metadataBase` resolves the relative OGP image paths emitted by the
- *   file-convention `opengraph-image.tsx` files (Issue #24) into
- *   absolute URLs for crawlers.
- * - `title.template` lets every page export just its own title and the
- *   `| ido-bata` suffix is applied centrally.
- * - `openGraph` / `twitter` defaults cascade to all routes; the OGP
- *   images themselves come from `src/app/opengraph-image.tsx` (root
- *   default) and `src/app/blog/[slug]/opengraph-image.tsx` (per-post).
- *   `twitter:card: summary_large_image` makes X/Twitter pick up the same
- *   1200×630 card.
- */
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: SITE_NAME,
-    template: `%s | ${SITE_NAME}`,
-  },
-  description: SITE_DESCRIPTION,
-  openGraph: {
-    type: "website",
-    siteName: SITE_NAME,
-    locale: "ja_JP",
-    url: SITE_URL,
-    // og:title / og:description are derived per page from `title` /
-    // `description` metadata above (template applied), so a blog post
-    // unfurls with its own title instead of the site default.
-  },
-  // Card type only — title / description / image are mirrored from the
-  // openGraph metadata (and the file-convention images) per page, so a
-  // blog post unfurls with its own title instead of the site default.
-  twitter: {
-    card: "summary_large_image",
-  },
-};
 
 /**
  * Inline FOUC-prevention script for theme switching.
@@ -150,15 +113,36 @@ const skipLinkStyle = css({
   },
 });
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+/**
+ * Shared document shell for both root layouts (Issue #23).
+ *
+ * The site has two root layouts — `src/app/(site)/layout.tsx` (Japanese,
+ * bare paths, the canonical site) and `src/app/(en)/en/layout.tsx`
+ * (English, `/en` subpath) — because `<html lang>` must be rendered by a
+ * root layout and the static export cannot switch it per request. Both
+ * layouts delegate to this component so the chrome (fonts, theme
+ * bootstrap, skip link, header / footer, JSON-LD) cannot drift apart;
+ * only `<html lang>` and the copy deck differ.
+ *
+ * Referrer-Policy meta (Issue #37): GitHub Pages cannot send HTTP
+ * response headers, so the policy is declared with the meta-tag fallback.
+ * The parts of #37 that genuinely need response headers (CSP, HSTS,
+ * Permissions-Policy, X-Content-Type-Options) are recorded as
+ * unimplementable on GitHub Pages in docs/spec/site-expansion-0-6-0.md §B3.
+ */
+export function HtmlShell({ locale, children }: { locale: Locale; children: ReactNode }) {
+  const copy = CHROME_COPY[locale];
   return (
     <html
-      lang="ja"
+      lang={HTML_LANG[locale]}
       data-theme="light"
       suppressHydrationWarning
       className={`${notoSansJP.variable} ${zenKakuGothicNew.variable}`}
     >
       <head>
+        {/* Referrer-Policy via meta tag — GitHub Pages cannot set the
+            HTTP header (Issue #37). */}
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
         {/* Material Icons is not in next/font/google's bundled font
             catalogue, so it is loaded via a CDN `<link>` in `<head>`
             below. The `.material-icons` class is registered in
@@ -178,16 +162,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         {/* Skip link — first focusable element on every page (Issue #34). */}
         <a href="#main" className={skipLinkStyle}>
-          本文へスキップ
+          {copy.skipLink}
         </a>
-        <Header />
+        <Header locale={locale} />
         {/* Route-change view transitions (Issue #39). React's
             <ViewTransition> activates on App Router navigations; the
             reduced-motion rule in globals.css collapses the animation
             for `prefers-reduced-motion: reduce`, and browsers without
             the View Transitions API swap content instantly. */}
         <ViewTransition>{children}</ViewTransition>
-        <Footer />
+        <Footer locale={locale} />
+        {/* Production-only service worker registration (Issue #61).
+            Rendered as a client component so the register() call ships
+            only in the production bundle (dev is untouched). */}
+        <ServiceWorkerRegister />
         {/* Site-level Organization + WebSite graph (Issue #27).
             Article-level JSON-LD lives in src/app/blog/[slug]/page.tsx.
             `<` is escaped so a literal `</script>` inside a string can

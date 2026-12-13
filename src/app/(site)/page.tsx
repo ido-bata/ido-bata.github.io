@@ -1,11 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { css, cx } from "@/styled-system/css";
 import { cluster, container, grid, section, stack } from "@/styles/recipes";
 import { Button } from "@/components/ui/button";
 import { CommunityVisual } from "@/components/CommunityVisual";
 import { DiscordJoinButton } from "@/components/DiscordJoinButton";
 import { DISCORD_INVITE } from "@/lib/env";
+import { EN_TOP_PATH } from "@/lib/i18n";
 import { DISCORD_STATS, DISCORD_STATS_DATE } from "@/content/discord-stats";
 import { CHANNELS, CHANNEL_CATEGORIES, getChannelPreviewByCategory } from "@/content/channels";
 import { IDOBATA_TIME } from "@/content/activities";
@@ -62,6 +64,23 @@ const featureLink = css({
   _hover: { color: "accent.default" },
   _focusVisible: { outline: "2px solid", outlineColor: "accent.default", outlineOffset: "2px" },
 });
+
+/**
+ * Language alternates are declared per page, not in the root layout:
+ * only the two top pages exist in both locales in this iteration
+ * (Issue #23), so a layout-level claim would advertise an English twin
+ * for every Japanese page. When the en tree grows, each page gains its
+ * own `alternates.languages` pair.
+ */
+export const metadata: Metadata = {
+  alternates: {
+    languages: {
+      ja: "/",
+      en: EN_TOP_PATH,
+      "x-default": "/",
+    },
+  },
+};
 
 /**
  * Small "view all" link rendered as part of a section header row,

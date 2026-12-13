@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import { ProjectDetailPage } from "@/components/ProjectDetailPage";
-import ProjectsPage from "@/app/projects/page";
+import ProjectsPage from "@/app/(site)/projects/page";
 import {
   FEATURED_PROJECTS,
   HOMEPAGE_FEATURED_PROJECT_SLUGS,

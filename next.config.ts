@@ -37,6 +37,17 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+
+  // Issue #170 / #23 機構変更: サイトは 2 つの root layout (日本語 `(site)`
+  // + 英語 `(en)`) に分かれたため、単一 root layout を前提とする route-level
+  // `not-found.tsx` ではグローバル 404 を構成できない。Next.js の
+  // `global-not-found` convention (installed doc:
+  // node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/
+  // not-found.md) で `src/app/global-not-found.tsx` をフル HTML ドキュメント
+  // として出力する。experimental フラグなので bump 時に挙動を再確認すること。
+  experimental: {
+    globalNotFound: true,
+  },
 };
 
 export default nextConfig;

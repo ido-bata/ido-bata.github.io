@@ -1,16 +1,9 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { css, cx } from "@/styled-system/css";
 import { cluster, container, grid, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { DiscordJoinButton } from "@/components/DiscordJoinButton";
 import { DISCORD_INVITE } from "@/lib/env";
-
-export const metadata: Metadata = {
-  title: "404 — ページが見つかりません",
-  description: "お探しのページは見つかりませんでした。",
-  robots: { index: false, follow: false },
-};
 
 const NAV_LINKS = [
   { href: "/", label: "トップへ戻る" },
@@ -38,7 +31,29 @@ const NAV_LINKS = [
  *
  * Refs: .agents/skills/layout-system
  */
-export default function NotFound() {
+/**
+ * 404 UI (shared by `src/app/global-not-found.tsx`, Issue #170 / #23).
+ *
+ * Lives outside the app directory because with two root layouts there
+ * is no single root layout to compose a route-level not-found from —
+ * Next's `global-not-found` convention renders this UI in a full
+ * document produced by `src/app/global-not-found.tsx`.
+ *
+ * Layout:
+ *   - breadcrumb strip (ホーム / 見つかりません) at the top of
+ *     `<main>` so the user can recover with one click even on a 404
+ *   - page-opening band on `container({ size: "content" })` (same
+ *     width as the rest of the site): left rail (404 mark → h1 →
+ *     lede → CTA) plus right rail (page metadata surface). Left-
+ *     aligned grid composition — no centred hero band.
+ *   - balanced 2-up grid of nav cards (`grid({ cols: 2 })`) below.
+ *
+ * The nav links are constrained to routes that actually exist so the
+ * page never advertises a 404 destination.
+ *
+ * Refs: .agents/skills/layout-system
+ */
+export function NotFoundContent() {
   const invite = DISCORD_INVITE;
 
   return (

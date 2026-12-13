@@ -12,7 +12,16 @@ describe("site navigation", () => {
 
   it("lists the new v0.6.0 section routes in the site links", () => {
     const hrefs = SITE_LINKS.map((link) => link.href);
-    for (const href of ["/search", "/members", "/showcase", "/bot", "/links", "/contact", "/blog", "/events"]) {
+    for (const href of [
+      "/search",
+      "/members",
+      "/showcase",
+      "/bot",
+      "/links",
+      "/contact",
+      "/blog",
+      "/events",
+    ]) {
       expect(hrefs).toContain(href);
     }
   });
