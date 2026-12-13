@@ -62,8 +62,12 @@ export interface SearchClientCopy {
   loading: string;
   /** Status line while the query is empty. */
   idleHint: string;
-  /** Status line for a result count. */
-  resultCount: (count: number) => string;
+  /**
+   * Template for a result count. `{count}` is replaced with the number —
+   * a plain string (not a function) because this copy crosses the RSC
+   * serialization boundary when the en page passes it as a prop.
+   */
+  resultCountTemplate: string;
   /**
    * "Index unavailable" empty state, split around the inline
    * `bun run build` code fragment.
@@ -76,7 +80,7 @@ const SEARCH_CLIENT_JA: SearchClientCopy = {
   inputAriaLabel: "サイト内検索",
   loading: "検索を読み込んでいます…",
   idleHint: "キーワードを入力して、サイト内のページを検索できます。",
-  resultCount: (count) => `${count}件の結果`,
+  resultCountTemplate: "{count}件の結果",
   unavailable: {
     before:
       "検索インデックスを読み込めませんでした。サイトがデプロイ済みでない場合（ローカルの開発サーバなど）、",
@@ -234,7 +238,7 @@ export function SearchClient({
           ? copy.loading
           : resultCount === null
             ? copy.idleHint
-            : copy.resultCount(resultCount)}
+            : copy.resultCountTemplate.replace("{count}", String(resultCount))}
       </p>
 
       {hits.length > 0 ? (
