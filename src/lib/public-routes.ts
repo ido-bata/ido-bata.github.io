@@ -38,6 +38,9 @@ export interface PublicRoute {
  */
 export const STATIC_PUBLIC_ROUTES: readonly string[] = [
   "/",
+  // English top page (Issue #23). The rest of the en tree does not
+  // exist yet — only add paths that actually export to out/.
+  "/en/",
   "/welcome/",
   "/about/",
   "/activities/idobata-time/",
