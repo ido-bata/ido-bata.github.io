@@ -156,6 +156,15 @@ export default function MembersPage() {
                 <li key={step}>{step}</li>
               ))}
             </ol>
+            <p
+              className={css({
+                fontSize: "xs",
+                color: "fg.muted",
+                lineHeight: "relaxed",
+              })}
+            >
+              {MEMBER_OPT_IN_GUIDE.altReceptionNote}
+            </p>
           </div>
         </section>
       ) : (

@@ -48,7 +48,7 @@ export const MEMBER_OPT_IN_GUIDE = {
   /** Follow-up paragraphs of the empty state. */
   emptyStateBody: [
     "活動しているメンバーの詳細は、Discord サーバで直接やり取りするか、各プロジェクトの GitHub リポジトリをご確認ください。",
-    "自分の紹介を掲載したい場合は、Discord で運営までお知らせください。掲載内容（お名前・役割・自己紹介・リンク）はご本人に確認した上で追加します。",
+    "自分の紹介を掲載したい場合は、GitHub の「メンバー掲載の申請」Issue フォームから申請するか、Discord で運営までお知らせください。掲載内容（お名前・役割・自己紹介・リンク）はご本人に確認した上で追加します。",
   ],
   /** Steps shown as the opt-in path. */
   steps: [
@@ -56,4 +56,7 @@ export const MEMBER_OPT_IN_GUIDE = {
     "運営宛に掲載を希望する旨と掲載内容を伝える",
     "運営が内容を確認してこのページに追加する",
   ],
+  /** Alternative reception route for people outside the Discord server. */
+  altReceptionNote:
+    "Discord に参加していない場合は、GitHub リポジトリの「メンバー掲載の申請」Issue フォームからも申請できます。",
 } as const;

@@ -44,7 +44,7 @@ export const SHOWCASE_SUBMISSION_GUIDE = {
     "現在、掲載許諾の取れた作品はまだありません。コミュニティの制作物を、作者の許諾があるものだけを順次掲載していきます。",
   /** Follow-up paragraphs of the empty state. */
   emptyStateBody: [
-    "制作したもの（After Effects の拡張機能、スクリプト、映像作品、Web サービスなど）を共有したい場合は、Discord で作者名・作品 URL・技術スタック・概要を添えて運営までお知らせください。",
+    "制作したもの（After Effects の拡張機能、スクリプト、映像作品、Web サービスなど）を共有したい場合は、GitHub の「作品掲載の申請」Issue フォームから申請するか、Discord で運営までお知らせください。",
     "掲載にあたっては、作者ご本人の許諾が必要です。未許諾の作品や、第三者の作品を無断で紹介することはありません。",
   ],
   /** Fields a submission must provide (shown as the data contract). */
