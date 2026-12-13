@@ -1,24 +1,19 @@
 /**
- * Default `AnswerGenerator` wiring for the Q&A UI.
+ * Default `AnswerGenerator` wiring for the Q&A UI (ADR-0005, issue #172).
  *
- * Selection rule (ADR-0005):
- *   - `NEXT_PUBLIC_QA_ENDPOINT` set at build time  → `RemoteLlmAdapter`
- *     pointing at the approved Workers endpoint (future LLM mode);
- *   - variable unset (the default)                 →
- *     `LocalRetrievalAnswerGenerator` over the build-time index
- *     (`/qa-index.json`). Zero external transmission.
+ * v0.6.0 ships the in-browser Q&A only: the generator is always
+ * `LocalRetrievalAnswerGenerator` over the build-time index
+ * (`/qa-index.json`). Zero external transmission, no third-party script.
+ * The remote LLM mode is out of the static-site scope (recoverable from
+ * git history, issue #57).
  */
 
-import { QA_INDEX_URL, QA_REMOTE_ENDPOINT } from "./env";
+import { QA_INDEX_URL } from "./env";
 import { cachedIndexLoader, LocalRetrievalAnswerGenerator } from "./local-generator";
 import { fetchQaIndex } from "./index-loader";
-import { RemoteLlmAdapter } from "./remote-llm-adapter";
 import type { AnswerGenerator } from "./types";
 
 export function createDefaultAnswerGenerator(): AnswerGenerator {
-  if (QA_REMOTE_ENDPOINT !== undefined) {
-    return new RemoteLlmAdapter({ endpoint: QA_REMOTE_ENDPOINT });
-  }
   return new LocalRetrievalAnswerGenerator({
     loadIndex: cachedIndexLoader(() => fetchQaIndex(QA_INDEX_URL)),
   });

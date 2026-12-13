@@ -31,15 +31,14 @@ import type { AnswerGenerator, QaAnswer } from "@/lib/qa/types";
  *   - optional prop overrides (`generator`, `rateLimiter`) exist for
  *     tests only — do not pass them from pages.
  *
- * Behavior (ADR-0005 interim contract):
- *   - default build (`NEXT_PUBLIC_QA_ENDPOINT` unset): answers are
- *     produced by `LocalRetrievalAnswerGenerator` from the build-time
- *     index, entirely in the browser. Every answer lists site-internal
- *     source citations; nothing is transmitted anywhere.
+ * Behavior (ADR-0005, issue #172 scope):
+ *   - answers are produced by `LocalRetrievalAnswerGenerator` from the
+ *     build-time index, entirely in the browser. Every answer lists
+ *     site-internal source citations; nothing is transmitted anywhere.
  *   - asks are throttled client-side at 10 / 10 minutes (ADR-0005's
  *     server-side limit, mirrored locally; nothing persisted).
- *   - `NEXT_PUBLIC_QA_ENDPOINT` set at build time switches to the
- *     reserved `RemoteLlmAdapter` (future approved LLM mode).
+ *   - the remote LLM mode is out of the v0.6.0 static-site scope
+ *     (recoverable from git history, issue #57).
  */
 
 type ViewState =

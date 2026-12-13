@@ -3,7 +3,6 @@ import { css, cx } from "@/styled-system/css";
 import { container, grid, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { DiscordJoinButton } from "@/components/DiscordJoinButton";
-import { MemberArea } from "@/components/member/MemberArea";
 import { DISCORD_INVITE } from "@/lib/env";
 import { MEMBERS, MEMBER_OPT_IN_GUIDE } from "@/content/members";
 
@@ -246,15 +245,6 @@ export default function MembersPage() {
           </ul>
         </section>
       )}
-
-      {/*
-        Member-only area (issue #33 / ADR-0004). Client component; INERT
-        unless NEXT_PUBLIC_MEMBER_API_BASE is set at build time — unset it
-        renders nothing at all, so the static export carries no member UI
-        and no BFF URL. Member-only data is fetched at runtime from the BFF
-        behind a valid session only; nothing member-shaped is prerendered.
-      */}
-      <MemberArea />
 
       {invite ? (
         <section className={cx(section({ variant: "prose" }))}>

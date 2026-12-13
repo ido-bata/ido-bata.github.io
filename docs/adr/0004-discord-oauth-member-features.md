@@ -1,9 +1,18 @@
 ---
 title: "Discord OAuth メンバー限定機能の外部サービス境界 (Cloudflare Workers BFF)"
 adr_id: "0004"
-status: "Accepted"
+status: "Deferred (v0.6.0 は静的サイト scope — issue #172)"
 date: "2026-12-13"
 deciders: ["samuido"]
+---
+
+> **Scope decision (issue #172, 2026-12-13)**: v0.6.0 は GitHub Pages 単体の
+> 静的サイトとして完成させる。本 ADR の OAuth / Workers BFF は外部ランタイムを
+> 公開条件にしないため、v0.6.0 の scope 外 (Deferred) とする。
+> 実装 (Hono BFF・site-side client・テスト一式) は Git 履歴
+> (commit `5d470b9`, branch `release-0-6-0`) から取得可能。
+> 静的サイトの完成条件には含まれない。
+
 ---
 
 # Context

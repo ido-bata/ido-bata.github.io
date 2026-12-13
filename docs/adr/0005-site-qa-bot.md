@@ -1,10 +1,18 @@
 ---
 title: "サイト内 Q&A ボットの外部サービス境界 (edge function + 公開 docs RAG)"
 adr_id: "0005"
-status: "Proposed"
+status: "Proposed (remote LLM mode は v0.6.0 scope 外 — issue #172) / 一部実装 (クライアント完結 Q&A)"
 date: "2026-12-13"
 deciders: ["samuido"]
 ---
+
+> **Scope decision (issue #172, 2026-12-13)**: v0.6.0 は GitHub Pages 単体の
+> 静的サイトとして完成させる。本 ADR の remote LLM mode (remote/LLM
+> endpoint・Workers RAG) は外部ランタイム・課金・secret を公開条件にしないため
+> v0.6.0 の scope 外。**v0.6.0 で出荷されるのはクライアント完結 Q&A
+> (`QaBot` + `LocalRetrievalAnswerGenerator` + build-time `qa-index.json`)。**
+> サーバー契約の実装 (Hono) は Git 履歴 (commit `19278f6`) から取得可能。
+> 出典の index 照合・出典常時表示・rate limit はクライアント側 Q&A にも適用済み。
 
 # Context
 

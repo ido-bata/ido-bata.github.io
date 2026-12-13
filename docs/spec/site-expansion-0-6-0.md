@@ -111,7 +111,7 @@ v0.5.0 は既存サイトの保守・部分更新だった。v0.6.0 では (A) �
 全 open backlog の対応状況 (implemented-in-v0.6.0 / in-progress /
 pending-external / superseded) と Proof は
 [backlog-ledger-0-6-0.md](./backlog-ledger-0-6-0.md) に記録する。
-C 領域の成果物: ADR-0004 (Discord OAuth #33) / ADR-0005 (Q&A bot #57) /
+C 領域の成果物: ADR-0004 (Discord OAuth #33 — issue #172 で v0.6.0 scope 外/Deferred) / ADR-0005 (Q&A bot #57 — クライアント完結 Q&A を出荷、remote LLM mode は scope 外) /
 ADR-0006 (analytics #55) / ADR-0007 (トーン&マナー #50) /
 `discord-announce.yml` (#54) / `discord-stats-pr.yml` (#42/#157)。
 

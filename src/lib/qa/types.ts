@@ -61,14 +61,13 @@ export interface QaAnswer {
 }
 
 /**
- * Answer-generation boundary. Two implementations exist:
+ * Answer-generation boundary. v0.6.0 ships the in-browser implementation:
  *
  *   - `LocalRetrievalAnswerGenerator` — extractive answers from the
- *     build-time index, entirely client-side (default, zero network
- *     beyond the same-origin index asset);
- *   - `RemoteLlmAdapter` — reserved for the future approved LLM mode
- *     (Workers endpoint, ADR-0005 target architecture). Inert unless
- *     `NEXT_PUBLIC_QA_ENDPOINT` is set at build time.
+ *     build-time index, entirely client-side (zero network beyond the
+ *     same-origin index asset). The remote LLM mode from ADR-0005 is
+ *     out of the static-site scope (issue #172); its earlier
+ *     implementation remains recoverable from git history (issue #57).
  */
 export interface AnswerGenerator {
   readonly mode: "local-retrieval" | "remote-llm";

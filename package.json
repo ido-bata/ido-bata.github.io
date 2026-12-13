@@ -27,10 +27,7 @@
     "gate:integration": "bash scripts/quality-gate.sh integration",
     "gate:e2e": "bash scripts/quality-gate.sh e2e",
     "gate:release": "bash scripts/quality-gate.sh release",
-    "qa:index": "bun scripts/qa-index.ts",
-    "dev:member": "bun server/src/member/dev.ts",
-    "dev:qa": "bun server/src/qa/dev.ts",
-    "test:server": "vitest run server"
+    "qa:index": "bun scripts/qa-index.ts"
   },
   "dependencies": {
     "@ark-ui/react": "^5.39.1",
@@ -54,7 +51,6 @@
     "eslint": "^9",
     "eslint-config-next": "16.3.5",
     "happy-dom": "^15.11.7",
-    "hono": "^5.0.2",
     "pagefind": "^1.6.0",
     "prettier": "^3.3.3",
     "sharp": "^0.35.4",
