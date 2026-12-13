@@ -6,7 +6,14 @@ import {
   HTML_LANG,
   LOCALES,
   LOCALE_ENTRY_PATH,
+  OG_LOCALE,
+  englishPageAlternates,
+  hasEnglishPage,
   isLocale,
+  japanesePageAlternates,
+  localeAlternates,
+  toEnglishPath,
+  toJapanesePath,
   type ChromeCopy,
 } from "./i18n";
 import { navLabel } from "@/content/nav";
@@ -88,5 +95,91 @@ describe("i18n foundation (Issue #23)", () => {
     expect(navLabel({ href: "/projects", label: "プロジェクト", labelEn: "Projects" }, "ja")).toBe(
       "プロジェクト",
     );
+  });
+});
+
+describe("locale route contract (Issue #23)", () => {
+  const covered = [
+    "/",
+    "/about/",
+    "/projects/",
+    "/projects/ae-a8n/",
+    "/faq/",
+    "/events/",
+    "/blog/",
+    "/contact/",
+    "/channels/",
+    "/links/",
+    "/community/rules/",
+  ];
+
+  const uncovered = [
+    "/welcome/",
+    "/activities/idobata-time/",
+    "/members/",
+    "/showcase/",
+    "/bot/",
+    "/news/",
+    "/search/",
+    "/blog/2026-12-12-v0-5-0-release/",
+  ];
+
+  it("maps every covered ja path to its /en twin and back", () => {
+    for (const jaPath of covered) {
+      expect(hasEnglishPage(jaPath), jaPath).toBe(true);
+      const enPath = toEnglishPath(jaPath);
+      if (jaPath === "/") {
+        expect(enPath).toBe("/en/");
+      } else {
+        expect(enPath, jaPath).toBe(`/en${jaPath}`);
+      }
+      // The mapping is an involution: ja -> en -> ja.
+      expect(toJapanesePath(enPath), enPath).toBe(jaPath);
+    }
+  });
+
+  it("never maps an uncovered ja path to a dead en URL", () => {
+    for (const jaPath of uncovered) {
+      expect(hasEnglishPage(jaPath), jaPath).toBe(false);
+      // The switcher degrades to the en entry page instead of a 404.
+      expect(toEnglishPath(jaPath)).toBe("/en/");
+    }
+  });
+
+  it("maps every en path back to its ja twin", () => {
+    expect(toJapanesePath("/en/")).toBe("/");
+    expect(toJapanesePath("/en")).toBe("/");
+    expect(toJapanesePath("/en/about/")).toBe("/about/");
+    expect(toJapanesePath("/en/projects/ty-plus/")).toBe("/projects/ty-plus/");
+  });
+
+  it("builds hreflang alternates for covered ja pages (en + x-default = ja)", () => {
+    expect(localeAlternates("/about/")).toEqual({
+      ja: "/about/",
+      en: "/en/about/",
+      "x-default": "/about/",
+    });
+    // Japanese-only pages get no languages block.
+    expect(localeAlternates("/welcome/")).toBeUndefined();
+  });
+
+  it("builds alternates metadata with the en canonical for en pages", () => {
+    expect(englishPageAlternates("/faq")).toEqual({
+      canonical: "/en/faq/",
+      languages: { ja: "/faq/", en: "/en/faq/", "x-default": "/faq/" },
+    });
+  });
+
+  it("builds alternates metadata for ja pages with the en twin when covered", () => {
+    expect(japanesePageAlternates("/about")).toEqual({
+      canonical: "/about/",
+      languages: { ja: "/about/", en: "/en/about/", "x-default": "/about/" },
+    });
+    expect(japanesePageAlternates("/welcome")).toEqual({ canonical: "/welcome/" });
+  });
+
+  it("keeps the BCP 47 / og:locale mappings", () => {
+    expect(HTML_LANG).toEqual({ ja: "ja", en: "en" });
+    expect(OG_LOCALE).toEqual({ ja: "ja_JP", en: "en_US" });
   });
 });

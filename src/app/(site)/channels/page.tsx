@@ -13,8 +13,10 @@ import {
   CHANNEL_TYPE_LABELS,
   type ChannelCategory,
 } from "@/content/channels";
+import { japanesePageAlternates } from "@/lib/i18n";
 
 export const metadata: Metadata = {
+  alternates: japanesePageAlternates("/channels"),
   title: "チャネル一覧",
   description: "ido-bata Discord サーバのチャネル構成。",
 };

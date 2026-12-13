@@ -16,6 +16,12 @@ export interface FeedChannel {
   /** Absolute URL of the site root. */
   link: string;
   description: string;
+  /**
+   * RSS 2.0 `<language>` (ISO 639 / RFC 1766). Optional for backwards
+   * compatibility; the site feed declares `ja` (Issue #23 — all posts
+   * are Japanese).
+   */
+  language?: string;
 }
 
 export interface FeedItem {
@@ -75,6 +81,7 @@ export function buildRssFeed(channel: FeedChannel, items: FeedItem[]): string {
     `    <title>${escapeXml(channel.title)}</title>`,
     `    <link>${escapeXml(channel.link)}</link>`,
     `    <description>${escapeXml(channel.description)}</description>`,
+    ...(channel.language ? [`    <language>${escapeXml(channel.language)}</language>`] : []),
     ...(lastBuildDate ? [lastBuildDate] : []),
     itemXml,
     "  </channel>",

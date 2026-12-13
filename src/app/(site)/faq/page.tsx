@@ -6,8 +6,10 @@ import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { DiscordJoinButton } from "@/components/DiscordJoinButton";
 import { DISCORD_INVITE } from "@/lib/env";
 import { FAQ_ITEMS } from "@/content/faq";
+import { japanesePageAlternates } from "@/lib/i18n";
 
 export const metadata: Metadata = {
+  alternates: japanesePageAlternates("/faq"),
   title: "よくある質問",
   description: "ido-bata コミュニティへのよくある質問。",
 };

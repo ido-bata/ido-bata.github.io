@@ -12,8 +12,10 @@ import {
   getProjectsByCategory,
   type Project,
 } from "@/content/projects";
+import { japanesePageAlternates } from "@/lib/i18n";
 
 export const metadata: Metadata = {
+  alternates: japanesePageAlternates("/projects"),
   title: "プロジェクト",
   description: "ido-bataで開発・運用しているプロジェクトの一覧。",
 };

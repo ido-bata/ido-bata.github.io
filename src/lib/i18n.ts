@@ -3,8 +3,10 @@
  *
  * Japanese is the default and canonical locale: every existing route stays
  * at its bare path (`/about/`, `/blog/`, …) and is rendered in Japanese.
- * English lives under the `/en` subpath; in this iteration only the
- * English top page exists — the rest of the English tree is a recorded
+ * English lives under the `/en` subpath. The common public info pages
+ * (about / projects + detail / faq / events / blog list / contact /
+ * channels / links / community rules) have English twins under `/en`;
+ * the remaining content routes are Japanese-only and are a recorded
  * backlog item (see docs/spec/site-expansion-0-6-0.md §B3 実装記録).
  *
  * The static export cannot run locale negotiation middleware, so there is
@@ -12,9 +14,12 @@
  * and the language switcher in the shared chrome is the manual route
  * between them.
  *
- * This module holds the *shared chrome* copy deck (header / footer /
- * common buttons / a11y labels). Content-page copy stays in each content
- * module until those pages are translated.
+ * This module holds:
+ *   - the *shared chrome* copy deck (header / footer / common buttons /
+ *     a11y labels), and
+ *   - the *locale route contract* used by the language switcher, the
+ *     per-page hreflang alternates and the sitemap (see
+ *     `LOCALE_ROUTE_CONTRACT` below).
  */
 
 import type { ThemePreference } from "@/lib/theme.types";
@@ -49,9 +54,9 @@ export function isLocale(value: string): value is Locale {
 }
 
 /**
- * Entry-page path for each locale — the only page that exists in both
- * locales in this iteration. The language switcher routes between these
- * two URLs; per-page `en` equivalents do not exist yet.
+ * Entry-page path for each locale. The language switcher falls back to
+ * these entry pages when the *current page* has no equivalent in the
+ * target locale.
  */
 export const LOCALE_ENTRY_PATH: Record<Locale, string> = {
   ja: "/",
@@ -60,6 +65,135 @@ export const LOCALE_ENTRY_PATH: Record<Locale, string> = {
 
 /** Sitemap-visible URL of the English top page. */
 export const EN_TOP_PATH = "/en/";
+
+/** URL path prefix of the English tree. */
+export const EN_PATH_PREFIX = "/en";
+
+/**
+ * ── Locale route contract ─────────────────────────────────────────────
+ *
+ * English routes are a strict mirror of the Japanese routes they cover:
+ * the en twin of a Japanese page at `/x/` is `/en/x/`, and the en twin
+ * of `/` is `/en/`. Project detail slugs are identical in both locales
+ * (`/projects/<slug>/` ↔ `/en/projects/<slug>/`), so they are covered by
+ * a prefix rule instead of being enumerated.
+ *
+ * The contract has three consumers and they must never disagree:
+ *   1. `LanguageSwitcher` (maps the current page to the other locale)
+ *   2. per-page `alternates` / hreflang (`localeAlternates()`)
+ *   3. the sitemap (`src/lib/public-routes.ts`, which mirrors this list)
+ *
+ * A route may only be listed here when the en page actually exists under
+ * `src/app/(en)/en/` and exports to `out/` — a listed-but-missing route
+ * would ship a dead hreflang target.
+ */
+export const EN_COVERED_JA_PATHS: readonly string[] = [
+  "/",
+  "/about/",
+  "/projects/",
+  "/faq/",
+  "/events/",
+  "/blog/",
+  "/contact/",
+  "/channels/",
+  "/links/",
+  "/community/rules/",
+];
+
+/** Normalize a route path to trailing-slash form ("/" stays "/"). */
+function withTrailingSlash(path: string): string {
+  return path.endsWith("/") ? path : `${path}/`;
+}
+
+/**
+ * Whether the Japanese page at `jaPath` has an English twin under `/en`.
+ * Accepts paths with or without a trailing slash.
+ */
+export function hasEnglishPage(jaPath: string): boolean {
+  const normalized = withTrailingSlash(jaPath);
+  if (EN_COVERED_JA_PATHS.includes(normalized)) return true;
+  // Project detail slugs are shared between locales — the en detail
+  // routes are generated for the same PROJECTS list (see
+  // `src/app/(en)/en/projects/[slug]/page.tsx`).
+  return /^\/projects\/[a-z0-9-]+\/$/.test(normalized);
+}
+
+/**
+ * English twin of a Japanese route path.
+ *
+ * Returns the English top page (`/en/`) when the route has no en twin —
+ * the switcher never points at a 404, it degrades to the locale entry
+ * page (see the LanguageSwitcher header comment).
+ */
+export function toEnglishPath(jaPath: string): string {
+  if (jaPath.startsWith(`${EN_PATH_PREFIX}/`) || jaPath === EN_PATH_PREFIX) {
+    return withTrailingSlash(jaPath);
+  }
+  const normalized = withTrailingSlash(jaPath);
+  if (!hasEnglishPage(normalized)) return EN_TOP_PATH;
+  return normalized === "/" ? EN_TOP_PATH : `${EN_PATH_PREFIX}${normalized}`;
+}
+
+/**
+ * Japanese twin of an English route path (`/en/x/` → `/x/`).
+ *
+ * Every en route is, by the contract above, a mirror of a ja route, so
+ * the mapping always succeeds; anything outside the en prefix is
+ * returned unchanged.
+ */
+export function toJapanesePath(path: string): string {
+  if (path === EN_PATH_PREFIX) return "/";
+  if (!path.startsWith(`${EN_PATH_PREFIX}/`)) return withTrailingSlash(path);
+  return withTrailingSlash(path.slice(EN_PATH_PREFIX.length));
+}
+
+/**
+ * hreflang alternates for a Japanese page: the en twin plus `x-default`
+ * pointing at the canonical (Japanese) URL, or `undefined` when the
+ * page is Japanese-only (no languages block is emitted for those — a
+ * self-referencing hreflang on a ja-only page is noise).
+ */
+export function localeAlternates(jaPath: string): Record<string, string> | undefined {
+  if (!hasEnglishPage(jaPath)) return undefined;
+  return {
+    ja: withTrailingSlash(jaPath),
+    en: toEnglishPath(jaPath),
+    "x-default": withTrailingSlash(jaPath),
+  };
+}
+
+/**
+ * `alternates` metadata for an English page: canonical en URL + hreflang
+ * set pointing back at the Japanese twin (which stays the x-default).
+ */
+export function englishPageAlternates(jaPath: string): {
+  canonical: string;
+  languages: Record<string, string>;
+} {
+  return {
+    canonical: toEnglishPath(jaPath),
+    languages: {
+      ja: withTrailingSlash(jaPath),
+      en: toEnglishPath(jaPath),
+      "x-default": withTrailingSlash(jaPath),
+    },
+  };
+}
+
+/**
+ * `alternates` metadata for a Japanese page: canonical bare-path URL,
+ * plus the hreflang set when the page has an en twin. Japanese-only
+ * pages get a self-referencing canonical and no `languages` block.
+ */
+export function japanesePageAlternates(jaPath: string): {
+  canonical: string;
+  languages?: Record<string, string>;
+} {
+  return {
+    canonical: withTrailingSlash(jaPath),
+    languages: localeAlternates(jaPath),
+  };
+}
 
 /**
  * Shared chrome copy. `ja` mirrors the strings currently inlined in
@@ -85,6 +219,19 @@ export interface ChromeCopy {
   themeAriaTemplate: (preference: string, resolved: string) => string;
   /** `title` template: (next preference). */
   themeTitleTemplate: (next: string) => string;
+  /**
+   * Language switcher copy (Issue #23). The visible label is the
+   * *target* locale's short code ("EN" / 日本語); these strings name
+   * the action in the *current* locale.
+   */
+  switcher: {
+    /** `aria-label` when the current page has a twin in the other locale. */
+    switchPage: string;
+    /** `aria-label` fallback when only the other locale's entry page exists. */
+    switchEntry: string;
+    /** `title` tooltip text. */
+    title: string;
+  };
   footer: {
     /** Brand paragraph under the logo. */
     tagline: string;
@@ -113,6 +260,11 @@ export const CHROME_COPY: Record<Locale, ChromeCopy> = {
     themeLabels: { light: "ライト", dark: "ダーク", system: "システム" },
     themeAriaTemplate: (preference, resolved) => `テーマ: ${preference} (${resolved})`,
     themeTitleTemplate: (next) => `テーマを切り替える (次: ${next})`,
+    switcher: {
+      switchPage: "このページを英語で表示する",
+      switchEntry: "英語版トップページへ切り替える",
+      title: "English",
+    },
     footer: {
       tagline: "つくる途中を持ち寄り、制作や開発を前へ進めるDiscordサーバー。",
       brandSub: "Discord community · 井戸端色の実験場",
@@ -146,6 +298,11 @@ export const CHROME_COPY: Record<Locale, ChromeCopy> = {
     themeLabels: { light: "Light", dark: "Dark", system: "System" },
     themeAriaTemplate: (preference, resolved) => `Theme: ${preference} (${resolved})`,
     themeTitleTemplate: (next) => `Switch theme (next: ${next})`,
+    switcher: {
+      switchPage: "View this page in Japanese",
+      switchEntry: "Switch to the Japanese top page",
+      title: "日本語",
+    },
     footer: {
       tagline:
         "A Discord server where people bring works-in-progress to move making and development forward.",

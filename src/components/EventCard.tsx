@@ -24,8 +24,18 @@ const tagStyle = css({
  * date / summary / tags mirror the record's fields, and published
  * materials (slides / recording) render as safe external links when the
  * record carries them.
+ *
+ * `formatDate` lets the English tree reuse the exact card markup with a
+ * localized date (Issue #23); the default keeps the Japanese rendering
+ * byte-identical.
  */
-export function EventCard({ event }: { event: EventRecord }) {
+export function EventCard({
+  event,
+  formatDate = formatJapaneseDate,
+}: {
+  event: EventRecord;
+  formatDate?: (isoDate: string) => string;
+}) {
   return (
     <article
       className={cx(
@@ -42,7 +52,7 @@ export function EventCard({ event }: { event: EventRecord }) {
         dateTime={event.date}
         className={css({ color: "fg.subtle", fontFamily: "mono", fontSize: "sm" })}
       >
-        {formatJapaneseDate(event.date)}
+        {formatDate(event.date)}
       </time>
       <h2
         className={css({

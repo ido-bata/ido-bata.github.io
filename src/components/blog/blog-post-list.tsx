@@ -22,8 +22,20 @@ const tagStyle = css({
  * Pure presentation: callers slice the posts with `paginatePosts`
  * (`src/content/posts.ts`) and hand one page of items to this component,
  * so the list markup never drifts between the paginated routes.
+ *
+ * `formatDate` / `emptyLabel` let the English tree reuse the exact list
+ * markup with localized dates / copy (Issue #23); the defaults keep the
+ * Japanese rendering byte-identical.
  */
-export function BlogPostList({ posts }: { posts: readonly Post[] }) {
+export function BlogPostList({
+  posts,
+  formatDate = formatJapaneseDate,
+  emptyLabel = "まだ公開済みの記事はありません。",
+}: {
+  posts: readonly Post[];
+  formatDate?: (isoDate: string) => string;
+  emptyLabel?: string;
+}) {
   if (posts.length === 0) {
     return (
       <p
@@ -33,7 +45,7 @@ export function BlogPostList({ posts }: { posts: readonly Post[] }) {
           lineHeight: "relaxed",
         })}
       >
-        まだ公開済みの記事はありません。
+        {emptyLabel}
       </p>
     );
   }
@@ -78,7 +90,7 @@ export function BlogPostList({ posts }: { posts: readonly Post[] }) {
                   fontSize: "sm",
                 })}
               >
-                {formatJapaneseDate(post.date)}
+                {formatDate(post.date)}
               </time>
               {post.tags.map((tag) => (
                 <span key={tag} className={tagStyle}>

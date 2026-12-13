@@ -12,12 +12,12 @@ import { EN_TOP_PATH } from "@/lib/i18n";
  * attribute per request. Japanese keeps the bare paths as the canonical
  * locale; everything in this group is served under `/en`.
  *
- * Translation scope (this iteration): the shared chrome (header nav /
- * footer / common buttons / a11y labels — `src/lib/i18n.ts`) and the
- * English top page only. Every other content route still exists in
- * Japanese only; the English top page links into it and says so. Full
- * coverage is recorded as backlog in docs/spec/site-expansion-0-6-0.md
- * §B3 実装記録.
+ * English coverage: the top page plus the common public info pages
+ * (about / projects / faq / events / contact / channels / links /
+ * community rules). The remaining content routes (activity details,
+ * members, showcase, blog posts) are Japanese-only; the language
+ * switcher and the hreflang alternates only ever point at pages that
+ * actually exist (see `src/lib/i18n.ts`, the locale route contract).
  */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

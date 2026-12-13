@@ -65,4 +65,43 @@ describe("public routes (sitemap source of truth, Issue #26)", () => {
     const about = entries.find((entry) => entry.url === `${SITE_URL}/about/`);
     expect(about?.lastModified).toBeUndefined();
   });
+
+  it("includes the en twins with hreflang alternates (Issue #23)", () => {
+    const entries = buildSitemapEntries();
+
+    // Every covered ja route has an en sitemap entry.
+    for (const jaPath of [
+      "/",
+      "/about/",
+      "/projects/",
+      "/faq/",
+      "/channels/",
+      "/community/rules/",
+    ]) {
+      const enUrl = jaPath === "/" ? `${SITE_URL}/en/` : `${SITE_URL}/en${jaPath}`;
+      const enEntry = entries.find((entry) => entry.url === enUrl);
+      expect(enEntry, enUrl).toBeTruthy();
+      expect(enEntry?.alternates?.languages).toEqual({
+        ja: jaPath,
+        en: jaPath === "/" ? "/en/" : `/en${jaPath}`,
+        "x-default": jaPath,
+      });
+    }
+
+    // Project detail pages get en twins with the same slugs.
+    const projectEn = entries.find((entry) => entry.url === `${SITE_URL}/en/projects/ty-plus/`);
+    expect(projectEn?.alternates?.languages).toEqual({
+      ja: "/projects/ty-plus/",
+      en: "/en/projects/ty-plus/",
+      "x-default": "/projects/ty-plus/",
+    });
+
+    // Japanese-only routes carry no en entry and no alternates.
+    const welcome = entries.find((entry) => entry.url === `${SITE_URL}/welcome/`);
+    expect(welcome?.alternates).toBeUndefined();
+    expect(entries.find((entry) => entry.url === `${SITE_URL}/en/welcome/`)).toBeUndefined();
+
+    // Blog posts are Japanese-only — no en twins in the sitemap.
+    expect(entries.find((entry) => entry.url.startsWith(`${SITE_URL}/en/blog/2`))).toBeUndefined();
+  });
 });

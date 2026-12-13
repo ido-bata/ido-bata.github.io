@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProjectDetailPage } from "@/components/ProjectDetailPage";
 import { PROJECTS, getProject } from "@/content/projects";
+import { japanesePageAlternates } from "@/lib/i18n";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   return {
     title: project.name,
     description: project.summary,
+    alternates: japanesePageAlternates(`/projects/${project.slug}`),
   };
 }
 

@@ -1,31 +1,50 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { css } from "@/styled-system/css";
-import { LOCALE_ENTRY_PATH, LOCALE_LABEL, type Locale } from "@/lib/i18n";
+import {
+  LOCALE_ENTRY_PATH,
+  getChromeCopy,
+  hasEnglishPage,
+  toEnglishPath,
+  toJapanesePath,
+  type Locale,
+} from "@/lib/i18n";
 
 /**
  * Language switcher (Issue #23).
  *
- * Rendered in the header chrome. It routes between the two locale
- * entry pages: Japanese (canonical, `/`) and English (`/en/`).
+ * Route contract (see `src/lib/i18n.ts` ── Locale route contract ──):
+ * the switcher maps the *current page* to its twin in the other locale
+ * — the ja twin of `/en/about/` is `/about/`, and a ja page with an en
+ * twin switches to `/en` + the same path. When the current ja page has
+ * no en twin, the target is the English entry page (`/en/`) instead of
+ * a 404.
  *
- * Per-page locale equivalents do not exist yet — the en tree currently
- * covers only its top page — so the switcher always lands on the other
- * locale's entry page rather than pretending a translated twin of the
- * current page exists. The visible label is the *target* locale
- * (short code for Latin script, the native name otherwise) and the
- * accessible name describes the action in the *current* locale.
+ * The visible label is the *target* locale (short code for Latin
+ * script, the native name otherwise) and the accessible name describes
+ * the action in the *current* locale.
+ *
+ * Client component because `usePathname()` is the only way to learn the
+ * current page; everything else is pure functions from `@/lib/i18n`.
  */
 export function LanguageSwitcher({ locale }: { locale: Locale }) {
-  const target: Locale = locale === "ja" ? "en" : "ja";
-  const shortLabel = target === "en" ? "EN" : LOCALE_LABEL[target];
+  const rawPathname = usePathname() ?? LOCALE_ENTRY_PATH[locale];
+  const copy = getChromeCopy(locale);
+
+  const targetPath = locale === "ja" ? toEnglishPath(rawPathname) : toJapanesePath(rawPathname);
+
+  // On the ja side the target is the page's en twin when one exists,
+  // otherwise the en entry page — the accessible name says which.
+  const landsOnEntry = locale === "ja" && !hasEnglishPage(rawPathname);
+  const ariaLabel = landsOnEntry ? copy.switcher.switchEntry : copy.switcher.switchPage;
 
   return (
     <Link
-      href={LOCALE_ENTRY_PATH[target]}
-      aria-label={
-        locale === "ja" ? "英語版トップページへ切り替える" : "Switch to the Japanese top page"
-      }
-      title={locale === "ja" ? "English" : "日本語版トップページへ"}
+      href={targetPath}
+      aria-label={ariaLabel}
+      title={copy.switcher.title}
       className={css({
         display: "inline-flex",
         alignItems: "center",
@@ -45,7 +64,7 @@ export function LanguageSwitcher({ locale }: { locale: Locale }) {
         },
       })}
     >
-      <span aria-hidden="true">{shortLabel}</span>
+      <span aria-hidden="true">{locale === "ja" ? "EN" : "日本語"}</span>
     </Link>
   );
 }

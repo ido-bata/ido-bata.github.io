@@ -4,8 +4,10 @@ import { css, cx } from "@/styled-system/css";
 import { cluster, container, grid, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ABOUT_SECTIONS, ADMINISTRATOR } from "@/content/community";
+import { japanesePageAlternates } from "@/lib/i18n";
 
 export const metadata: Metadata = {
+  alternates: japanesePageAlternates("/about"),
   title: "About",
   description: "いど端 Discord サーバーの運営スタンス、管理者、このサイトへの貢献方法。",
 };

@@ -6,17 +6,19 @@ import { Button } from "@/components/ui/button";
 import { DiscordJoinButton } from "@/components/DiscordJoinButton";
 import { DISCORD_INVITE } from "@/lib/env";
 import { DISCORD_STATS, DISCORD_STATS_DATE } from "@/content/discord-stats";
-import { EN_TOP_PATH } from "@/lib/i18n";
+import { englishPageAlternates } from "@/lib/i18n";
 
 /**
  * English top page (Issue #23).
  *
- * This is the only content page that exists in English in this
- * iteration. It is a real landing page — identity, what the community
- * does, principles, Discord CTA, live member counts — but the deeper
- * content routes (about / activities / projects detail / blog / …) are
- * still Japanese-only, so this page links into them and says so instead
- * of pretending an English version exists.
+ * Real landing page — identity, what the community does, principles,
+ * Discord CTA, live member counts — plus the entry points into the
+ * English tree. The common public info pages (about / projects / faq /
+ * events / blog / contact / channels / links / community rules) now
+ * have English twins under `/en`; the remaining content routes
+ * (activities detail, members, showcase, news, …) are still
+ * Japanese-only, and those destinations say so instead of pretending an
+ * English version exists.
  *
  * Translated copy here is UI/editorial copy written for this page, not
  * a claim about facts recorded elsewhere.
@@ -26,14 +28,7 @@ export const metadata: Metadata = {
   title: "ido-bata — a Discord community for making and development",
   description:
     "ido-bata is a small Discord community where people bring works-in-progress to move making and development forward.",
-  alternates: {
-    canonical: EN_TOP_PATH,
-    languages: {
-      ja: "/",
-      en: EN_TOP_PATH,
-      "x-default": "/",
-    },
-  },
+  alternates: englishPageAlternates("/"),
 };
 
 const sectionLabel = css({
@@ -62,28 +57,51 @@ const featureLink = css({
   },
 });
 
-/** Destinations on the (Japanese) site, introduced in English. */
-const DESTINATIONS: readonly { href: string; label: string; description: string }[] = [
+/** Destinations on the site. `en` twins exist for part of the tree; the
+ * rest of the destinations are the canonical Japanese pages, labelled as
+ * such. */
+const DESTINATIONS: readonly {
+  href: string;
+  label: string;
+  description: string;
+  english: boolean;
+}[] = [
   {
-    href: "/welcome",
-    label: "New here",
-    description: "How to join the server and find your footing on day one.",
+    href: "/en/about/",
+    label: "About",
+    description: "How the server is run, who runs it, and how to contribute to this site.",
+    english: true,
+  },
+  {
+    href: "/en/channels/",
+    label: "Channels",
+    description: "Text, forum, voice and stage channels split by purpose.",
+    english: true,
+  },
+  {
+    href: "/en/projects/",
+    label: "Projects",
+    description: "What members build and maintain, from AE tooling to this website.",
+    english: true,
+  },
+  {
+    href: "/en/faq/",
+    label: "FAQ",
+    description: "How the community is run, the server rules, and how to join.",
+    english: true,
   },
   {
     href: "/activities/idobata-time",
     label: "Idobata Time",
     description:
       "A daily scheduled focus block (21:00–22:40 JST) — work on something other than your job, together.",
+    english: false,
   },
   {
-    href: "/projects",
-    label: "Projects",
-    description: "What members build and maintain, from AE tooling to this website.",
-  },
-  {
-    href: "/channels",
-    label: "Channels",
-    description: "Text, forum, voice and stage channels split by purpose.",
+    href: "/welcome",
+    label: "New here",
+    description: "How to join the server and find your footing on day one.",
+    english: false,
   },
 ];
 
@@ -169,7 +187,7 @@ export default function EnglishTopPage() {
                     {destination.description}
                   </span>
                   <span aria-hidden="true" className={css({ color: "fg.subtle", fontSize: "sm" })}>
-                    Japanese page →
+                    {destination.english ? "English page →" : "Japanese page →"}
                   </span>
                 </Link>
               ))}
@@ -193,9 +211,10 @@ export default function EnglishTopPage() {
               English coverage is still growing
             </h2>
             <p className={css({ color: "fg.muted", lineHeight: "relaxed", maxW: "60ch" })}>
-              This front page and the shared navigation are available in English. The pages they
-              link to — the guide, activity details, project pages, the blog — are currently written
-              in Japanese only. The{" "}
+              The common public pages — about, projects, FAQ, events, the blog list, contact,
+              channels, links and the server rules — are available in English. Deeper content
+              (activity details, members, showcase, news and the posts themselves) is written in
+              Japanese only for now; those links lead to the Japanese pages. The{" "}
               <Link href="/" className={css({ color: "fg.DEFAULT", textDecoration: "underline" })}>
                 Japanese top page
               </Link>{" "}

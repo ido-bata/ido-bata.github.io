@@ -3,7 +3,9 @@ import { css } from "@/styled-system/css";
 import { cx } from "@/styled-system/css";
 import { container, grid, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
-import { rules, type ChannelRule, type RuleSection } from "@/content/rules";
+import { ChannelRuleCard, RuleSectionView } from "@/components/rules/RulesViews";
+import { rules } from "@/content/rules";
+import { japanesePageAlternates } from "@/lib/i18n";
 
 /**
  * /community/rules - サーバルール / ガイドライン
@@ -13,8 +15,13 @@ import { rules, type ChannelRule, type RuleSection } from "@/content/rules";
  * page. Page-opening band is a left-aligned 12-col split (left rail:
  * eyebrow → h1 → lede; right rail: page metadata surface) instead of
  * a centred hero. Reading rhythm stays comfortable because the inner
- * prose is capped via the `<Section>` card width inside the
+ * prose is capped via the `<RuleSectionView>` card width inside the
  * long-form sub-flow.
+ *
+ * The Section / ChannelCard renderers are shared with the English twin
+ * (`src/app/(en)/en/community/rules/page.tsx`) via
+ * `src/components/rules/RulesViews.tsx` so the two locales cannot drift
+ * apart structurally — only the copy differs.
  *
  * Cards and the metadata surface use `bg.subtle` + padding for
  * separation instead of `borderColor` rules. The earlier
@@ -32,6 +39,7 @@ import { rules, type ChannelRule, type RuleSection } from "@/content/rules";
  *
  * refs:
  *   - Issue #19
+ *   - Issue #23 (English twin)
  *   - docs/code-of-conduct.md
  *   - docs/privacy.md
  *   - .agents/skills/layout-system
@@ -39,138 +47,8 @@ import { rules, type ChannelRule, type RuleSection } from "@/content/rules";
 export const metadata: Metadata = {
   title: "サーバルール / ガイドライン",
   description: "ido-bata コミュニティのサーバルール・ガイドライン。",
+  alternates: japanesePageAlternates("/community/rules"),
 };
-
-function Section({ section }: { section: RuleSection }) {
-  return (
-    <section id={section.id} className={cx(stack({ gap: 3 }))}>
-      <h2
-        className={css({
-          fontSize: { base: "xl", md: "2xl" },
-          fontWeight: "semibold",
-          color: "fg.DEFAULT",
-          lineHeight: "tight",
-        })}
-      >
-        {section.title}
-      </h2>
-      {section.body || (section.links && section.links.length > 0) ? (
-        <p
-          className={css({
-            fontSize: "md",
-            color: "fg.DEFAULT",
-            lineHeight: "relaxed",
-          })}
-        >
-          {section.body}
-          {section.body && section.links && section.links.length > 0 ? " " : null}
-          {section.links?.map((link, index) => (
-            <span key={link.href}>
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={css({
-                  color: "accent.DEFAULT",
-                  fontWeight: "semibold",
-                  textDecoration: "underline",
-                  textUnderlineOffset: "2px",
-                })}
-              >
-                {link.label}
-              </a>
-              {index < (section.links?.length ?? 0) - 1 ? " / " : ""}
-            </span>
-          ))}
-        </p>
-      ) : null}
-      {section.bullets && section.bullets.length > 0 ? (
-        <ul
-          className={css({
-            listStyle: "disc",
-            pl: "6",
-            display: "flex",
-            flexDirection: "column",
-            gap: "2",
-            fontSize: "md",
-            color: "fg.DEFAULT",
-            lineHeight: "relaxed",
-          })}
-        >
-          {section.bullets.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      ) : null}
-    </section>
-  );
-}
-
-function ChannelCard({ channel }: { channel: ChannelRule }) {
-  return (
-    <article
-      className={cx(
-        css({
-          bg: "bg.subtle",
-          borderRadius: "lg",
-          p: { base: "4", md: "5" },
-          display: "flex",
-          flexDirection: "column",
-          gap: "3",
-        }),
-      )}
-    >
-      <header className={cx(stack({ gap: 1 }))}>
-        <span
-          className={css({
-            fontFamily: "mono",
-            fontSize: "md",
-            fontWeight: "semibold",
-            color: "accent.DEFAULT",
-          })}
-        >
-          {channel.name}
-        </span>
-        <p
-          className={css({
-            fontSize: "sm",
-            color: "fg.muted",
-            lineHeight: "relaxed",
-          })}
-        >
-          {channel.purpose}
-        </p>
-      </header>
-      <p
-        className={css({
-          fontSize: "xs",
-          fontWeight: "semibold",
-          color: "fg.subtle",
-          letterSpacing: "0.05em",
-          textTransform: "uppercase",
-        })}
-      >
-        運用ルール
-      </p>
-      <ul
-        className={css({
-          listStyle: "circle",
-          pl: "5",
-          display: "flex",
-          flexDirection: "column",
-          gap: "1",
-          fontSize: "sm",
-          color: "fg.DEFAULT",
-          lineHeight: "relaxed",
-        })}
-      >
-        {channel.rules.map((rule) => (
-          <li key={rule}>{rule}</li>
-        ))}
-      </ul>
-    </article>
-  );
-}
 
 export default function CommunityRulesPage() {
   return (
@@ -279,9 +157,9 @@ export default function CommunityRulesPage() {
               css({ gridColumn: { base: "1", md: "3 / span 10" } }),
             )}
           >
-            <Section section={rules.philosophy} />
-            <Section section={rules.recommended} />
-            <Section section={rules.prohibited} />
+            <RuleSectionView section={rules.philosophy} />
+            <RuleSectionView section={rules.recommended} />
+            <RuleSectionView section={rules.prohibited} />
 
             {rules.channels.items.length > 0 ? (
               <section id="channels" className={cx(stack({ gap: 4 }))}>
@@ -313,15 +191,15 @@ export default function CommunityRulesPage() {
                 >
                   {rules.channels.items.map((channel) => (
                     <li key={channel.name}>
-                      <ChannelCard channel={channel} />
+                      <ChannelRuleCard channel={channel} />
                     </li>
                   ))}
                 </ul>
               </section>
             ) : null}
 
-            <Section section={rules.enforcement} />
-            <Section section={rules.meta} />
+            <RuleSectionView section={rules.enforcement} />
+            <RuleSectionView section={rules.meta} />
           </div>
         </div>
       </section>

@@ -4,8 +4,10 @@ import { container, grid, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { EXTERNAL_LINKS } from "@/content/links";
+import { japanesePageAlternates } from "@/lib/i18n";
 
 export const metadata: Metadata = {
+  alternates: japanesePageAlternates("/links"),
   title: "リンク集",
   description:
     "いど端に関連する外部サービス・アカウントのリンク集。実在が確認できたもののみを掲載しています。",
