@@ -19,4 +19,12 @@ describe("Blog list page", () => {
       "/feed.xml",
     );
   });
+
+  it("renders no pager while every published post fits on one page", () => {
+    // Real content: one published post (well under POSTS_PER_PAGE = 10),
+    // so BlogPager returns null instead of an empty pager (Issue #13).
+    render(<BlogPage />);
+
+    expect(screen.queryByRole("navigation", { name: "ブログ一覧のページ送り" })).toBeNull();
+  });
 });
