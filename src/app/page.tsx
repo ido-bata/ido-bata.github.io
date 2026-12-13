@@ -240,7 +240,17 @@ export default function Home() {
               <div
                 className={css({
                   display: "grid",
-                  gridTemplateColumns: { base: "1fr", md: "repeat(3, minmax(0, 1fr))" },
+                  // The row holds IDOBATA_TIME plus the curated
+                  // FEATURED_PROJECTS selection (see
+                  // HOMEPAGE_FEATURED_PROJECT_SLUGS in
+                  // src/content/projects.ts). The column count is
+                  // derived from the selection, not from a layout
+                  // cap — changing the featured slugs adapts the
+                  // grid automatically.
+                  gridTemplateColumns: {
+                    base: "1fr",
+                    md: `repeat(${1 + FEATURED_PROJECTS.length}, minmax(0, 1fr))`,
+                  },
                   gap: "5",
                 })}
               >

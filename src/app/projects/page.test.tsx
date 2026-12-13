@@ -8,9 +8,12 @@ describe("Projects page", () => {
     render(<ProjectsPage />);
 
     for (const project of PROJECTS) {
-      expect(
-        screen.getByRole("link", { name: new RegExp(project.name) }).getAttribute("href"),
-      ).toBe(getProjectPath(project));
+      // Match by href: card copy can mention another project's name,
+      // so name-based queries would be ambiguous.
+      const link = screen
+        .getAllByRole("link")
+        .find((anchor) => anchor.getAttribute("href") === getProjectPath(project));
+      expect(link, `${project.slug} must be linked from the list`).toBeTruthy();
     }
   });
 });
