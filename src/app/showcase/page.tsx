@@ -7,7 +7,7 @@ import { DISCORD_INVITE } from "@/lib/env";
 import { SHOWCASE_ENTRIES, SHOWCASE_SUBMISSION_GUIDE } from "@/content/showcase";
 
 export const metadata: Metadata = {
-  title: "作品紹介 | ido-bata",
+  title: "作品紹介",
   description:
     "ido-bata コミュニティのメンバーが制作した拡張機能・スクリプト・作品のショーケース。掲載は作者の許諾があるもののみです。",
 };
@@ -26,7 +26,7 @@ export default function ShowcasePage() {
   const invite = DISCORD_INVITE;
 
   return (
-    <main className={cx(container({ size: "content" }))}>
+    <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: "作品紹介" }]} />
 
       <section aria-labelledby="showcase-heading" className={cx(section({ variant: "flow" }))}>

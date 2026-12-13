@@ -15,7 +15,7 @@ import {
 } from "@/content/channels";
 
 export const metadata: Metadata = {
-  title: "チャネル一覧 | ido-bata",
+  title: "チャネル一覧",
   description: "ido-bata Discord サーバのチャネル構成。",
 };
 
@@ -54,7 +54,7 @@ export default function ChannelsPage() {
   const hasChannels = grouped.some(({ channels }) => channels.length > 0);
 
   return (
-    <main className={cx(container({ size: "content" }))}>
+    <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: "Channels" }]} />
 
       <section aria-labelledby="channels-heading" className={cx(section({ variant: "flow" }))}>

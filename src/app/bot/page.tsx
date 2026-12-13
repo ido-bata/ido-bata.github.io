@@ -6,7 +6,7 @@ import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { BOTS } from "@/content/bots";
 
 export const metadata: Metadata = {
-  title: "Bot | ido-bata",
+  title: "Bot",
   description: "いど端のDiscordサーバで活動しているBotの紹介と使い方。",
 };
 
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
  */
 export default function BotPage() {
   return (
-    <main className={cx(container({ size: "content" }))}>
+    <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: "Bot" }]} />
 
       <section aria-labelledby="bot-heading" className={cx(section({ variant: "flow" }))}>

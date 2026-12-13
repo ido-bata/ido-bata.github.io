@@ -37,7 +37,7 @@ import { rules, type ChannelRule, type RuleSection } from "@/content/rules";
  *   - .agents/skills/layout-system
  */
 export const metadata: Metadata = {
-  title: "サーバルール / ガイドライン | ido-bata",
+  title: "サーバルール / ガイドライン",
   description: "ido-bata コミュニティのサーバルール・ガイドライン。",
 };
 
@@ -174,7 +174,7 @@ function ChannelCard({ channel }: { channel: ChannelRule }) {
 
 export default function CommunityRulesPage() {
   return (
-    <main className={cx(container({ size: "content" }))}>
+    <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: "サーバルール" }]} />
 
       <header className={cx(section({ variant: "flow" }))}>

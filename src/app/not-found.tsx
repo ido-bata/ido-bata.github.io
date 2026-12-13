@@ -42,7 +42,7 @@ export default function NotFound() {
   const invite = DISCORD_INVITE;
 
   return (
-    <main className={cx(container({ size: "content" }))}>
+    <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: "見つかりません" }]} />
 
       <section className={cx(section({ variant: "flow" }))}>

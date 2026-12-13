@@ -7,13 +7,13 @@ import { Button } from "@/components/ui/button";
 import { IDOBATA_TIME } from "@/content/activities";
 
 export const metadata: Metadata = {
-  title: "いど端 底力 タイム | ido-bata",
+  title: "いど端 底力 タイム",
   description: "毎日21時から開いている、いど端の作業時間。",
 };
 
 export default function IdobataTimePage() {
   return (
-    <main className={cx(container({ size: "content" }))}>
+    <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: IDOBATA_TIME.name }]} />
       <section aria-labelledby="activity-heading" className={cx(section({ variant: "flow" }))}>
         <div className={cx(grid({ cols: 12, gap: 6 }))}>

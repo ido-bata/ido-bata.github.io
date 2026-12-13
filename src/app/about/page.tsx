@@ -6,7 +6,7 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { ABOUT_SECTIONS, ADMINISTRATOR } from "@/content/community";
 
 export const metadata: Metadata = {
-  title: "About | ido-bata",
+  title: "About",
   description: "いど端 Discord サーバーの運営スタンス、管理者、このサイトへの貢献方法。",
 };
 
@@ -57,7 +57,7 @@ function sectionNumber(index: number): string {
 
 export default function AboutPage() {
   return (
-    <main className={cx(container({ size: "content" }))}>
+    <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: "About" }]} />
 
       <section aria-labelledby="about-title" className={cx(section({ variant: "flow" }))}>

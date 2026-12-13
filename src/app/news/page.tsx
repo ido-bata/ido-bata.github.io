@@ -7,7 +7,7 @@ import { getNewsSortedByDateDesc } from "@/content/news";
 import { MarkdownBody } from "./markdown";
 
 export const metadata: Metadata = {
-  title: "お知らせ | ido-bata",
+  title: "お知らせ",
   description: "ido-bata コミュニティのお知らせ。",
 };
 
@@ -47,7 +47,7 @@ export default function NewsPage() {
   const latestDate = items[0]?.date ?? "—";
 
   return (
-    <main className={cx(container({ size: "content" }))}>
+    <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: "News" }]} />
 
       <section className={cx(section({ variant: "flow" }))}>

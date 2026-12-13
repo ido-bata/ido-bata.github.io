@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const project = getProject((await params).slug);
   if (!project) return {};
   return {
-    title: `${project.name} | ido-bata`,
+    title: project.name,
     description: project.summary,
   };
 }

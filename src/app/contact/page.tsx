@@ -7,7 +7,7 @@ import { DISCORD_INVITE } from "@/lib/env";
 import { CONTACT_CHANNELS, CONTACT_FORM_STUB } from "@/content/contact";
 
 export const metadata: Metadata = {
-  title: "お問い合わせ | ido-bata",
+  title: "お問い合わせ",
   description:
     "ido-bata コミュニティへのお問い合わせ。Discord サーバが基本の窓口です。サイトやプロジェクトに関する不具合は GitHub Issues でも受け付けています。",
 };
@@ -30,7 +30,7 @@ export default function ContactPage() {
   const invite = DISCORD_INVITE;
 
   return (
-    <main className={cx(container({ size: "content" }))}>
+    <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: "お問い合わせ" }]} />
 
       <section aria-labelledby="contact-heading" className={cx(section({ variant: "flow" }))}>

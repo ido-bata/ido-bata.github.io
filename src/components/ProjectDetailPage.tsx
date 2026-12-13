@@ -37,7 +37,7 @@ const panelList = css({
 
 export function ProjectDetailPage({ project }: { project: Project }) {
   return (
-    <main className={cx(container({ size: "content" }))}>
+    <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: project.name }]} />
       <section aria-labelledby="project-heading" className={cx(section({ variant: "flow" }))}>
         <div className={cx(grid({ cols: 12, gap: 6 }))}>

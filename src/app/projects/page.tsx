@@ -14,7 +14,7 @@ import {
 } from "@/content/projects";
 
 export const metadata: Metadata = {
-  title: "プロジェクト | ido-bata",
+  title: "プロジェクト",
   description: "ido-bataで開発・運用しているプロジェクトの一覧。",
 };
 
@@ -62,7 +62,7 @@ export default function ProjectsPage() {
   const byCategory = getProjectsByCategory();
 
   return (
-    <main className={cx(container({ size: "content" }))}>
+    <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: "プロジェクト" }]} />
 
       {/* Page-opening band — left rail (eyebrow / h1 / lede) + right

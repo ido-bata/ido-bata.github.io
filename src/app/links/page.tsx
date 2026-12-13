@@ -6,7 +6,7 @@ import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { EXTERNAL_LINKS } from "@/content/links";
 
 export const metadata: Metadata = {
-  title: "リンク集 | ido-bata",
+  title: "リンク集",
   description:
     "いど端に関連する外部サービス・アカウントのリンク集。実在が確認できたもののみを掲載しています。",
 };
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
  */
 export default function LinksPage() {
   return (
-    <main className={cx(container({ size: "content" }))}>
+    <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: "リンク集" }]} />
 
       <section aria-labelledby="links-heading" className={cx(section({ variant: "flow" }))}>

@@ -393,6 +393,22 @@ export default defineConfig({
       color: "inherit",
       textDecoration: "none",
     },
+    // Keyboard focus ring for every interactive element (Issue #34).
+    // The site previously declared `_focusVisible` ad hoc on some links;
+    // this global is the baseline so nothing focusable (links, buttons,
+    // toggles, accordions, form controls) can ship without a visible
+    // focus indicator. Components may override with their own
+    // `_focusVisible` — atomic classes outrank this element selector.
+    // `:not([tabindex='-1'])` keeps programmatic focus targets (the
+    // skip-link's `<main id="main" tabIndex={-1}>`) from showing a ring
+    // when they receive focus after a skip-link jump.
+    "a:focus-visible, button:focus-visible, summary:focus-visible, [role='button']:focus-visible, [role='tab']:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:not([tabindex='-1']):focus-visible":
+      {
+        outline: "2px solid",
+        outlineColor: "accent.DEFAULT",
+        outlineOffset: "2px",
+        borderRadius: "sm",
+      },
     "*, *::before, *::after": {
       boxSizing: "border-box",
     },

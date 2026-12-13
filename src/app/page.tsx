@@ -132,7 +132,7 @@ const contributionLinkArrow = css({
 
 export default function Home() {
   return (
-    <main>
+    <main id="main" tabIndex={-1}>
       {/* Hero ───────────────────────────────────────────────
           Page-opening band breaks out of the content container
           and uses the wide container (84rem) so the chat mockup

@@ -7,7 +7,7 @@ import { DISCORD_INVITE } from "@/lib/env";
 import { MEMBERS, MEMBER_OPT_IN_GUIDE } from "@/content/members";
 
 export const metadata: Metadata = {
-  title: "メンバー | ido-bata",
+  title: "メンバー",
   description:
     "ido-bata コミュニティのメンバー紹介。掲載は本人の同意がある場合のみの opt-in 制です。",
 };
@@ -27,7 +27,7 @@ export default function MembersPage() {
   const invite = DISCORD_INVITE;
 
   return (
-    <main className={cx(container({ size: "content" }))}>
+    <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: "メンバー" }]} />
 
       <section aria-labelledby="members-heading" className={cx(section({ variant: "flow" }))}>

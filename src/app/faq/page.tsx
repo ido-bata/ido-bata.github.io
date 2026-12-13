@@ -8,7 +8,7 @@ import { DISCORD_INVITE } from "@/lib/env";
 import { FAQ_ITEMS } from "@/content/faq";
 
 export const metadata: Metadata = {
-  title: "よくある質問 | ido-bata",
+  title: "よくある質問",
   description: "ido-bata コミュニティへのよくある質問。",
 };
 
@@ -37,7 +37,7 @@ export default function FaqPage() {
   const invite = DISCORD_INVITE;
 
   return (
-    <main className={cx(container({ size: "content" }))}>
+    <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: "FAQ" }]} />
 
       <section aria-labelledby="faq-heading" className={cx(section({ variant: "flow" }))}>

@@ -5,7 +5,7 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { SearchClient } from "./SearchClient";
 
 export const metadata: Metadata = {
-  title: "サイト内検索 | ido-bata",
+  title: "サイト内検索",
   description: "ido-bata コミュニティサイト内のページを検索できます。",
 };
 
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
  */
 export default function SearchPage() {
   return (
-    <main className={cx(container({ size: "content" }))}>
+    <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: "検索" }]} />
 
       <section aria-labelledby="search-heading" className={cx(section({ variant: "flow" }))}>

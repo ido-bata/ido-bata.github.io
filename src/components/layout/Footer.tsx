@@ -23,6 +23,29 @@ const linkStyle = css({
   _hover: { color: "fg.DEFAULT", textDecoration: "underline" },
 });
 
+/**
+ * サーバーの理念 (Issue #62)。
+ *
+ * フッターは全ページ共通のクロームなので、ここに置くことで「どの
+ * ページから入っても理念に触れられる」導線になる。文言は /about の
+ * Principle セクション (`ABOUT_SECTIONS`) と /welcome の参加案内の
+ * 記述と矛盾させないこと。
+ */
+const PHILOSOPHY: readonly { term: string; description: string }[] = [
+  {
+    term: "実利",
+    description: "必要なときに必要な相手と対話し、制作や開発を前へ進める。",
+  },
+  {
+    term: "情報共有主体",
+    description: "情報はサーバーではなく、参加者それぞれが持ち寄り、共有する。",
+  },
+  {
+    term: "自由参加・自由脱退",
+    description: "参加も脱退も、それぞれのタイミングで自由に。",
+  },
+];
+
 export function Footer() {
   return (
     <footer
@@ -91,6 +114,43 @@ export function Footer() {
             >
               つくる途中を持ち寄り、制作や開発を前へ進めるDiscordサーバー。
             </p>
+
+            {/* Philosophy — the three principles the server runs on,
+                rendered on every page (Issue #62). Wording follows the
+                /about page's Principle section
+                (`ABOUT_SECTIONS` in src/content/community.ts) and the
+                participation model described on /welcome: 実利 first,
+                information shared by the members themselves, and
+                joining / leaving is always the member's own call. */}
+            <div className={cx(stack({ gap: 2 }))}>
+              <h3 className={headingStyle}>理念</h3>
+              <dl className={cx(stack({ gap: 2 }), css({ margin: 0 }))}>
+                {PHILOSOPHY.map((item) => (
+                  <div key={item.term}>
+                    <dt
+                      className={css({
+                        fontSize: "sm",
+                        fontWeight: "semibold",
+                        color: "fg.DEFAULT",
+                      })}
+                    >
+                      {item.term}
+                    </dt>
+                    <dd
+                      className={css({
+                        margin: 0,
+                        fontSize: "sm",
+                        color: "fg.muted",
+                        lineHeight: "relaxed",
+                      })}
+                    >
+                      {item.description}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
             {DISCORD_INVITE ? (
               <DiscordJoinButton href={DISCORD_INVITE} label="Discordに参加" size="sm" />
             ) : null}
