@@ -5,6 +5,7 @@ import { css } from "@/styled-system/css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
+import { Analytics } from "@/components/analytics/Analytics";
 import { buildSiteJsonLd } from "@/lib/structured-data";
 import { CHROME_COPY, HTML_LANG, type Locale } from "@/lib/i18n";
 import "@/app/globals.css";
@@ -176,6 +177,12 @@ export function HtmlShell({ locale, children }: { locale: Locale; children: Reac
             Rendered as a client component so the register() call ships
             only in the production bundle (dev is untouched). */}
         <ServiceWorkerRegister />
+        {/* Cookieless page-view analytics (Issue #55, ADR-0006). Fully
+            inert unless both NEXT_PUBLIC_ANALYTICS_* build variables are
+            set: nothing is rendered, no request is sent, no script tag
+            is emitted. See src/components/analytics/Analytics.tsx and
+            docs/privacy.md §2 for the privacy contract. */}
+        <Analytics />
         {/* Site-level Organization + WebSite graph (Issue #27).
             Article-level JSON-LD lives in src/app/blog/[slug]/page.tsx.
             `<` is escaped so a literal `</script>` inside a string can

@@ -41,6 +41,43 @@ browser (静的 export)
 - LLM API key は Workers secrets のみに置く。フロント・リポジトリには置かない
 - 課金上限 (例: 月額上限、abuse 検知時の自動停止) を設定してから有効化する
 
+## 暫定決定 (Interim, issue #57 — 2026-12-13): クライアント完結検索を Q&A の暫定 Q&A 経路とする
+
+本 ADR の本決定 (edge function + LLM) は未承認のため、承認前の暫定 Q&A
+経路として **既存の `/search` ページ (Pagefind クライアント完結検索) を
+暫定契約とする**。本決定セクションは LLM 承認後に本決定へ置き換えられる
+まで有効。
+
+暫定契約:
+
+- **検索経路**: `/search` (`src/app/(site)/search/`)。Pagefind がブラウザ内で
+  完結して動作し、ビルド済みインデックス (`out/pagefind/`) を静的配信から
+  取得する。検索クエリ・入力内容は **どこにも送信されない** (ブラウザ内
+  処理のみ、保持データゼロ)
+- **インデックス範囲**: 本決定と同一の「公開 docs のみ」境界。
+  `scripts/pagefind-index.ts` が `postbuild` で `<main>` 内容のみを
+  インデックスし (`header, footer, nav, [data-pagefind-ignore]` は除外)、
+  メンバー限定・未公開情報はインデックスされない
+- **保持データ**: なし。クエリも結果も永続化されず、サーバー側ログも
+  存在しない (静的配信のみ)
+- **LLM**: 不使用。回答生成ではなく、インデックスされた公開ドキュメント
+  への直接リンク (出典 URL + 抜粋) を返す
+
+検証 (2026-12-13):
+
+- `bun run search:index` が `out/` に対して 31 ページ (ja 30 + en 1) の
+  インデックスを生成することを確認。公開 docs (`/about`, `/faq`,
+  `/community/rules`, `/channels`, `/projects/*`) と blog 記事
+  (`/blog/2026-12-12-v0-5-0-release/`) が含まれ、site chrome
+  (header / footer / nav) は除外されることを確認
+- `tests/e2e/search.spec.ts` (新設): 公開 project / blog 内容の実クエリが
+  出典リンク付きでヒットすること、結果リンクがすべてサイト内 URL である
+  ことを Playwright chromium で合格 (3/3)
+
+暫定契約の限界: LLM による回答生成がないため「その場で聞ける」要件は
+完全には満たさない。質問が検索で見つからない場合の導線は /contact と
+Discord CTA に委ねる。
+
 ## 承認が必要な操作 (無断実行しない)
 
 | 操作                                          | 承認者  |
