@@ -95,3 +95,114 @@ jobs:
         run: bun run gate:e2e
         env:
           NEXT_TELEMETRY_DISABLED: "1"
+
+  # Issue #52: bundle 分析 (measurement / evidence のみ)。
+  # `bun run analyze` (= `ANALYZE=true next build --webpack`) が
+  # @next/bundle-analyzer のレポート HTML を `.next/analyze/*.html` に
+  # 出力するので、それを workflow artifact として保存する。
+  # サイズ / score の閾値判定は行わない (閾値の根拠がないため)。
+  # artifact 保持期間はデフォルトのまま (90 日)。
+  bundle-analysis:
+    name: Bundle analysis
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      # `bun run analyze` は計測用の追加 build であり gate ではないため
+      # (ファイル先頭の注記は gate 実行に関する規約)、canonical entry point
+      # の `analyze` script をそのまま呼ぶ。webpack build 専用なので
+      # typegen は build 内で暗黙に走る。
+      - name: Run bundle analysis
+        run: bun run analyze
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+
+      - name: Verify bundle analysis report
+        run: |
+          test -f .next/analyze/client.html || (echo ".next/analyze/client.html が出力されていません" && exit 1)
+
+      - name: Upload bundle analysis report
+        uses: actions/upload-artifact@v7
+        with:
+          name: bundle-analysis-report
+          path: .next/analyze/*.html
+          if-no-files-found: error
+
+  # Issue #29: Lighthouse 計測 (measurement / evidence のみ)。
+  # - 静的書き出しを runner 上で生成 (`bun run build` = postbuild の
+  #   pagefind index 生成込み。ここでは gate としてではなく計測対象の
+  #   生成が目的なので、先頭注記の gate 規約の例外とする)。
+  # - python3 http.server で localhost に serve し、pinned action
+  #   (treosh/lighthouse-ci-action@v13) で計測する。
+  # - Chrome は browser-actions/setup-chrome@v2 で導入し、CHROME_PATH 経由で
+  #   LHCI (chrome-launcher) に渡す (action 自身は Chrome を導入しないため)。
+  # - score 閾値 / pass-fail 判定は設けない (assertion 設定なし。閾値の根拠が
+  #   ないため)。計測結果の HTML / JSON レポートを artifact に保存する。
+  lighthouse:
+    name: Lighthouse measurement
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build static export
+        run: bun run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+          # deploy.yml (Pages 本番) と同じ変数を焼き込む。未設定でも
+          # src/lib/env.ts が undefined 扱いで build は壊れない。
+          NEXT_PUBLIC_DISCORD_INVITE: ${{ vars.NEXT_PUBLIC_DISCORD_INVITE }}
+
+      - name: Serve static export on localhost
+        run: |
+          python3 -m http.server 4173 --directory out >/tmp/http-server.log 2>&1 &
+          for _ in $(seq 1 30); do
+            if curl -fsS http://localhost:4173/ >/dev/null 2>&1; then
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "::error::localhost の静的 serve が 30 秒以内に ready になりませんでした"
+          cat /tmp/http-server.log
+          exit 1
+
+      # runner に Chrome が無い環境でも動くよう、明示的に stable を導入する。
+      # chrome-launcher は CHROME_PATH 環境変数を優先して参照する。
+      - name: Setup Chrome
+        id: chrome
+        uses: browser-actions/setup-chrome@v2
+        with:
+          chrome-version: stable
+
+      - name: Run Lighthouse measurement
+        uses: treosh/lighthouse-ci-action@v13
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        with:
+          # 計測対象は代表 URL のみ (コスト管理)。対象を増やす場合はここに
+          # localhost URL を追加する。assertion 設定ファイルは渡さない
+          # (pass/fail 判定をしない = 計測と artifact 保存のみ)。
+          urls: |
+            http://localhost:4173/
+          runs: "1"
+          uploadArtifacts: true
+          artifactName: lighthouse-results

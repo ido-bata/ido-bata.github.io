@@ -87,6 +87,8 @@ Storybook / Histoire は採用していない。静的エクスポートサイ�
 
 - `.github/workflows/ci.yml` の `quality` ジョブに `bun run test:unit` を追加する
 - Playwright の CI 実行はバンドルサイズ・実行時間の都合で optional。別 Issue で判断する
+- 測定系 (`bundle-analysis` / `lighthouse`)・通知系 (`publish-release` の Discord 通知)・
+  `discord-stats-pr` の dry-run 運用は [`docs/ci-workflows.md`](./ci-workflows.md) を参照
 
 ### テストを追加するときの注意
 

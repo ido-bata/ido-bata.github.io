@@ -8,6 +8,10 @@
 # - 本 workflow は **workflow_dispatch のみ** を持ち、実行しても train に
 #   direct push しない。代わりに `stats-refresh-*` branch へ commit し、
 #   train への PR を作成する (reviewable ticket/PR 経路)。
+# - dry-run: `dry_run` input を true にして dispatch すると、active train
+#   の解決と統計取得・差分検出のみ行い、commit / push / PR 作成を一切
+#   行わない (外部への書き込みゼロで end-to-end の可動性を確認できる)。
+#   運用手順は docs/ci-workflows.md を参照。
 # - 安全性:
 #   - active な `release-*` train が無い場合は no-op で終了
 #     (main は protected であり automation は更新しない)
@@ -31,6 +35,11 @@ name: discord-stats-pr
 
 on:
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "dry-run: 取得と差分検出のみ行い、commit / push / PR 作成をしない"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -115,8 +124,25 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
+      # dry-run: ここで取得結果を報告して終了する。commit / push / PR 作成は
+      # 行わないため外部への書き込みは発生しない。
+      - name: Report dry-run result
+        if: steps.train.outputs.found == 'true' && inputs.dry_run == true
+        env:
+          TRAIN: ${{ steps.train.outputs.train }}
+          CHANGED: ${{ steps.diff.outputs.changed }}
+        run: |
+          set -euo pipefail
+          if [[ "$CHANGED" == "true" ]]; then
+            VALUES="$(python3 -c "import json; d=json.load(open('src/content/discord-stats.json')); print(f\"member {d['memberCount']} / online {d['onlineCount']} / fetchedAt {d['fetchedAt']}\")")"
+            echo "::notice::[dry-run] 統計に変更があります: ${VALUES}"
+            echo "::notice::[dry-run] 本来は branch stats-refresh-* を作成し、train ${TRAIN} へ PR を作成します (dry-run のため実行していません)。"
+          else
+            echo "::notice::[dry-run] 統計の値は変化しませんでした (PR 作成も行いません)。"
+          fi
+
       - name: Commit refreshed stats
-        if: steps.train.outputs.found == 'true' && steps.diff.outputs.changed == 'true'
+        if: steps.train.outputs.found == 'true' && steps.diff.outputs.changed == 'true' && inputs.dry_run != true
         id: commit
         run: |
           set -euo pipefail
@@ -137,7 +163,7 @@ jobs:
           echo "values=$VALUES" >> "$GITHUB_OUTPUT"
 
       - name: Open PR to the active train
-        if: steps.train.outputs.found == 'true' && steps.diff.outputs.changed == 'true'
+        if: steps.train.outputs.found == 'true' && steps.diff.outputs.changed == 'true' && inputs.dry_run != true
         env:
           GH_TOKEN: ${{ secrets.STATS_BOT_TOKEN || github.token }}
           STATS_BOT_TOKEN: ${{ secrets.STATS_BOT_TOKEN }}

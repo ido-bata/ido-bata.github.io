@@ -3,6 +3,13 @@
 # GitHub Release が publish されたとき、および手動実行時に、Release の
 # 概要を Discord Webhook へ送信する。
 #
+# 注意 (issue #54): Release が built-in GITHUB_TOKEN で作成された場合
+# (publish-release.yml 経由)、GitHub は recursive workflow trigger を
+# ブロックするため本 workflow は起動しない。その経路の告知は
+# publish-release.yml 内の "Announce release to Discord" step が直接
+# 行う。本 workflow は人手で Release を作成した場合と、過去 Release の
+# 再告知 (workflow_dispatch) を担う。
+#
 # 安全境界:
 # - Webhook URL は secrets.DISCORD_WEBHOOK_URL からのみ読む。実 URL は
 #   このファイル・リポジトリのどこにも commit しない
@@ -11,6 +18,8 @@
 # - workflow_dispatch 時は最新の GitHub Release を対象にする (retry /
 #   再告知用)。payload に個人データは含まない (Release の tag / name /
 #   URL / CHANGELOG 要約のみ)
+# - Webhook への送信 logic は scripts/notify-discord-release.ts に集約し、
+#   publish-release.yml と共通化している
 #
 # 送信先 (Discord Webhook) の登録は運営者の承認事項であり、
 # 「Repository Settings → Secrets and variables → Actions」に
@@ -68,49 +77,31 @@ jobs:
           fi
           echo "tag=$TAG" >> "$GITHUB_ENV"
 
+      - name: Setup Bun
+        if: steps.webhook.outputs.configured == 'true'
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
       - name: Send release announcement
         if: steps.webhook.outputs.configured == 'true' && env.tag != ''
         env:
-          WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          RELEASE_URL: ${{ github.event.release.html_url }}
-          RELEASE_NAME: ${{ github.event.release.name }}
+          GH_TOKEN: ${{ github.token }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_RELEASE_TAG: ${{ env.tag }}
+          DISCORD_RELEASE_NAME: ${{ github.event.release.name }}
+          DISCORD_RELEASE_URL: ${{ github.event.release.html_url }}
+          DISCORD_RELEASE_NOTES: ${{ github.event.release.body }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
 
-          if [[ -z "$RELEASE_URL" ]]; then
-            RELEASE_URL="https://github.com/$GITHUB_REPOSITORY/releases/tag/$tag"
-            RELEASE_NAME="$tag"
+          # workflow_dispatch 時は github.event.release が空のため、
+          # 対象 release の body を gh で取得する。
+          # fence 剥がし / 1000 字への要約は script 側で行う。
+          if [[ -z "${DISCORD_RELEASE_NOTES:-}" ]]; then
+            export DISCORD_RELEASE_NOTES="$(gh release view "$DISCORD_RELEASE_TAG" \
+              --repo "$GITHUB_REPOSITORY" --json body --jq '.body')"
           fi
 
-          # Release body を 1000 字に要約 (Discord embed description 上限
-          # 4096 の安全側。code fence の閉じ忘れで embed が崩れないよう
-          # fence を剥がす)。
-          NOTES="$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json body --jq '.body' \
-            | sed 's/```//g' | head -c 1000)"
-
-          python3 - "$WEBHOOK_URL" "$tag" "$RELEASE_NAME" "$RELEASE_URL" "$NOTES" <<'PY'
-          import json
-          import sys
-
-          url, tag, name, release_url, notes = sys.argv[1:6]
-          payload = {
-              "username": "ido-bata releases",
-              "embeds": [{
-                  "title": f"{name or tag} を公開しました",
-                  "url": release_url,
-                  "description": notes or "(リリースノートは空です)",
-              }],
-          }
-          import urllib.request
-
-          req = urllib.request.Request(
-              url,
-              data=json.dumps(payload).encode("utf-8"),
-              headers={"Content-Type": "application/json"},
-              method="POST",
-          )
-          with urllib.request.urlopen(req, timeout=15) as res:
-              # 204 No Content が Discord Webhook の成功応答。
-              if res.status not in (200, 204):
-                  raise SystemExit(f"webhook returned HTTP {res.status}")
-          PY
+          bun scripts/notify-discord-release.ts
