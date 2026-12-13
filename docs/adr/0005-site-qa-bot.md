@@ -102,10 +102,110 @@ Issue #57 の実装で専用コンポーネントに置き換わった。`/searc
 1. `/qa` UI (静的側)。コンポーネント本体は暫定モードとして実装済み
    (`src/components/qa/QaBot.tsx`)。承認後は `RemoteLlmAdapter` への
    切り替えと、LLM モードであることの明示表示を追加する
-2. Workers の RAG endpoint (retrieval + generation + rate limit)
+2. Workers の RAG endpoint (retrieval + generation + rate limit) —
+   **コード実装済み** (下記「実装済みサーバー契約」)。deploy は未実施
 3. インデックス生成の build 統合 (pagefind index の再利用) — 済み
    (`scripts/qa-index.ts`)
 4. rate limit / 429 / 出典表示の e2e
+
+## 実装済みサーバー契約 (issue #57 サーバー実装 — 2026-12-13)
+
+`server/src/qa/` に Hono 製の Q&A endpoint を実装した。コードは完成し
+ローカル検証済みだが、**deploy・LLM 有効化は未実施** (承認事項のまま)。
+未設定時の挙動はサイト側と同じ「inert by default」契約に従う。
+
+### エンドポイント契約
+
+`src/lib/qa/remote-llm-adapter.ts` が期待する形そのもの:
+
+```text
+POST { "query": string }
+  -> 200 { "status": "answer" | "no-result",
+           "summary": string,
+           "sources": [{ "url", "title", "snippet", "heading?" }] }
+```
+
+エラーは JSON `{ "error": { "code", "message" } }` で返す:
+400 invalid-query (欠落・空・501 字以上・JSON 不正) /
+403 forbidden (origin 許可外) / 429 rate-limited (`Retry-After` 付き) /
+502 provider-error / 503 index-unavailable / 504 provider-timeout。
+該当なしの質問はエラーではなく 200 `no-result` (sources 空配列)。
+
+### provider adapter interface
+
+```ts
+QaGenerationProvider {
+  kind: "extractive" | "llm";
+  generate({ query, hits, signal }): Promise<{ summary, citedUrls }>;
+}
+```
+
+- `ExtractiveProvider` (既定): LLM 不使用。上位チャンクのテキストのみから
+  要約を構成する (サイトの local mode のサーバー側ミラー)
+- `AnthropicProvider`: Anthropic Messages API
+  (`POST {baseUrl}/v1/messages`、`x-api-key` / `anthropic-version` ヘッダ)
+  に対する実装。**`ANTHROPIC_API_KEY` が設定されている場合にのみ
+  構築される** (`server/src/qa/runtime.ts`)。本リポジトリに鍵は存在せず、
+  テストは stub provider を注入する
+
+### citation 検証ルール
+
+provider (LLM 含む) が返すのは URL の「候補」にすぎない。サーバーは
+(a) URL を正規化し (site-internal path のみ、query/hash 除去、trailing
+slash 正規化)、(b) 公開インデックスの URL 集合と照合し、(c) title /
+snippet をインデックス側から再構築する。検証を通らない URL が応答に
+現れることはない。リクエストは `query` のみを受け付け、クライアント送信の
+citation は存在しない。全候補が不成立の場合は取得済みチャンク自身を
+出典とする (これもインデックス由来)。
+
+### rate limit とその限界
+
+- 10 req / 10 min / client (sliding window)。window 実装は
+  `src/lib/qa/rate-limit.ts` のものを再利用 (二重実装しない)
+- 実装は in-memory (= Workers の per-isolate メモリ) であり、
+  **ベストエフォート**: isolate の再生成でカウンタが失われ、isolate 間で
+  共有されない。軽度な連打の抑制には足りるが、durable な quota では
+  ない。durable な rate limiter (Durable Objects / KV + TTL) の採用は
+  operator decision とし、承認・実装は運営側で行う
+
+### その他のサーバー側保証
+
+- 入力上限: query 500 字 / 出力上限: summary 600 字 / LLM 呼び出し:
+  20 秒で中断 (504)。クライアント側タイムアウト (30 秒) より短い
+- CORS: `QA_ALLOWED_ORIGINS` (カンマ区切り) のみに `Access-Control-
+Allow-Origin` を返す。許可外 origin は 403。cookie / auth なし
+  (保持するセッションがないため CSRF の被害価値もない)
+- **ログ一切なし**: リクエスト・レスポンスを記録しない (クエリテキストを
+  含む)。保持されるのは in-memory の rate limit counter のみ
+- インデックスは `qa-index.json` 形式をサイト側の `parseQaIndex` で検証
+  して読み込む。retrieval / tokenize / snippet も
+  `src/lib/qa/retrieval.ts` / `tokenize.ts` をそのまま import して再利用
+  (二重実装しない)
+
+### サーバー側 env 契約 (Workers 側。secret 以外は Workers vars)
+
+| 変数                 | 必須             | 意味                                                      |
+| -------------------- | ---------------- | --------------------------------------------------------- |
+| `QA_ALLOWED_ORIGINS` | 本番では必須     | CORS 許可 origin のカンマ区切り (サイト origin)           |
+| `ANTHROPIC_API_KEY`  | LLM 有効化時のみ | Workers secret。未設定なら extractive provider のみで動作 |
+| `QA_LLM_MODEL`       | 任意             | 既定 `claude-sonnet-4-5` の上書き                         |
+
+### ローカル実行
+
+`bun run dev:qa` で localhost:8788 に起動する (`server/src/qa/dev.ts`)。
+`server/fixtures/qa-index.json` の fixture インデックスを使い、実サイトや
+外部 API へのアクセスは一切発生しない。API key 未設定時は extractive
+provider で動作する。
+
+### 残る operator step (すべて samuido 承認事項)
+
+1. LLM provider の選定とアカウント・課金上限の設定
+2. `ANTHROPIC_API_KEY` を Workers secret として設定 (リポジトリには置かない)
+3. Workers への deploy (`server/wrangler.jsonc`。実行は未承認)
+4. `QA_ALLOWED_ORIGINS` にサイト origin を設定
+5. サイト側で `NEXT_PUBLIC_QA_ENDPOINT` を設定して再ビルド (`NEXT_PUBLIC_*`
+   は build 時にインラインされる)
+6. (任意) durable rate limiter (Durable Objects / KV) の採用判断
 
 # Alternatives Considered
 
@@ -139,6 +239,8 @@ Negative:
 # Follow-ups
 
 - LLM API 選定・課金上限の承認 (samuido)
-- 承認後: Workers endpoint 実装、`RemoteLlmAdapter` の有効化 (`NEXT_PUBLIC_QA_ENDPOINT`)、e2e
+- サーバー実装は済み (上記「実装済みサーバー契約」)。承認後の残作業:
+  Workers secret 設定、deploy、`RemoteLlmAdapter` の有効化
+  (`NEXT_PUBLIC_QA_ENDPOINT`)、e2e
 - 承認前: コーディネーターによる `QaBot` の `/faq` マウント、FAQ ページ
   (`src/content/faq.ts`) の拡充
