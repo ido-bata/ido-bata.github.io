@@ -100,6 +100,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             the document head so the icon system is ready before the
             first paint. */}
         <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+        {/* RSS feed discovery (Issue #25). The feed itself is prerendered
+            by src/app/feed.xml/route.ts at build time. */}
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="ido-bata ブログ"
+          href="https://ido-bata.github.io/feed.xml"
+        />
         <script dangerouslySetInnerHTML={{ __html: themeBootstrapScript }} />
       </head>
       <body>
