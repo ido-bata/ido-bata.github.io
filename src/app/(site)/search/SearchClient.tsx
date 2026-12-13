@@ -44,6 +44,46 @@ type SearchHit = {
 
 type Status = "loading" | "ready" | "unavailable";
 
+/**
+ * Localized labels of the search widget (Issue #23).
+ *
+ * The widget itself (input, debounced pagefind queries, result list) is
+ * shared between the locales; only these strings differ. The Japanese
+ * default keeps the ja page rendering byte-identical, and the en page
+ * passes `SEARCH_CLIENT_EN` (`src/content/i18n/search.en.ts`) around
+ * the *same* pagefind index.
+ */
+export interface SearchClientCopy {
+  /** `placeholder` of the search input. */
+  placeholder: string;
+  /** `aria-label` of the search input. */
+  inputAriaLabel: string;
+  /** Status line while the pagefind script loads. */
+  loading: string;
+  /** Status line while the query is empty. */
+  idleHint: string;
+  /** Status line for a result count. */
+  resultCount: (count: number) => string;
+  /**
+   * "Index unavailable" empty state, split around the inline
+   * `bun run build` code fragment.
+   */
+  unavailable: { before: string; after: string };
+}
+
+const SEARCH_CLIENT_JA: SearchClientCopy = {
+  placeholder: "サイト内を検索",
+  inputAriaLabel: "サイト内検索",
+  loading: "検索を読み込んでいます…",
+  idleHint: "キーワードを入力して、サイト内のページを検索できます。",
+  resultCount: (count) => `${count}件の結果`,
+  unavailable: {
+    before:
+      "検索インデックスを読み込めませんでした。サイトがデプロイ済みでない場合（ローカルの開発サーバなど）、",
+    after: "後に生成される静的書き出しからご利用ください。",
+  },
+};
+
 const listStyle = css({
   display: "flex",
   flexDirection: "column",
@@ -53,7 +93,12 @@ const listStyle = css({
   margin: 0,
 });
 
-export function SearchClient() {
+export function SearchClient({
+  copy = SEARCH_CLIENT_JA,
+}: {
+  /** Localized labels; omit for the Japanese rendering (Issue #23). */
+  copy?: SearchClientCopy;
+}) {
   const [status, setStatus] = useState<Status>("loading");
   const [query, setQuery] = useState("");
   const [hits, setHits] = useState<SearchHit[]>([]);
@@ -145,9 +190,8 @@ export function SearchClient() {
           css({ fontSize: "md", color: "fg.muted", lineHeight: "relaxed" }),
         )}
       >
-        検索インデックスを読み込めませんでした。サイトがデプロイ済みでない場合（ローカルの開発サーバなど）、
-        <code className={css({ fontFamily: "mono" })}>bun run build</code>{" "}
-        後に生成される静的書き出しからご利用ください。
+        {copy.unavailable.before}
+        <code className={css({ fontFamily: "mono" })}>bun run build</code> {copy.unavailable.after}
       </p>
     );
   }
@@ -158,8 +202,8 @@ export function SearchClient() {
         type="search"
         value={query}
         onChange={(event) => onQueryChange(event.target.value)}
-        placeholder="サイト内を検索"
-        aria-label="サイト内検索"
+        placeholder={copy.placeholder}
+        aria-label={copy.inputAriaLabel}
         aria-disabled={status === "loading"}
         disabled={status === "loading"}
         className={css({
@@ -187,10 +231,10 @@ export function SearchClient() {
         className={css({ fontSize: "sm", color: "fg.muted", minHeight: "5" })}
       >
         {status === "loading"
-          ? "検索を読み込んでいます…"
+          ? copy.loading
           : resultCount === null
-            ? "キーワードを入力して、サイト内のページを検索できます。"
-            : `${resultCount}件の結果`}
+            ? copy.idleHint
+            : copy.resultCount(resultCount)}
       </p>
 
       {hits.length > 0 ? (
