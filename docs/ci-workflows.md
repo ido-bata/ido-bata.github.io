@@ -30,19 +30,21 @@
      ensure-404 / pagefind index 生成込み。ここでは gate ではなく
      計測対象の生成が目的)。
   2. `python3 -m http.server 4173 --directory out` で localhost に serve。
-  3. pinned action `treosh/lighthouse-ci-action@v13` で
-     `http://localhost:4173/` を 1 回計測する。
+  3. `npx lighthouse@12` で `http://localhost:4173/` を 1 回計測し、
+     HTML / JSON レポートを artifact `lighthouse-results` に保存する。
 
 - 選定理由:
 
-  - `treosh/lighthouse-ci-action@v13` (major tag 固定) を使うと、
-    静的 serve → Lighthouse 実行 → レポート artifact 化
-    (artifact 名 `lighthouse-results`) が 1 step で完結し、
-    Lighthouse / LHCI の version 追従を action 側に任せられる。
-    `npx lighthouse` + 自前 server より構成要素が少ない。
-  - action 自身は Chrome を導入しないため、`browser-actions/setup-chrome@v2`
-    で Chrome stable を明示導入し、`CHROME_PATH` 経由で LHCI
-    (chrome-launcher) に渡す。runner の preinstalled Chrome に依存しない。
+  - 当初は `treosh/lighthouse-ci-action@v13` を使ったが、内部の
+    chrome-launcher に sandbox 無効化フラグを渡せず、GitHub-hosted
+    runner (unprivileged user namespace 無効) で Chrome が起動しない
+    ため、lighthouse CLI の直接実行に置き換えた
+    (実行 run 49101070971 / 49101546584 で確認)。
+  - `browser-actions/setup-chrome@v2` で Chrome stable を明示導入し、
+    `CHROME_PATH` 経由で chrome-launcher に渡す。runner の
+    preinstalled Chrome に依存しない。
+  - Lighthouse の version は workflow 内で `lighthouse@12` と pin し、
+    計測の再現性を保つ。
 
 - score 閾値 / pass-fail 判定は設けない (`assertion` 設定なし)。
   計測と証跡 (HTML / JSON レポート artifact) のみが目的。

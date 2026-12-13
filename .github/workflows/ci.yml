@@ -142,10 +142,9 @@ jobs:
   # - 静的書き出しを runner 上で生成 (`bun run build` = postbuild の
   #   pagefind index 生成込み。ここでは gate としてではなく計測対象の
   #   生成が目的なので、先頭注記の gate 規約の例外とする)。
-  # - python3 http.server で localhost に serve し、pinned action
-  #   (treosh/lighthouse-ci-action@v13) で計測する。
+  # - python3 http.server で localhost に serve し、lighthouse CLI で計測する。
   # - Chrome は browser-actions/setup-chrome@v2 で導入し、CHROME_PATH 経由で
-  #   LHCI (chrome-launcher) に渡す (action 自身は Chrome を導入しないため)。
+  #   lighthouse (chrome-launcher) に渡す (action 自身は Chrome を導入しないため)。
   # - score 閾値 / pass-fail 判定は設けない (assertion 設定なし。閾値の根拠が
   #   ないため)。計測結果の HTML / JSON レポートを artifact に保存する。
   lighthouse:
@@ -186,27 +185,34 @@ jobs:
           exit 1
 
       # runner に Chrome が無い環境でも動くよう、明示的に stable を導入する。
-      # chrome-launcher は CHROME_PATH 環境変数を優先して参照する。
+      # lighthouse CLI は CHROME_PATH 環境変数を優先して参照する。
       - name: Setup Chrome
         id: chrome
         uses: browser-actions/setup-chrome@v2
         with:
           chrome-version: stable
 
+      # lighthouse CLI を直接実行する。lighthouse-ci-action は内部の
+      # chrome-launcher に sandbox 無効化フラグを渡せず、GitHub-hosted
+      # runner で Chrome が起動しない (runs 49101070971 / 49101546584)。
+      # chrome-flags で sandbox を無効化し、レポートを artifact 化する。
+      # score 閾値 / pass-fail 判定は設けない (計測と artifact 保存のみ)。
       - name: Run Lighthouse measurement
-        uses: treosh/lighthouse-ci-action@v13
         env:
+          # chrome-launcher (lighthouse CLI 内部) は CHROME_PATH を優先する。
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
-          # GitHub-hosted runner では unprivileged user namespace が無効なため
-          # sandbox が起動しない (初回実行 run 49101070971 で確認)。
-          # chrome-launcher は CHROME_FLAGS を Chrome 起動引数に渡す。
-          CHROME_FLAGS: --no-sandbox --disable-dev-shm-usage
+        run: |
+          npx --yes lighthouse@12 http://localhost:4173/ \
+            --chrome-flags="--headless=new --no-sandbox --disable-dev-shm-usage" \
+            --output=html --output=json \
+            --output-path=/tmp/lighthouse-report \
+            --quiet
+          mkdir -p lighthouse-report
+          cp /tmp/lighthouse-report.report.html lighthouse-report/report.html
+          cp /tmp/lighthouse-report.report.json lighthouse-report/report.json
+
+      - name: Upload Lighthouse report
+        uses: actions/upload-artifact@v7
         with:
-          # 計測対象は代表 URL のみ (コスト管理)。対象を増やす場合はここに
-          # localhost URL を追加する。assertion 設定ファイルは渡さない
-          # (pass/fail 判定をしない = 計測と artifact 保存のみ)。
-          urls: |
-            http://localhost:4173/
-          runs: "1"
-          uploadArtifacts: true
-          artifactName: lighthouse-results
+          name: lighthouse-results
+          path: lighthouse-report/
