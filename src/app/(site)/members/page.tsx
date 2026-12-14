@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { css, cx } from "@/styled-system/css";
-import { container, grid, section, stack } from "@/styles/recipes";
+import { container, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { DiscordJoinButton } from "@/components/DiscordJoinButton";
 import { DISCORD_INVITE } from "@/lib/env";
@@ -12,16 +12,20 @@ export const metadata: Metadata = {
     "ido-bata コミュニティのメンバー紹介。掲載は本人の同意がある場合のみの opt-in 制です。",
 };
 
+/** Issue form for the member opt-in contract (.github/ISSUE_TEMPLATE). */
+const MEMBER_FORM_URL =
+  "https://github.com/ido-bata/ido-bata.github.io/issues/new?template=member-profile.yml";
+
 /**
  * /members — member directory (opt-in only).
  *
- * Layout follows the shared page-opening band. `MEMBERS` is opt-in
- * data (spec `docs/spec/site-expansion-0-6-0.md` §B2, issue #30):
- * until someone has explicitly agreed to be published it stays empty
- * and this page renders the empty state + opt-in guide instead. No
- * member is ever inferred from Discord / GitHub activity.
- *
- * Refs: issue #30.
+ * `MEMBERS` is opt-in data (spec `docs/spec/site-expansion-0-6-0.md` §B2,
+ * issue #30): until someone has explicitly agreed to be published it stays
+ * empty and this page renders the empty state plus one submission block.
+ * No member is ever inferred from Discord / GitHub activity. Layout follows
+ * the redesign spec §6.3: current-state sentence + one reception block —
+ * the numbered steps, the note repetition and the page-information rail
+ * are gone.
  */
 export default function MembersPage() {
   const invite = DISCORD_INVITE;
@@ -31,141 +35,48 @@ export default function MembersPage() {
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: "メンバー" }]} />
 
       <section aria-labelledby="members-heading" className={cx(section({ variant: "flow" }))}>
-        <div className={cx(grid({ cols: 12, gap: 6 }))}>
-          <div className={cx(stack({ gap: 4 }), css({ gridColumn: { base: "1", md: "span 7" } }))}>
-            <p
-              className={css({
-                fontSize: "xs",
-                fontWeight: "medium",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "fg.muted",
-              })}
-            >
-              Members
-            </p>
-            <h1
-              id="members-heading"
-              className={css({
-                fontSize: { base: "3xl", md: "4xl" },
-                fontWeight: "bold",
-                lineHeight: "tight",
-                letterSpacing: "-0.02em",
-                color: "fg.DEFAULT",
-              })}
-            >
-              メンバー
-            </h1>
-            <p
-              className={css({
-                fontSize: "md",
-                color: "fg.muted",
-                lineHeight: "relaxed",
-                maxW: "48ch",
-              })}
-            >
-              コミュニティに参加しているメンバーをご紹介します。掲載は本人の同意がある場合のみです。
-            </p>
-          </div>
-
-          <aside
-            aria-label="ページ情報"
-            className={cx(
-              stack({ gap: 3 }),
-              css({
-                gridColumn: { base: "1", md: "span 5" },
-                bg: "bg.subtle",
-                borderRadius: "lg",
-                padding: { base: "5", md: "6" },
-              }),
-            )}
+        <div className={cx(stack({ gap: 4 }))}>
+          <p
+            className={css({
+              fontSize: "xs",
+              fontWeight: "medium",
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              color: "fg.muted",
+            })}
           >
-            <p
-              className={css({
-                fontSize: "xs",
-                fontWeight: "medium",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "fg.subtle",
-              })}
-            >
-              ページ情報
-            </p>
-            <dl
-              className={css({
-                display: "grid",
-                gridTemplateColumns: "auto 1fr",
-                columnGap: "4",
-                rowGap: "3",
-                margin: 0,
-                fontSize: "sm",
-              })}
-            >
-              <dt className={css({ color: "fg.muted" })}>掲載数</dt>
-              <dd className={css({ color: "fg.DEFAULT", margin: 0 })}>{MEMBERS.length}</dd>
-              <dt className={css({ color: "fg.muted" })}>掲載方針</dt>
-              <dd className={css({ color: "fg.DEFAULT", margin: 0 })}>opt-in（本人同意）</dd>
-            </dl>
-          </aside>
+            Members
+          </p>
+          <h1
+            id="members-heading"
+            className={css({
+              fontSize: { base: "3xl", md: "4xl" },
+              fontWeight: "bold",
+              lineHeight: "tight",
+              letterSpacing: "-0.02em",
+              color: "fg.DEFAULT",
+            })}
+          >
+            メンバー
+          </h1>
+          <p
+            className={css({
+              fontSize: "md",
+              color: "fg.muted",
+              lineHeight: "relaxed",
+              maxW: "48ch",
+            })}
+          >
+            コミュニティのメンバーをご紹介します。掲載は本人の同意がある場合のみです。
+          </p>
         </div>
       </section>
 
       {MEMBERS.length === 0 ? (
         <section aria-label="メンバー紹介について" className={cx(section({ variant: "flow" }))}>
-          <div className={cx(stack({ gap: 4 }))}>
-            <p className={css({ fontSize: "md", color: "fg.DEFAULT", lineHeight: "relaxed" })}>
-              {MEMBER_OPT_IN_GUIDE.emptyStateLead}
-            </p>
-            {MEMBER_OPT_IN_GUIDE.emptyStateBody.map((paragraph) => (
-              <p
-                key={paragraph}
-                className={css({ fontSize: "md", color: "fg.muted", lineHeight: "relaxed" })}
-              >
-                {paragraph}
-              </p>
-            ))}
-          </div>
-
-          <div
-            className={cx(
-              stack({ gap: 3 }),
-              css({
-                bg: "bg.subtle",
-                borderRadius: "lg",
-                padding: { base: "5", md: "6" },
-                marginTop: "6",
-              }),
-            )}
-          >
-            <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg.DEFAULT" })}>
-              掲載を希望する方へ
-            </h2>
-            <ol
-              className={css({
-                display: "flex",
-                flexDirection: "column",
-                gap: "2",
-                margin: 0,
-                paddingLeft: "5",
-                fontSize: "sm",
-                color: "fg.muted",
-                lineHeight: "relaxed",
-              })}
-            >
-              {MEMBER_OPT_IN_GUIDE.steps.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
-            <p
-              className={css({
-                fontSize: "xs",
-                color: "fg.muted",
-                lineHeight: "relaxed",
-              })}
-            >
-              {MEMBER_OPT_IN_GUIDE.altReceptionNote}
-            </p>
-          </div>
+          <p className={css({ fontSize: "md", color: "fg.DEFAULT", lineHeight: "relaxed" })}>
+            {MEMBER_OPT_IN_GUIDE.emptyStateLead}
+          </p>
         </section>
       ) : (
         <section aria-label="メンバー一覧" className={cx(section({ variant: "flow" }))}>
@@ -189,7 +100,7 @@ export default function MembersPage() {
                   css({
                     bg: "bg.subtle",
                     borderRadius: "lg",
-                    padding: { base: "5", md: "6" },
+                    padding: { base: "4", md: "5" },
                   }),
                 )}
               >
@@ -246,18 +157,52 @@ export default function MembersPage() {
         </section>
       )}
 
-      {invite ? (
-        <section className={cx(section({ variant: "prose" }))}>
-          <div className={cx(stack({ gap: 4 }))}>
-            <p className={css({ fontSize: "md", color: "fg.muted", lineHeight: "relaxed" })}>
-              掲載希望の連絡・メンバーとの交流は Discord サーバで行っています。
-            </p>
-            <div>
-              <DiscordJoinButton href={invite} size="lg" />
-            </div>
+      {/* Single reception block (spec §6.3): Discord (main) + the Issue
+          form for people outside the server. */}
+      <section className={cx(section({ variant: "prose" }))}>
+        <div
+          className={cx(
+            stack({ gap: 3 }),
+            css({
+              bg: "bg.subtle",
+              borderRadius: "lg",
+              padding: { base: "5", md: "6" },
+            }),
+          )}
+        >
+          <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg.DEFAULT" })}>
+            掲載を希望する方へ
+          </h2>
+          <p className={css({ fontSize: "sm", color: "fg.muted", lineHeight: "relaxed" })}>
+            掲載希望の連絡は Discord サーバで受け付けています。Discord
+            に参加していない場合は、GitHub の「メンバー掲載の申請」Issue
+            フォームからも申請できます。
+          </p>
+          <div className={cx(css({ display: "flex", flexWrap: "wrap", gap: "3", marginTop: "2" }))}>
+            {invite ? <DiscordJoinButton href={invite} size="lg" /> : null}
+            <a
+              href={MEMBER_FORM_URL}
+              className={css({
+                display: "inline-flex",
+                alignItems: "center",
+                height: "10",
+                paddingX: "4",
+                fontSize: "sm",
+                fontWeight: "medium",
+                borderRadius: "full",
+                bg: "bg.canvas",
+                color: "fg.DEFAULT",
+                border: "1px solid",
+                borderColor: "border",
+                textDecoration: "none",
+                _hover: { bg: "bg.subtle" },
+              })}
+            >
+              「メンバー掲載の申請」Issue フォームを開く
+            </a>
           </div>
-        </section>
-      ) : null}
+        </div>
+      </section>
     </main>
   );
 }

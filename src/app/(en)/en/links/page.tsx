@@ -25,6 +25,10 @@ const listStyle = css({
 /**
  * English twin of the Japanese `/links` page (Issue #23).
  *
+ * Compatibility page (spec §3): the canonical link content now lives on
+ * `/en/about`; this page stays as the compact list of the same links,
+ * one row per link with a one-line purpose.
+ *
  * `EXTERNAL_LINKS` lists only accounts / sites whose existence is
  * verified (see `src/content/links.ts`); the descriptions are translated
  * here. The homepage / repository links on other pages are external to
@@ -68,8 +72,7 @@ export default function LinksPageEn() {
                 maxW: "48ch",
               })}
             >
-              External services and accounts related to the ido-bata community. Only verified
-              accounts and sites are listed.
+              External services and accounts related to the ido-bata community.
             </p>
           </div>
         </div>
@@ -86,7 +89,7 @@ export default function LinksPageEn() {
                   display: "flex",
                   alignItems: "flex-start",
                   gap: "4",
-                  paddingY: "5",
+                  paddingY: "4",
                   borderBottom: "1px solid",
                   borderColor: "border.hairline",
                   _last: { borderBottom: "none" },

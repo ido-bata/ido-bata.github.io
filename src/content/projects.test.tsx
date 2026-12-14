@@ -234,9 +234,10 @@ describe("Projects page (/projects)", () => {
     }
   });
 
-  it("announces the project count on the page", () => {
+  it("removes the page-information rail (spec §6.1)", () => {
     render(<ProjectsPage />);
-    expect(screen.getByText(String(PROJECTS.length))).toBeTruthy();
+    // 件数・カテゴリ数・並び順の自己記述ブロックは全廃 — 件数は一覧そのものが示す。
+    expect(screen.queryByLabelText("ページ情報")).toBeNull();
   });
 });
 

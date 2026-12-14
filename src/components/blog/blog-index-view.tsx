@@ -39,10 +39,10 @@ const JA_COPY: BlogIndexCopy = {
   breadcrumb: { homeLabel: "ホーム", homeHref: "/", currentLabel: "ブログ" },
   eyebrow: "Blog",
   heading: "ブログ",
-  ledeBeforeRss:
-    "コミュニティや制作物に関する更新を、開発者の視点から書いていきます。更新の最新情報は",
+  // One sentence (spec §6.1); the RSS link stays inside it as a parenthetical.
+  ledeBeforeRss: "コミュニティや制作物に関する更新を、開発者の視点から書いていきます（",
   rssLabel: "RSSフィード",
-  ledeAfterRss: "でも受け取れます。",
+  ledeAfterRss: "でも受け取れます）。",
   emptyLabel: "まだ公開済みの記事はありません。",
 };
 

@@ -88,8 +88,7 @@ export default function EventsPageEn() {
                 lineHeight: "relaxed",
               })}
             >
-              Records of study sessions and LT meetups (title / date / summary / topic tags / slide
-              and recording URLs) are added to{" "}
+              New records are added to{" "}
               <a
                 href="https://github.com/ido-bata/ido-bata.github.io/blob/main/src/content/events.ts"
                 className={css({
@@ -100,10 +99,7 @@ export default function EventsPageEn() {
               >
                 src/content/events.ts
               </a>{" "}
-              following its data contract, and then appear in this list. Events that never happened
-              are never listed. Each record is published in the language the event was held in
-              (currently Japanese); a record declares its own English-translation state through the
-              optional <code>translations</code> field of that contract.
+              following its data contract.
             </p>
           </div>
         ) : (

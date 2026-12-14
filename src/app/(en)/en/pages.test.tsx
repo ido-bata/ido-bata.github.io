@@ -73,7 +73,7 @@ describe("English tree pages (route existence, Issue #23)", () => {
   it("renders the en blog list and states that posts are Japanese", () => {
     render(<BlogPageEn />);
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Blog");
-    expect(screen.getByText(/Posts are currently written in Japanese/)).toBeTruthy();
+    expect(screen.getByText(/written in Japanese/i)).toBeTruthy();
   });
 
   it("renders the en contact page", () => {
@@ -143,7 +143,10 @@ describe("newly covered en pages (Issue #23)", () => {
     render(<ShowcasePageEn />);
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Showcase");
     expect(screen.getByText(/No works with the author's permission/)).toBeTruthy();
-    expect(screen.getByText("What a submission needs")).toBeTruthy();
+    // One submission block: the Issue-form link (plus Discord when invited).
+    expect(
+      screen.getAllByRole("link", { name: /Work listing request/ }).length,
+    ).toBeGreaterThanOrEqual(1);
   });
 
   it("renders the en bot page with the translated bot copy", () => {
