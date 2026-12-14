@@ -2,23 +2,33 @@ import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { Footer } from "./Footer";
 
-describe("Footer", () => {
-  it("keeps site, contribution, and administrator routes together", () => {
+describe("Footer (issue #173 redesign)", () => {
+  it("stays an auxiliary band: brand, auxiliary links, external identity, copyright", () => {
     render(<Footer />);
 
     expect(screen.getByRole("navigation", { name: "サイト案内" })).toBeTruthy();
-    expect(screen.getByRole("navigation", { name: "サイトへの参加" })).toBeTruthy();
-    expect(screen.getByText("samuido")).toBeTruthy();
-    expect(screen.getByRole("link", { name: /GitHubリポジトリ/ })).toBeTruthy();
-    expect(screen.getByRole("link", { name: /@361do_sleep/ })).toBeTruthy();
+    // Auxiliary links — horizontal row, no sitemap.
+    expect(screen.getByRole("link", { name: "規約" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "FAQ" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "お問い合わせ" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "検索" })).toBeTruthy();
+    // External identity.
+    expect(screen.getByRole("link", { name: "GitHub ↗" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "X ↗" })).toBeTruthy();
+    expect(screen.getByText(/© \d{4} ido-bata/)).toBeTruthy();
   });
 
-  it("carries the three philosophy principles on every page (Issue #62)", () => {
-    render(<Footer />);
+  it("no longer duplicates the sitemap, philosophy, or administrator block (issue #173)", () => {
+    const { container: scope } = render(<Footer />);
 
-    expect(screen.getAllByText("理念").length).toBeGreaterThan(0);
-    for (const term of ["実利", "情報共有主体", "自由参加・自由脱退"]) {
-      expect(screen.getAllByText(term).length).toBeGreaterThan(0);
-    }
+    // The philosophy block is canonical on /about; the administrator
+    // block too. The 13-link Explore list was replaced by the header
+    // menu. None of them belong in the footer.
+    expect(screen.queryByText("理念")).toBeNull();
+    expect(screen.queryByText("実利")).toBeNull();
+    expect(screen.queryByText("管理者")).toBeNull();
+    // Footer link count stays small (brand + auxiliary + external).
+    const footer = scope.querySelector("footer")!;
+    expect(footer.querySelectorAll("a").length).toBeLessThanOrEqual(8);
   });
 });

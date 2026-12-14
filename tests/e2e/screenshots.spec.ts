@@ -24,7 +24,7 @@ const VIEWPORTS: Array<[string, { width: number; height: number }]> = [
   ["mobile", { width: 412, height: 823 }],
 ];
 
-const THEMES: Array<["light" | "dark", string]> = [
+const THEMES: Array<["light" | "dark", "light" | "dark"]> = [
   ["light", "light"],
   ["dark", "dark"],
 ];
@@ -44,8 +44,17 @@ for (const route of ROUTES) {
           await page.goto(route, { waitUntil: "networkidle" });
           await page.waitForTimeout(400);
 
-          await page.screenshot({ path: path.join(dir, `${slug}.full.jpg`), fullPage: true, quality: 80, type: "jpeg" });
-          await page.screenshot({ path: path.join(dir, `${slug}.first.jpg`), quality: 90, type: "jpeg" });
+          await page.screenshot({
+            path: path.join(dir, `${slug}.full.jpg`),
+            fullPage: true,
+            quality: 80,
+            type: "jpeg",
+          });
+          await page.screenshot({
+            path: path.join(dir, `${slug}.first.jpg`),
+            quality: 90,
+            type: "jpeg",
+          });
 
           // page metrics for the IA comparison (scroll length, footer share)
           const metrics = await page.evaluate(() => {

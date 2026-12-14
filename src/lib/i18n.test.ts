@@ -64,24 +64,13 @@ describe("i18n foundation (Issue #23)", () => {
   it("does not translate brand names and keeps the ja copy stable", () => {
     expect(CHROME_COPY.ja.skipLink).toBe("本文へスキップ");
     expect(CHROME_COPY.ja.discordCta).toBe("Discord に参加");
-    expect(CHROME_COPY.ja.footer.philosophyHeading).toBe("理念");
-    expect(CHROME_COPY.ja.footer.philosophy.map((item) => item.term)).toEqual([
-      "実利",
-      "情報共有主体",
-      "自由参加・自由脱退",
-    ]);
+    // 理念は /about が正本 (issue #173 redesign); the footer copy is minimal.
+    expect(CHROME_COPY.ja.footer.rulesLink).toBe("規約");
+    expect(CHROME_COPY.ja.footer.taglineShort.length).toBeGreaterThan(0);
     // Brand names stay in Latin in both locales.
     for (const locale of LOCALES) {
       expect(CHROME_COPY[locale].homeLinkLabel).toContain("ido-bata");
     }
-  });
-
-  it("renders the three philosophy principles in English", () => {
-    const en = CHROME_COPY.en.footer.philosophy;
-    expect(en).toHaveLength(3);
-    expect(en[0]?.term).toBe("Practical value");
-    expect(en[2]?.term).toBe("Free to join, free to leave");
-    expect(en.every((item) => item.description.length > 0)).toBe(true);
   });
 
   it("falls back to the Japanese label when a route has no English label", () => {

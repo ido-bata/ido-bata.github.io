@@ -1,72 +1,74 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { DISCORD_INVITE } from "@/lib/env";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { DiscordJoinButton } from "@/components/DiscordJoinButton";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
-import { PRIMARY_NAV_LINKS, navLabel } from "@/content/nav";
+import { SITE_LINKS, navLabel } from "@/content/nav";
 import { getChromeCopy, type Locale } from "@/lib/i18n";
 import { css, cx } from "@/styled-system/css";
-import { cluster, container } from "@/styles/recipes";
+import { container } from "@/styles/recipes";
 
 /**
- * Site-wide header.
+ * Site-wide header (v0.7.0 redesign, issue #173).
  *
- * Layout follows Linear's chrome pattern: an end-justified action row
- * and the rail uses `container({ size: "content" })` so the header's
- * inner edge aligns with the page content below — using a wider
- * container here made the chrome read as a separate band instead of
- * being part of the page.
+ * Every route is reachable from the chrome itself, on every viewport:
+ * - desktop (`md` up): primary nav (底力タイム / プロジェクト / チャネル)
+ *   + 検索 link, then the action cluster (theme / language / Discord CTA);
+ * - mobile: a menu button opens a flat panel with `SITE_LINKS` + 検索 +
+ *   the Discord CTA. The footer no longer doubles as the sitemap.
  *
- * No bottom border — the chrome separates itself from the page via
- * the sticky `backdropFilter: blur` + opaque `bg.canvas` background,
- * not a hairline rule. At scroll position 0 there's nothing behind
- * the header for the blur to grab onto, so on landing pages the
- * header reads as a flat band until the user scrolls. The trade-off
- * is intentional — the prior `border.hairline` separator read as a
- * heavy contrast line, especially in dark mode.
- *
- * Mobile nav: the primary nav (`PRIMARY_NAV_LINKS`) is visible from
- * `md` up; on phones the Footer carries the same routes, so nothing
- * is unreachable from a small viewport. If we later add a hamburger
- * menu / drawer, drop the breakpoint back to `lg` and route the
- * trigger through the cluster.
- *
- * The home-link mark is the actual server icon (`/ido-bata-icon.jpg`)
- * rendered as a 32px circular avatar with a hairline border — the
- * same asset and shape treatment the footer brand block uses, so the
- * chrome at the top of the page and the brand stamp at the bottom
- * read as the same mark. The icon is decorative here (the link's
- * accessible name is "ido-bata トップへ戻る" so screen readers don't
- * announce the empty alt).
- *
- * The Discord CTA keeps Discord Blurple as a brand override because
- * the brand colour is not part of the theme palette; the white text
- * and white icon come from `currentColor` flowing through the
- * inline `DiscordIcon` SVG (so it actually picks up the button's
- * `accent.fg` token — `<Image src="*.svg">` does not honour
- * `currentColor`).
- *
- * The CTA label is "Discord に参加" rather than "ido-bata に参加":
- * "ido-bata" is the organisation, not a Discord handle, so framing
- * it as a joinable user reads wrong. The CTA points at Discord; the
- * label describes that target.
- *
- * When `DISCORD_INVITE` is unset (local dev, missing CI secret,
- * freshly-cloned repo) the CTA is **not rendered** — we do not show a
- * placeholder because a labelled "未設定" affordance reads as
- * production content and confuses visitors. Missing invite is an
- * operator concern (check the deploy log / repo variables), not a
- * visitor-facing state. Set `NEXT_PUBLIC_DISCORD_INVITE` in
- * `.env.local` or in repo Settings → Secrets and variables →
- * Variables for deploy-time inlining.
- *
- * See Issue #22 (theme), Issue #90 (Ark UI / Discord icon).
+ * Client component because the menu needs open/close state. The panel
+ * closes on route change (links navigate), on Escape, and when a click
+ * lands outside it. `aria-expanded` / `aria-controls` keep the toggle
+ * announced correctly.
  */
 export function Header({ locale = "ja" }: { locale?: Locale }) {
   const copy = getChromeCopy(locale);
+  const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [lastPath, setLastPath] = useState(pathname);
+  const rootRef = useRef<HTMLElement>(null);
+
+  // Close the menu whenever the route changes (a link was followed).
+  // Adjusting state during render — the React-sanctioned pattern for
+  // "reset state when a prop changes" — avoids a cascading render pass.
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setMenuOpen(false);
+  }
+
+  // Escape closes the menu while it is open.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
+  // A click outside the header root closes the menu.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [menuOpen]);
+
+  const primaryLinks = SITE_LINKS.slice(1, 4); // 底力タイム / プロジェクト / チャネル
+
   return (
     <header
+      ref={rootRef}
       className={css({
         width: "100%",
         bg: "bg.canvas",
@@ -127,10 +129,11 @@ export function Header({ locale = "ja" }: { locale?: Locale }) {
             marginLeft: "auto",
           })}
         >
-          {PRIMARY_NAV_LINKS.map((link) => (
+          {primaryLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
+              aria-current={pathname === link.href ? "page" : undefined}
               className={css({
                 color: "fg.muted",
                 fontSize: "sm",
@@ -147,16 +150,156 @@ export function Header({ locale = "ja" }: { locale?: Locale }) {
               {navLabel(link, locale)}
             </Link>
           ))}
+          <Link
+            href="/search"
+            aria-current={pathname === "/search" ? "page" : undefined}
+            className={css({
+              color: "fg.muted",
+              fontSize: "sm",
+              textDecoration: "none",
+              borderRadius: "sm",
+              _hover: { color: "fg.DEFAULT" },
+              _focusVisible: {
+                outline: "2px solid",
+                outlineColor: "accent.DEFAULT",
+                outlineOffset: "2px",
+              },
+            })}
+          >
+            {copy.searchNavLabel}
+          </Link>
         </nav>
 
-        <div className={cx(cluster({ justify: "end" }))}>
+        <div
+          className={css({
+            display: "flex",
+            alignItems: "center",
+            gap: "2",
+            marginLeft: { base: "auto", md: "0" },
+          })}
+        >
           <ThemeToggle locale={locale} />
           <LanguageSwitcher locale={locale} />
+          {/* Desktop-only CTA — the mobile menu carries it instead. */}
           {DISCORD_INVITE ? (
-            <DiscordJoinButton href={DISCORD_INVITE} label={copy.discordCta} size="sm" />
+            <div className={css({ display: { base: "none", md: "block" } })}>
+              <DiscordJoinButton href={DISCORD_INVITE} label={copy.discordCta} size="sm" />
+            </div>
           ) : null}
+          {/* Mobile menu toggle — the only nav affordance under `md`. */}
+          <button
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls="site-menu-panel"
+            aria-label={menuOpen ? copy.menuCloseLabel : copy.menuOpenLabel}
+            onClick={() => setMenuOpen((open) => !open)}
+            className={css({
+              display: { base: "inline-flex", md: "none" },
+              alignItems: "center",
+              justifyContent: "center",
+              width: "9",
+              height: "9",
+              borderRadius: "sm",
+              border: "1px solid",
+              borderColor: "border.subtle",
+              bg: "transparent",
+              color: "fg.muted",
+              cursor: "pointer",
+              _hover: { color: "fg.DEFAULT", borderColor: "border.strong" },
+              _focusVisible: {
+                outline: "2px solid",
+                outlineColor: "accent.DEFAULT",
+                outlineOffset: "2px",
+              },
+            })}
+          >
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 18 18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            >
+              {menuOpen ? (
+                <path d="M4 4l10 10M14 4L4 14" strokeLinecap="round" />
+              ) : (
+                <path d="M2.5 5h13M2.5 9h13M2.5 13h13" strokeLinecap="round" />
+              )}
+            </svg>
+          </button>
         </div>
       </div>
+
+      {/* Mobile menu panel — flat list of every route + 検索 + CTA. */}
+      {menuOpen ? (
+        <nav
+          id="site-menu-panel"
+          aria-label={copy.primaryNavLabel}
+          className={css({
+            display: { base: "block", md: "none" },
+            borderTop: "1px solid",
+            borderColor: "border.hairline",
+            bg: "bg.canvas",
+          })}
+        >
+          <div
+            className={cx(
+              container({ size: "content" }),
+              css({ display: "flex", flexDirection: "column", paddingBlock: "3", gap: "1" }),
+            )}
+          >
+            {SITE_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={pathname === link.href ? "page" : undefined}
+                className={css({
+                  paddingInline: "3",
+                  paddingBlock: "2.5",
+                  borderRadius: "sm",
+                  fontSize: "md",
+                  color: "fg.muted",
+                  textDecoration: "none",
+                  _hover: { bg: "bg.subtle", color: "fg.DEFAULT" },
+                  _focusVisible: {
+                    outline: "2px solid",
+                    outlineColor: "accent.DEFAULT",
+                    outlineOffset: "-2px",
+                  },
+                })}
+              >
+                {navLabel(link, locale)}
+              </Link>
+            ))}
+            <Link
+              href="/search"
+              className={css({
+                paddingInline: "3",
+                paddingBlock: "2.5",
+                borderRadius: "sm",
+                fontSize: "md",
+                color: "fg.muted",
+                textDecoration: "none",
+                _hover: { bg: "bg.subtle", color: "fg.DEFAULT" },
+                _focusVisible: {
+                  outline: "2px solid",
+                  outlineColor: "accent.DEFAULT",
+                  outlineOffset: "-2px",
+                },
+              })}
+            >
+              {copy.searchNavLabel}
+            </Link>
+            {DISCORD_INVITE ? (
+              <div className={css({ padding: "3", paddingTop: "2" })}>
+                <DiscordJoinButton href={DISCORD_INVITE} label={copy.discordCta} size="md" />
+              </div>
+            ) : null}
+          </div>
+        </nav>
+      ) : null}
     </header>
   );
 }
