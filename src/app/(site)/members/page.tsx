@@ -67,7 +67,7 @@ export default function MembersPage() {
               maxW: "48ch",
             })}
           >
-            コミュニティのメンバーをご紹介します。掲載は本人の同意がある場合のみです。
+            コミュニティのメンバーをご紹介します。
           </p>
         </div>
       </section>

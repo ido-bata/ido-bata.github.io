@@ -13,7 +13,7 @@
  * localStorage, which is left untouched).
  */
 import { test } from "@playwright/test";
-import { mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const OUT = process.env.SCREENSHOT_DIR ?? ".screenshots/before";
@@ -73,6 +73,15 @@ for (const route of ROUTES) {
             type: "metrics",
             description: JSON.stringify({ route, vp: vpName, theme: themeName, ...metrics }),
           });
+
+          // Persist metrics durably (one JSON object per capture) so the
+          // IA comparison in docs/spec survives beyond test annotations.
+          const metricsPath = path.join(OUT, "metrics.json");
+          const all: Record<string, unknown> = existsSync(metricsPath)
+            ? JSON.parse(readFileSync(metricsPath, "utf8"))
+            : {};
+          all[`${slug}.${vpName}.${themeName}`] = { route, ...metrics };
+          writeFileSync(metricsPath, JSON.stringify(all, null, 2));
         });
       }
     });

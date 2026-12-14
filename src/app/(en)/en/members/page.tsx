@@ -68,8 +68,7 @@ export default function MembersPageEn() {
               maxW: "48ch",
             })}
           >
-            Introducing the members of the community, published only with each person&apos;s
-            consent.
+            Introducing the members of the ido-bata community.
           </p>
         </div>
       </section>
