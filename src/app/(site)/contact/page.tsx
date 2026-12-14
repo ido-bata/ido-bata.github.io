@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { css, cx } from "@/styled-system/css";
-import { container, section, stack } from "@/styles/recipes";
+import { cluster, container, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { DiscordIcon } from "@/components/ui/DiscordIcon";
 import { DISCORD_INVITE, CONTACT_FORM_ENDPOINT } from "@/lib/env";
@@ -15,15 +15,30 @@ export const metadata: Metadata = {
     "ido-bata コミュニティへのお問い合わせ。Discord サーバが基本の窓口です。サイトやプロジェクトに関する不具合は GitHub Issues でも受け付けています。",
 };
 
+const actionRow = css({
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  columnGap: "4",
+  rowGap: "1",
+});
+
+const actionNote = css({
+  fontSize: "sm",
+  color: "fg.muted",
+});
+
 /**
  * /contact — contact channels (redesign spec §6.4, issue #173).
  *
- * The body is the single source: Discord (primary) → GitHub Issues →
- * form. The form renders only when `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT`
- * is configured at build time; when it is unset the page shows the
- * channel rows only — the former fallback card list (which repeated
- * the same links a second time) was removed. No third-party call is
- * ever made in the unset mode.
+ * Each channel is one row: the action (natural width, not a stretched
+ * pill) plus a short supplement that says what the channel is for —
+ * the actions carry the labels, no paragraph repeats them.
+ *
+ * The form renders only when `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT` is
+ * configured at build time; when it is unset the page shows the
+ * channel rows only. No third-party call is ever made in the unset
+ * mode.
  *
  * Static-safe boundary (spec `docs/spec/site-expansion-0-6-0.md` §B2,
  * issue #43): activating the form is purely a deployment-env change,
@@ -49,37 +64,13 @@ export default function ContactPage() {
         >
           お問い合わせ
         </h1>
-        <p
-          className={css({
-            fontSize: "md",
-            color: "fg.muted",
-            lineHeight: "relaxed",
-            maxW: "48ch",
-          })}
-        >
-          ご質問・ご相談・参加のご挨拶は、Discord
-          サーバが基本の窓口です。サイトやプロジェクトに関する不具合は GitHub Issues
-          でも受け付けています。
-        </p>
 
-        <ul
-          className={cx(
-            css({
-              display: "grid",
-              gap: "4",
-              gridTemplateColumns: { base: "1fr", md: "repeat(2, 1fr)" },
-              listStyle: "none",
-              margin: 0,
-              padding: 0,
-              width: "100%",
-            }),
-          )}
-        >
-          <li>
+        <div className={cx(stack({ gap: 3 }), css({ width: "100%" }))}>
+          <div className={actionRow}>
             <a
               href={DISCORD_INVITE}
               className={css({
-                display: "flex",
+                display: "inline-flex",
                 alignItems: "center",
                 gap: "3",
                 height: "12",
@@ -89,18 +80,21 @@ export default function ContactPage() {
                 color: "accent.fg",
                 fontWeight: "medium",
                 textDecoration: "none",
+                whiteSpace: "nowrap",
                 _hover: { bg: "accent.700" },
               })}
             >
               <DiscordIcon size={20} />
               {CONTACT_FORM.channelCta.discord}
             </a>
-          </li>
-          <li>
+            <p className={actionNote}>ご質問・ご相談・参加のご挨拶</p>
+          </div>
+
+          <div className={actionRow}>
             <a
               href="https://github.com/ido-bata/ido-bata.github.io/issues"
               className={css({
-                display: "flex",
+                display: "inline-flex",
                 alignItems: "center",
                 height: "12",
                 paddingX: "5",
@@ -111,13 +105,15 @@ export default function ContactPage() {
                 borderColor: "border",
                 fontWeight: "medium",
                 textDecoration: "none",
+                whiteSpace: "nowrap",
                 _hover: { bg: "bg.subtle" },
               })}
             >
               {CONTACT_FORM.channelCta.issues}
             </a>
-          </li>
-        </ul>
+            <p className={actionNote}>サイト・プロジェクトの不具合報告</p>
+          </div>
+        </div>
 
         {endpoint ? (
           <div className={cx(stack({ gap: 4 }), css({ maxW: "640px" }))}>

@@ -9,49 +9,27 @@ export type HomeNowRow = {
   href: string;
 };
 
-const groupLabel = css({
-  fontSize: "xs",
-  color: "fg.subtle",
-  letterSpacing: "0.08em",
-  textTransform: "uppercase",
-});
-
-const row = css({
-  display: "flex",
-  flexWrap: "wrap",
-  alignItems: "baseline",
-  gap: "2",
-  paddingY: "2",
-  color: "fg",
-  textDecoration: "none",
-  borderTop: "1px solid",
-  borderColor: "border.hairline",
-  _hover: { color: "accent" },
-});
-
 /**
- * The home first-viewport panel (spec §5.1): the recurring activity and
- * the latest updates as plain rows. Details live on the linked pages —
- * the panel only names them, so nothing is described twice.
+ * The home "今のサーバー" panel (spec §5.1): the recurring activity
+ * first, then the merged chronological updates. One panel, plain rows —
+ * details live on the linked pages, nothing is described twice.
  */
 export function HomeNowPanel({
   id,
   heading,
-  activityLabel,
-  activity,
   latestLabel,
+  activity,
   latest,
 }: {
   /** Element id of the panel's `h2`. */
   id: string;
-  /** Panel heading, e.g. 「今のサーバー」. */
+  /** Panel heading, e.g. 「今のサーバー」 / "Now". */
   heading: string;
-  /** Small-caps label of the activity row, e.g. 「活動」. */
-  activityLabel: string;
+  /** Small-caps label of the updates list, e.g. 「最近の更新」 / "Updates". */
+  latestLabel: string;
   /** The recurring activity: label + note (schedule) + destination. */
   activity: { label: string; note?: string; href: string };
-  /** Small-caps label of the updates list, e.g. 「最近の更新」. */
-  latestLabel: string;
+  /** Merged chronological updates (news + blog), newest first. */
   latest: readonly HomeNowRow[];
 }) {
   return (
@@ -75,32 +53,47 @@ export function HomeNowPanel({
         {heading}
       </h2>
 
-      <div className={cx(stack({ gap: 1 }))}>
-        <p className={groupLabel}>{activityLabel}</p>
-        <Link href={activity.href} className={row}>
-          <span className={css({ fontSize: "md", fontWeight: "semibold" })}>{activity.label}</span>
-          {activity.note ? <span className={date}>{activity.note}</span> : null}
-        </Link>
-      </div>
+      <Link href={activity.href} className={row}>
+        <span className={css({ fontSize: "md", fontWeight: "semibold" })}>{activity.label}</span>
+        {activity.note ? <span className={date}>{activity.note}</span> : null}
+      </Link>
 
-      <div className={cx(stack({ gap: 1 }))}>
-        <p className={groupLabel}>{latestLabel}</p>
-        <ul className={css({ listStyle: "none", margin: 0, padding: 0, width: "100%" })}>
-          {latest.map((item) => (
-            <li key={`${item.href}-${item.date}`}>
-              <Link href={item.href} className={row}>
-                <time dateTime={item.date} className={date}>
-                  {item.date}
-                </time>
-                <span className={css({ fontSize: "sm", minWidth: 0 })}>{item.title}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <p className={groupLabel}>{latestLabel}</p>
+      <ul className={css({ listStyle: "none", margin: 0, padding: 0, width: "100%" })}>
+        {latest.map((item) => (
+          <li key={`${item.href}-${item.date}`}>
+            <Link href={item.href} className={row}>
+              <time dateTime={item.date} className={date}>
+                {item.date}
+              </time>
+              <span className={css({ fontSize: "sm", minWidth: 0 })}>{item.title}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </aside>
   );
 }
+
+const groupLabel = css({
+  fontSize: "xs",
+  color: "fg.subtle",
+  letterSpacing: "0.08em",
+  textTransform: "uppercase",
+});
+
+const row = css({
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "baseline",
+  gap: "2",
+  paddingY: "2",
+  color: "fg",
+  textDecoration: "none",
+  borderTop: "1px solid",
+  borderColor: "border.hairline",
+  _hover: { color: "accent" },
+});
 
 const date = css({
   fontSize: "sm",

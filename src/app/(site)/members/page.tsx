@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { css, cx } from "@/styled-system/css";
-import { container, section, stack } from "@/styles/recipes";
+import { cluster, container, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { DiscordJoinButton } from "@/components/DiscordJoinButton";
 import { DISCORD_INVITE } from "@/lib/env";
@@ -21,11 +21,10 @@ const MEMBER_FORM_URL =
  *
  * `MEMBERS` is opt-in data (spec `docs/spec/site-expansion-0-6-0.md` §B2,
  * issue #30): until someone has explicitly agreed to be published it stays
- * empty and this page renders the empty state plus one submission block.
- * No member is ever inferred from Discord / GitHub activity. Layout follows
- * the redesign spec §6.3: current-state sentence + one reception block —
- * the numbered steps, the note repetition and the page-information rail
- * are gone.
+ * empty and this page renders the empty state. No member is ever inferred
+ * from Discord / GitHub activity. Layout follows the redesign spec §6.3
+ * second pass: ONE section — the current-state sentence and the reception
+ * block sit directly under the h1 as one unit, with no bands in between.
  */
 export default function MembersPage() {
   const invite = DISCORD_INVITE;
@@ -34,42 +33,31 @@ export default function MembersPage() {
     <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: "メンバー" }]} />
 
-      <section aria-labelledby="members-heading" className={cx(section({ variant: "flow" }))}>
-        <div className={cx(stack({ gap: 4 }))}>
-          <p
-            className={css({
-              fontSize: "xs",
-              fontWeight: "medium",
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              color: "fg.muted",
-            })}
-          >
-            Members
-          </p>
-          <h1
-            id="members-heading"
-            className={css({
-              fontSize: { base: "3xl", md: "4xl" },
-              fontWeight: "bold",
-              lineHeight: "tight",
-              letterSpacing: "-0.02em",
-              color: "fg",
-            })}
-          >
-            メンバー
-          </h1>
-        </div>
-      </section>
+      <section
+        aria-labelledby="members-heading"
+        className={cx(
+          section({ variant: "flow" }),
+          css({ gap: { base: "5", md: "6" }, paddingTop: { base: "6", md: "8" } }),
+        )}
+      >
+        <h1
+          id="members-heading"
+          className={css({
+            fontSize: { base: "3xl", md: "4xl" },
+            fontWeight: "bold",
+            lineHeight: "tight",
+            letterSpacing: "-0.02em",
+            color: "fg",
+          })}
+        >
+          メンバー
+        </h1>
 
-      {MEMBERS.length === 0 ? (
-        <section aria-label="メンバー紹介について" className={cx(section({ variant: "flow" }))}>
-          <p className={css({ fontSize: "md", color: "fg", lineHeight: "relaxed" })}>
+        {MEMBERS.length === 0 ? (
+          <p className={css({ fontSize: "md", color: "fg", lineHeight: "relaxed", margin: 0 })}>
             {MEMBER_OPT_IN_GUIDE.emptyStateLead}
           </p>
-        </section>
-      ) : (
-        <section aria-label="メンバー一覧" className={cx(section({ variant: "flow" }))}>
+        ) : (
           <ul
             className={cx(
               css({
@@ -79,6 +67,7 @@ export default function MembersPage() {
                 listStyle: "none",
                 padding: 0,
                 margin: 0,
+                width: "100%",
               }),
             )}
           >
@@ -144,12 +133,10 @@ export default function MembersPage() {
               </li>
             ))}
           </ul>
-        </section>
-      )}
+        )}
 
-      {/* Single reception block (spec §6.3): Discord (main) + the Issue
-          form for people outside the server. */}
-      <section className={cx(section({ variant: "prose" }))}>
+        {/* Reception (spec §6.3): Discord (main) + the Issue form for
+            people outside the server — the same unit, one card. */}
         <div
           className={cx(
             stack({ gap: 3 }),
@@ -157,25 +144,28 @@ export default function MembersPage() {
               bg: "bg.subtle",
               borderRadius: "lg",
               padding: { base: "5", md: "6" },
+              width: "100%",
             }),
           )}
         >
-          <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg" })}>
+          <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg", margin: 0 })}>
             掲載を希望する方へ
           </h2>
-          <p className={css({ fontSize: "sm", color: "fg.muted", lineHeight: "relaxed" })}>
+          <p
+            className={css({ fontSize: "sm", color: "fg.muted", lineHeight: "relaxed", margin: 0 })}
+          >
             掲載希望の連絡は Discord サーバで受け付けています。Discord
             に参加していない場合は、GitHub の「メンバー掲載の申請」Issue
             フォームからも申請できます。
           </p>
-          <div className={cx(css({ display: "flex", flexWrap: "wrap", gap: "3", marginTop: "2" }))}>
+          <div className={cx(cluster({ gap: 3 }), css({ width: "100%" }))}>
             {invite ? <DiscordJoinButton href={invite} size="lg" /> : null}
             <a
               href={MEMBER_FORM_URL}
               className={css({
                 display: "inline-flex",
                 alignItems: "center",
-                height: "10",
+                height: "12",
                 paddingX: "4",
                 fontSize: "sm",
                 fontWeight: "medium",

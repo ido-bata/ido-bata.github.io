@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { css, cx } from "@/styled-system/css";
-import { container, grid, section, stack } from "@/styles/recipes";
+import { container, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { getProjectPath, getProjectsByCategory, type Project } from "@/content/projects";
 import {
-  PROJECT_CATEGORY_DESCRIPTIONS_EN,
   PROJECT_CATEGORY_LABELS_EN,
   PROJECT_STATUS_TAG_LABELS_EN,
   getProjectCopyEn,
@@ -39,8 +38,9 @@ const statusBadge = css({
  * The project data is the canonical `PROJECTS` list; the visible copy
  * comes from `PROJECT_COPY_EN` (translations of the verified Japanese
  * copy). Detail links point at the English detail pages. Layout follows
- * spec §6.1: heading + one-sentence lede, cards are name + one line +
- * state, and the former page-information rail is removed.
+ * spec §6.1 second pass: the h1, then every category as a heading +
+ * rows — name → distribution state → one-line label, with a single
+ * shared column/wrap contract. No card grids, no page-information rail.
  */
 export default function ProjectsPageEn() {
   const byCategory = getProjectsByCategory();
@@ -50,112 +50,83 @@ export default function ProjectsPageEn() {
       <Breadcrumb items={[{ href: "/en/", label: "Home" }, { label: "Projects" }]} />
 
       <section aria-labelledby="projects-heading" className={cx(section({ variant: "flow" }))}>
-        <div className={cx(stack({ gap: 4 }))}>
-          <p
-            className={css({
-              fontSize: "xs",
-              fontWeight: "medium",
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              color: "fg.muted",
-            })}
-          >
-            Projects
-          </p>
-          <h1
-            id="projects-heading"
-            className={css({
-              fontSize: { base: "3xl", md: "4xl" },
-              fontWeight: "bold",
-              lineHeight: "tight",
-              letterSpacing: "-0.02em",
-              color: "fg",
-            })}
-          >
-            Projects
-          </h1>
-          <p
-            className={css({
-              fontSize: "md",
-              color: "fg.muted",
-              lineHeight: "relaxed",
-              maxW: "48ch",
-            })}
-          >
-            Projects developed and operated by the ido-bata community, grouped by category.
-          </p>
-        </div>
-      </section>
-
-      {byCategory.map(([category, projects]) => (
-        <section
-          key={category}
-          aria-labelledby={`category-${category}-heading`}
-          className={cx(section({ variant: "flow" }))}
+        <h1
+          id="projects-heading"
+          className={css({
+            fontSize: { base: "3xl", md: "4xl" },
+            fontWeight: "bold",
+            lineHeight: "tight",
+            letterSpacing: "-0.02em",
+            color: "fg",
+          })}
         >
-          <div className={cx(stack({ gap: 2 }))}>
+          Projects
+        </h1>
+
+        {byCategory.map(([category, projects]) => (
+          <div key={category} className={cx(stack({ gap: 2 }), css({ width: "100%" }))}>
             <h2
-              id={`category-${category}-heading`}
-              className={css({ fontSize: "2xl", fontWeight: "bold", color: "fg" })}
+              className={css({
+                fontSize: "lg",
+                fontWeight: "semibold",
+                color: "fg",
+                letterSpacing: "-0.01em",
+              })}
             >
               {PROJECT_CATEGORY_LABELS_EN[category]}
             </h2>
-            <p className={css({ fontSize: "sm", color: "fg.muted", lineHeight: "relaxed" })}>
-              {PROJECT_CATEGORY_DESCRIPTIONS_EN[category]}
-            </p>
+            <ul
+              className={css({
+                listStyle: "none",
+                margin: 0,
+                padding: 0,
+                width: "100%",
+              })}
+            >
+              {projects.map((project) => (
+                <ProjectRow key={project.slug} project={project} />
+              ))}
+            </ul>
           </div>
-
-          <ul
-            className={cx(
-              grid({ cols: 2, gap: 6 }),
-              css({ listStyle: "none", margin: 0, padding: 0 }),
-            )}
-          >
-            {projects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
-          </ul>
-        </section>
-      ))}
+        ))}
+      </section>
     </main>
   );
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectRow({ project }: { project: Project }) {
   const copy = getProjectCopyEn(project);
   return (
     <li>
       <Link
         href={`/en${getProjectPath(project)}/`}
-        className={cx(
-          stack({ gap: 2 }),
-          css({
-            display: "flex",
-            height: "100%",
-            padding: { base: "4", md: "5" },
-            border: "1px solid",
-            borderColor: "border.subtle",
-            borderRadius: "lg",
-            color: "fg",
-            textDecoration: "none",
-            _hover: { bg: "bg.subtle", borderColor: "border.strong" },
-            _focusVisible: {
-              outlineWidth: "2px",
-              outlineStyle: "solid",
-              outlineColor: "accent",
-              outlineOffset: "2px",
-            },
-          }),
-        )}
+        className={css({
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "baseline",
+          columnGap: "3",
+          rowGap: "1",
+          paddingY: "3",
+          color: "fg",
+          textDecoration: "none",
+          borderTop: "1px solid",
+          borderColor: "border.hairline",
+          _hover: { color: "accent" },
+          _focusVisible: {
+            outline: "2px solid",
+            outlineColor: "accent",
+            outlineOffset: "-2px",
+          },
+        })}
       >
-        <div className={css({ display: "flex", alignItems: "center", gap: "3" })}>
-          <strong className={css({ fontSize: "lg" })}>{project.name}</strong>
-          <span className={cx(statusBadge, css({ marginLeft: "auto" }))}>
-            {PROJECT_STATUS_TAG_LABELS_EN[project.statusTag]}
-          </span>
-        </div>
-        <span className={css({ fontSize: "sm", color: "fg.muted", lineHeight: "relaxed" })}>
-          {copy.summary}
+        <span className={css({ fontSize: "md", fontWeight: "semibold", whiteSpace: "nowrap" })}>
+          {project.name}
+        </span>
+        {project.statusTag === "distribution" ? (
+          <span className={statusBadge}>{PROJECT_STATUS_TAG_LABELS_EN[project.statusTag]}</span>
+        ) : null}
+        <span className={css({ fontSize: "sm", color: "fg.muted", minWidth: 0 })}>
+          {copy.listLabel}
         </span>
       </Link>
     </li>

@@ -27,86 +27,91 @@ export const metadata: Metadata = {
 };
 
 /**
- * Home (spec §5 of docs/spec/site-redesign-0-7-0.md, issue #173).
+ * Home (spec §5 second pass).
  *
- * First viewport = identity (who/what + join) on the left, the server's
- * "now" (the recurring activity + the latest updates) in a panel on the
- * right. Then two compact sections: representative projects and the
- * join links. The full lists live on their own pages.
+ * One grid, viewport-adaptive order:
+ * - mobile: identity → representative tools → join → 今のサーバー
+ *   (the panel is the last block — updates are not the entry task);
+ * - desktop (`md`): hero + 今のサーバー panel side by side, then the
+ *   tools and join rows below.
  */
 export default function Home() {
+  // news + blog merged, then sorted by date — one chronological list.
   const latest = [
-    ...getNewsSortedByDateDesc()
-      .slice(0, 2)
-      .map((item) => ({ date: item.date, title: item.title, href: "/news" })),
-    ...getPublishedPosts()
-      .slice(0, 2)
-      .map((post) => ({ date: post.date, title: post.title, href: `/blog/${post.slug}` })),
-  ];
+    ...getNewsSortedByDateDesc().map((item) => ({
+      date: item.date,
+      title: item.title,
+      href: "/news",
+    })),
+    ...getPublishedPosts().map((post) => ({
+      date: post.date,
+      title: post.title,
+      href: `/blog/${post.slug}`,
+    })),
+  ]
+    .sort((a, b) => (a.date < b.date ? 1 : -1))
+    .slice(0, 3);
 
   return (
-    <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
-      <div className={cx(grid({ cols: 12, gap: 8 }))}>
-        <div className={css({ gridColumn: { base: "1", md: "1 / span 7" } })}>
-          <HomeHero
-            id="hero-heading"
-            label="samuido の実利サーバー"
-            title="いど端"
-            sentence="Discord 上で、制作と開発を前に進めるための小さなコミュニティ。"
-            joinLabel="Discordに参加"
-            memberLine={`メンバー ${DISCORD_STATS.memberCount}人・オンライン ${DISCORD_STATS.onlineCount}人（${DISCORD_STATS_DATE} 時点）`}
-          />
-        </div>
-        <div
-          className={css({
-            gridColumn: { base: "1", md: "8 / span 5" },
-            display: "flex",
-            alignItems: "center",
-          })}
-        >
-          <HomeNowPanel
-            id="now-heading"
-            heading="今のサーバー"
-            activityLabel="活動"
-            activity={{
-              label: IDOBATA_TIME.name,
-              note: `毎日 ${IDOBATA_TIME.time}`,
-              href: IDOBATA_TIME.path,
-            }}
-            latestLabel="最近の更新"
-            latest={latest}
-          />
-        </div>
+    <main id="main" className={cx(container({ size: "content" }), grid({ cols: 12, gap: 8 }))}>
+      <div
+        className={css({ gridColumn: { base: "1", md: "1 / span 7" }, order: { base: 1, md: 1 } })}
+      >
+        <HomeHero
+          id="hero-heading"
+          label="samuido の実利サーバー"
+          title="いど端"
+          sentence="Discord 上で、制作と開発を前に進めるための小さなコミュニティ。"
+          joinLabel="Discordに参加"
+          memberLine={`メンバー ${DISCORD_STATS.memberCount}人・オンライン ${DISCORD_STATS.onlineCount}人（${DISCORD_STATS_DATE} 時点）`}
+        />
       </div>
 
-      <HomeProjects
-        id="projects-heading"
-        heading="制作ツール"
-        entries={PROJECTS.filter((project) => project.category === "tool").map((project) => ({
-          name: project.name,
-          listLabel: project.listLabel,
-          href: getProjectPath(project),
-        }))}
-        allLabel="すべてのプロジェクト"
-        allHref="/projects"
-      />
+      <div
+        className={css({
+          gridColumn: { base: "1", md: "8 / span 5" },
+          order: { base: 4, md: 2 },
+        })}
+      >
+        <HomeNowPanel
+          id="now-heading"
+          heading="今のサーバー"
+          latestLabel="最近の更新"
+          activity={{
+            label: IDOBATA_TIME.name,
+            note: `毎日 ${IDOBATA_TIME.time}`,
+            href: IDOBATA_TIME.path,
+          }}
+          latest={latest}
+        />
+      </div>
 
-      <HomeJoin
-        id="join-heading"
-        heading="参加"
-        links={[
-          {
-            label: "初めての方へ",
-            description: "参加前後に読む案内",
-            href: "/welcome",
-          },
-          {
-            label: "ルール・ガイドライン",
-            description: "参加前に確認しておきたいこと",
-            href: "/community/rules",
-          },
-        ]}
-      />
+      <div className={css({ gridColumn: "1 / -1", order: { base: 2, md: 3 } })}>
+        <HomeProjects
+          heading="制作ツール"
+          entries={PROJECTS.filter((project) => project.category === "tool").map((project) => ({
+            name: project.name,
+            listLabel: project.listLabel,
+            href: getProjectPath(project),
+          }))}
+          allLabel="すべてのプロジェクト"
+          allHref="/projects"
+        />
+      </div>
+
+      <div className={css({ gridColumn: "1 / -1", order: { base: 3, md: 4 } })}>
+        <HomeJoin
+          heading="参加"
+          links={[
+            { label: "初めての方へ", description: "参加前後に読む案内", href: "/welcome" },
+            {
+              label: "ルール・ガイドライン",
+              description: "参加前に確認しておきたいこと",
+              href: "/community/rules",
+            },
+          ]}
+        />
+      </div>
     </main>
   );
 }

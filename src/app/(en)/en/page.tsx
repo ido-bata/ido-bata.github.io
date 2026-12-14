@@ -21,91 +21,92 @@ export const metadata: Metadata = {
 };
 
 /**
- * English top page (mirrors the Japanese one, spec §5 of
- * docs/spec/site-redesign-0-7-0.md): identity + join on the left, the
- * server's "now" (activity + latest updates) in a panel on the right.
- * News titles and posts are written in Japanese; the destinations
- * carry the language note.
+ * English top page (mirrors the Japanese one, spec §5 second pass):
+ * one grid, viewport-adaptive order — mobile puts the "now" panel last,
+ * desktop (`md`) places it beside the hero. News titles and posts are
+ * written in Japanese; the destinations carry the language note.
  */
 export default function EnglishTopPage() {
+  // news + blog merged, then sorted by date — one chronological list.
+  const latest = [
+    ...getNewsSortedByDateDesc().map((item) => ({
+      date: item.date,
+      title: item.title,
+      href: "/en/news",
+    })),
+    ...getPublishedPosts().map((post) => ({
+      date: post.date,
+      title: post.title,
+      href: `/en/blog/${post.slug}`,
+    })),
+  ]
+    .sort((a, b) => (a.date < b.date ? 1 : -1))
+    .slice(0, 3);
+
   return (
-    <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
-      <div className={cx(grid({ cols: 12, gap: 8 }))}>
-        <div className={css({ gridColumn: { base: "1", md: "1 / span 7" } })}>
-          <HomeHero
-            id="en-hero-heading"
-            label="A practical Discord community by samuido"
-            title="ido-bata"
-            sentence="A small community on Discord for moving making and development forward — bring your work-in-progress, ask the person who knows, keep going."
-            joinLabel="Join Discord"
-            memberLine={`${DISCORD_STATS.memberCount} members · ${DISCORD_STATS.onlineCount} online (as of ${DISCORD_STATS_DATE})`}
-          />
-        </div>
-        <div
-          className={css({
-            gridColumn: { base: "1", md: "8 / span 5" },
-            display: "flex",
-            alignItems: "center",
-          })}
-        >
-          <HomeNowPanel
-            id="en-now-heading"
-            heading="Now"
-            activityLabel="Activity"
-            activity={{
-              label: IDOBATA_TIME.name,
-              note: `daily ${IDOBATA_TIME.time} JST`,
-              href: IDOBATA_TIME.path,
-            }}
-            latestLabel="Updates"
-            latest={[
-              ...getNewsSortedByDateDesc()
-                .slice(0, 2)
-                .map((item) => ({
-                  date: item.date,
-                  title: item.title,
-                  href: "/en/news",
-                })),
-              ...getPublishedPosts()
-                .slice(0, 1)
-                .map((post) => ({
-                  date: post.date,
-                  title: post.title,
-                  href: `/en/blog/${post.slug}`,
-                })),
-            ]}
-          />
-        </div>
+    <main id="main" className={cx(container({ size: "content" }), grid({ cols: 12, gap: 8 }))}>
+      <div
+        className={css({ gridColumn: { base: "1", md: "1 / span 7" }, order: { base: 1, md: 1 } })}
+      >
+        <HomeHero
+          id="en-hero-heading"
+          label="A practical Discord community by samuido"
+          title="ido-bata"
+          sentence="A small community on Discord for moving making and development forward — bring your work-in-progress, ask the person who knows, keep going."
+          joinLabel="Join Discord"
+          memberLine={`${DISCORD_STATS.memberCount} members · ${DISCORD_STATS.onlineCount} online (as of ${DISCORD_STATS_DATE})`}
+        />
       </div>
 
-      <HomeProjects
-        id="en-projects-heading"
-        heading="Projects"
-        entries={PROJECTS.filter((project) => project.category === "tool").map((project) => ({
-          name: project.name,
-          listLabel: getProjectCopyEn(project).listLabel,
-          href: `/en${getProjectPath(project)}`,
-        }))}
-        allLabel="All projects"
-        allHref="/en/projects"
-      />
+      <div
+        className={css({
+          gridColumn: { base: "1", md: "8 / span 5" },
+          order: { base: 4, md: 2 },
+        })}
+      >
+        <HomeNowPanel
+          id="en-now-heading"
+          heading="Now"
+          latestLabel="Updates"
+          activity={{
+            label: IDOBATA_TIME.name,
+            note: `daily ${IDOBATA_TIME.time} JST`,
+            href: IDOBATA_TIME.path,
+          }}
+          latest={latest}
+        />
+      </div>
 
-      <HomeJoin
-        id="en-join-heading"
-        heading="Join"
-        links={[
-          {
-            label: "New here",
-            description: "Joining steps and the server rules.",
-            href: "/en/welcome",
-          },
-          {
-            label: "Server rules",
-            description: "What to check before joining.",
-            href: "/en/community/rules",
-          },
-        ]}
-      />
+      <div className={css({ gridColumn: "1 / -1", order: { base: 2, md: 3 } })}>
+        <HomeProjects
+          heading="Projects"
+          entries={PROJECTS.filter((project) => project.category === "tool").map((project) => ({
+            name: project.name,
+            listLabel: getProjectCopyEn(project).listLabel,
+            href: `/en${getProjectPath(project)}`,
+          }))}
+          allLabel="All projects"
+          allHref="/en/projects"
+        />
+      </div>
+
+      <div className={css({ gridColumn: "1 / -1", order: { base: 3, md: 4 } })}>
+        <HomeJoin
+          heading="Join"
+          links={[
+            {
+              label: "New here",
+              description: "Joining steps and the server rules.",
+              href: "/en/welcome",
+            },
+            {
+              label: "Server rules",
+              description: "What to check before joining.",
+              href: "/en/community/rules",
+            },
+          ]}
+        />
+      </div>
     </main>
   );
 }

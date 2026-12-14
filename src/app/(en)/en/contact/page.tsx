@@ -15,9 +15,23 @@ export const metadata: Metadata = {
   alternates: englishPageAlternates("/contact"),
 };
 
+const actionRow = css({
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  columnGap: "4",
+  rowGap: "1",
+});
+
+const actionNote = css({
+  fontSize: "sm",
+  color: "fg.muted",
+});
+
 /**
- * /en/contact — mirrors the Japanese /contact (single source: Discord
- * primary → GitHub Issues → form). The form renders only when
+ * /en/contact — mirrors the Japanese /contact (redesign spec §6.4,
+ * second pass): each channel is one row of action + short supplement,
+ * at natural width. The form renders only when
  * `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT` is configured at build time.
  */
 export default function ContactPageEn() {
@@ -40,36 +54,13 @@ export default function ContactPageEn() {
         >
           Contact
         </h1>
-        <p
-          className={css({
-            fontSize: "md",
-            color: "fg.muted",
-            lineHeight: "relaxed",
-            maxW: "48ch",
-          })}
-        >
-          The Discord server is the primary channel for questions, consultation and introductions.
-          Site and project issues are also accepted on GitHub Issues.
-        </p>
 
-        <ul
-          className={cx(
-            css({
-              display: "grid",
-              gap: "4",
-              gridTemplateColumns: { base: "1fr", md: "repeat(2, 1fr)" },
-              listStyle: "none",
-              margin: 0,
-              padding: 0,
-              width: "100%",
-            }),
-          )}
-        >
-          <li>
+        <div className={cx(stack({ gap: 3 }), css({ width: "100%" }))}>
+          <div className={actionRow}>
             <a
               href={DISCORD_INVITE}
               className={css({
-                display: "flex",
+                display: "inline-flex",
                 alignItems: "center",
                 gap: "3",
                 height: "12",
@@ -79,18 +70,21 @@ export default function ContactPageEn() {
                 color: "accent.fg",
                 fontWeight: "medium",
                 textDecoration: "none",
+                whiteSpace: "nowrap",
                 _hover: { bg: "accent.700" },
               })}
             >
               <DiscordIcon size={20} />
               {CONTACT_FORM_EN.channelCta.discord}
             </a>
-          </li>
-          <li>
+            <p className={actionNote}>Questions, consultation, introductions</p>
+          </div>
+
+          <div className={actionRow}>
             <a
               href="https://github.com/ido-bata/ido-bata.github.io/issues"
               className={css({
-                display: "flex",
+                display: "inline-flex",
                 alignItems: "center",
                 height: "12",
                 paddingX: "5",
@@ -101,13 +95,15 @@ export default function ContactPageEn() {
                 borderColor: "border",
                 fontWeight: "medium",
                 textDecoration: "none",
+                whiteSpace: "nowrap",
                 _hover: { bg: "bg.subtle" },
               })}
             >
               {CONTACT_FORM_EN.channelCta.issues}
             </a>
-          </li>
-        </ul>
+            <p className={actionNote}>Site and project issue reports</p>
+          </div>
+        </div>
 
         {endpoint ? (
           <div className={cx(stack({ gap: 4 }), css({ maxW: "640px" }))}>

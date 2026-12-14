@@ -38,13 +38,13 @@ const entryLabel = css({
  * /projects — the home page only names the everyday tools.
  */
 export function HomeProjects({
-  id,
+  id = "home-projects-heading",
   heading,
   entries,
   allLabel,
   allHref,
 }: {
-  id: string;
+  id?: string;
   heading: string;
   entries: readonly HomeProjectEntry[];
   allLabel?: string;

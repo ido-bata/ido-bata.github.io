@@ -10,7 +10,7 @@ export type HomeJoinLink = {
 };
 
 export type HomeJoinProps = {
-  id: string;
+  id?: string;
   heading: string;
   links: readonly HomeJoinLink[];
 };
@@ -47,7 +47,7 @@ const label = css({
  * link — one row each, no procedural repetition. The full steps live on
  * /welcome and the long-form text on /community/rules.
  */
-export function HomeJoin({ id, heading, links }: HomeJoinProps) {
+export function HomeJoin({ id = "home-join-heading", heading, links }: HomeJoinProps) {
   return (
     <HomeSection id={id} heading={heading}>
       <ul className={css({ width: "100%", listStyle: "none", margin: 0, padding: 0 })}>

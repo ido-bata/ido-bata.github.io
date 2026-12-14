@@ -4,7 +4,6 @@ import { css, cx } from "@/styled-system/css";
 import { container, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import {
-  PROJECT_CATEGORY_DESCRIPTIONS,
   PROJECT_CATEGORY_LABELS,
   getProjectPath,
   getProjectsByCategory,
@@ -33,9 +32,10 @@ const statusBadge = css({
 });
 
 /**
- * 一覧の行 (spec §6.1 second pass): 名前 + 一覧専用の短い機能ラベル。
- * 配布状態は判断に必要な「配布あり」だけ badge で示す (ソース公開 /
- * プレリリースの区別は詳細ページの 現状と制約 が担う)。
+ * 一覧の行 (spec §6.1 second pass)。列/折返し契約は全行で同一:
+ * 名前 → 配布状態 → 一覧専用の短い機能ラベル。配布状態は名前の隣に
+ * 置いて比較できるようにする (右端へ追いやらない)。折り返しは
+ * ラベル側だけが受けるので、項目ごとの行構成が揃う。
  */
 function ProjectRow({ project }: { project: Project }) {
   return (
@@ -46,7 +46,7 @@ function ProjectRow({ project }: { project: Project }) {
           display: "flex",
           flexWrap: "wrap",
           alignItems: "baseline",
-          gap: "3",
+          columnGap: "3",
           rowGap: "1",
           paddingY: "3",
           color: "fg",
@@ -61,13 +61,15 @@ function ProjectRow({ project }: { project: Project }) {
           },
         })}
       >
-        <span className={css({ fontSize: "md", fontWeight: "semibold" })}>{project.name}</span>
+        <span className={css({ fontSize: "md", fontWeight: "semibold", whiteSpace: "nowrap" })}>
+          {project.name}
+        </span>
+        {project.statusTag === "distribution" ? (
+          <span className={statusBadge}>配布あり</span>
+        ) : null}
         <span className={css({ fontSize: "sm", color: "fg.muted", minWidth: 0 })}>
           {project.listLabel}
         </span>
-        {project.statusTag === "distribution" ? (
-          <span className={cx(statusBadge, css({ marginLeft: "auto" }))}>配布あり</span>
-        ) : null}
       </Link>
     </li>
   );
@@ -75,8 +77,10 @@ function ProjectRow({ project }: { project: Project }) {
 
 /**
  * /projects — one continuous information surface (second pass): the
- * page opening, then every category as a heading + rows, no card grids
- * and no giant gaps between sections.
+ * h1, then every category as a heading + rows. The page opening and
+ * the category descriptions are gone — the headings and the rows
+ * themselves say what the list is, and states compare across a single
+ * shared column contract.
  */
 export default function ProjectsPage() {
   const byCategory = getProjectsByCategory();
@@ -98,25 +102,12 @@ export default function ProjectsPage() {
         >
           プロジェクト
         </h1>
-        <p
-          className={css({
-            fontSize: "md",
-            color: "fg.muted",
-            lineHeight: "relaxed",
-            maxW: "48ch",
-          })}
-        >
-          ido-bataで開発・運用しているプロジェクトを、カテゴリ別に掲載しています。
-        </p>
 
         {byCategory.map(([category, projects]) => (
-          <div
-            key={category}
-            className={cx(stack({ gap: 2 }), css({ width: "100%", marginTop: "6" }))}
-          >
+          <div key={category} className={cx(stack({ gap: 2 }), css({ width: "100%" }))}>
             <h2
               className={css({
-                fontSize: "xl",
+                fontSize: "lg",
                 fontWeight: "semibold",
                 color: "fg",
                 letterSpacing: "-0.01em",
@@ -124,16 +115,6 @@ export default function ProjectsPage() {
             >
               {PROJECT_CATEGORY_LABELS[category]}
             </h2>
-            <p
-              className={css({
-                fontSize: "sm",
-                color: "fg.muted",
-                lineHeight: "relaxed",
-                margin: 0,
-              })}
-            >
-              {PROJECT_CATEGORY_DESCRIPTIONS[category]}
-            </p>
             <ul
               className={css({
                 listStyle: "none",

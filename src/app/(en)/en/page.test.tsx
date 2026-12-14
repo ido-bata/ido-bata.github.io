@@ -5,6 +5,7 @@ import { IDOBATA_TIME } from "@/content/activities";
 import { PROJECTS } from "@/content/projects";
 import { getProjectCopyEn } from "@/content/i18n/projects.en";
 import { getNewsSortedByDateDesc } from "@/content/news";
+import { getPublishedPosts } from "@/content/posts";
 
 /**
  * The en top page mirrors the Japanese second-pass structure: hero +
@@ -21,14 +22,44 @@ describe("English top page", () => {
     expect(screen.getByRole("heading", { level: 2, name: "Now" })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 2, name: "Projects" })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 2, name: "Join" })).toBeTruthy();
-    expect(screen.getByText("Activity")).toBeTruthy();
+    // Activity lives inside the panel as a linked row (no own group label).
+    const activity = screen
+      .getAllByRole("link")
+      .find((element) => element.getAttribute("href") === IDOBATA_TIME.path);
+    expect(activity?.textContent).toContain(IDOBATA_TIME.name);
   });
 
-  it("shows the latest updates in the panel with a language note", () => {
+  it("shows a merged chronological update list in the panel", () => {
     render(<EnglishTopPage />);
 
-    for (const item of getNewsSortedByDateDesc().slice(0, 2)) {
-      expect(screen.getByText(item.title)).toBeTruthy();
+    const expected = [
+      ...getNewsSortedByDateDesc().map((item) => ({
+        date: item.date,
+        title: item.title,
+        href: "/en/news",
+      })),
+      ...getPublishedPosts().map((post) => ({
+        date: post.date,
+        title: post.title,
+        href: `/en/blog/${post.slug}`,
+      })),
+    ]
+      .sort((a, b) => (a.date < b.date ? 1 : -1))
+      .slice(0, 3);
+
+    const panelRows = screen
+      .getAllByRole("link")
+      .filter(
+        (element) =>
+          element.getAttribute("href") === "/en/news" ||
+          element.getAttribute("href")?.startsWith("/en/blog/"),
+      );
+    expect(panelRows).toHaveLength(3);
+    for (const item of expected) {
+      expect(
+        panelRows.find((element) => element.textContent?.includes(item.title)),
+        `${item.title} must be in the merged chronological list`,
+      ).toBeTruthy();
     }
   });
 
