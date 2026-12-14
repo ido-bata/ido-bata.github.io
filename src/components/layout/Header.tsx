@@ -273,25 +273,6 @@ export function Header({ locale = "ja" }: { locale?: Locale }) {
                 {navLabel(link, locale)}
               </Link>
             ))}
-            <Link
-              href="/search"
-              className={css({
-                paddingInline: "3",
-                paddingBlock: "2.5",
-                borderRadius: "sm",
-                fontSize: "md",
-                color: "fg.muted",
-                textDecoration: "none",
-                _hover: { bg: "bg.subtle", color: "fg.DEFAULT" },
-                _focusVisible: {
-                  outline: "2px solid",
-                  outlineColor: "accent.DEFAULT",
-                  outlineOffset: "-2px",
-                },
-              })}
-            >
-              {copy.searchNavLabel}
-            </Link>
             {DISCORD_INVITE ? (
               <div className={css({ padding: "3", paddingTop: "2" })}>
                 <DiscordJoinButton href={DISCORD_INVITE} label={copy.discordCta} size="md" />
