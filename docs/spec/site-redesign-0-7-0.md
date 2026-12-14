@@ -1,6 +1,7 @@
 # サイト再設計仕様 (v0.7.0 / issue #173)
 
-> Status: 設計確定 / 実装対象は `release-0-7-0` train
+> Status: 設計確定 / 実装対象は `release-0-7-0` train。実装結果と実測値は
+> [`site-redesign-0-7-0-results.md`](./site-redesign-0-7-0-results.md) に記録。
 > Baseline: v0.6.0 公開版 (main `4e1110b`)。before 証跡:
 > [screenshots/redesign-0-7-0/before/](./screenshots/redesign-0-7-0/before/)
 > (desktop 1440×900 / mobile 412×823 / light+dark。全ルートの完全な撮影セットは
