@@ -142,7 +142,7 @@ describe("newly covered en pages (Issue #23)", () => {
     expect(screen.getByText(/No works with the author's permission/)).toBeTruthy();
     // One submission block: the Issue-form link (plus Discord when invited).
     expect(
-      screen.getAllByRole("link", { name: /Work listing request/ }).length,
+      screen.getAllByRole("link", { name: /work listing request/i }).length,
     ).toBeGreaterThanOrEqual(1);
   });
 
