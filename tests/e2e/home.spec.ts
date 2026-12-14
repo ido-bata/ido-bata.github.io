@@ -1,7 +1,8 @@
 import { test, expect } from "@playwright/test";
 
 /**
- * Smoke test for the static export of the landing page.
+ * Smoke test for the static export of the landing page (v0.7.0 redesign,
+ * issue #173: task-first home).
  *
  * Locally, just run:
  *   bun run build
@@ -13,22 +14,22 @@ import { test, expect } from "@playwright/test";
  *
  * To point at an already-running preview / deployed build instead:
  *   PLAYWRIGHT_BASE_URL=https://ido-bata.github.io bun run test:e2e
- *
- * The home page (`src/app/page.tsx`) is the directory for activities,
- * projects, and server information. These assertions cover those primary
- * routes in the static export.
  */
 test.describe("Home page (static export)", () => {
-  test("renders the utility-first navigator landing", async ({ page }) => {
+  test("leads with the tasks: latest info, tools, activity, joining", async ({ page }) => {
     const response = await page.goto("/");
     expect(response, "expected a navigation response").not.toBeNull();
     expect(response?.status() ?? 0).toBeLessThan(400);
 
     await expect(page.getByRole("heading", { level: 1, name: /いど端/ })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 2, name: "使えるもの" })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 2, name: "チャネルから探す" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "About", exact: true })).toBeVisible();
-    await expect(page.getByRole("link", { name: "FAQ", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "最新情報" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "制作ツール" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "活動" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "参加" })).toBeVisible();
+
+    // The old Discord preview (2026-03-21 chat post as the centerpiece)
+    // is gone from the redesigned home.
+    await expect(page.getByLabel("いど端の活動イメージ")).toHaveCount(0);
   });
 
   for (const entry of [
@@ -45,26 +46,15 @@ test.describe("Home page (static export)", () => {
 });
 
 /**
- * CommunityVisual responsive layout (#105).
- *
- * The Discord-window mockup folds into a horizontal channel strip on
- * base and keeps the 3/9 two-rail split from `md`. Pixel snapshots are
- * not used (font rendering differs across runner environments); the
- * functional invariant is that the mockup never widens the document
- * beyond the viewport at any of the reference widths.
+ * Home responsive invariant (issue #173): the redesigned task-first
+ * home must never widen the document beyond the viewport at any of the
+ * reference widths.
  */
-test.describe("CommunityVisual responsive layout (#105)", () => {
+test.describe("Home responsive layout (#173)", () => {
   for (const width of [375, 768, 1024, 1280, 1440]) {
     test(`no horizontal overflow at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/");
-      const visual = page.getByLabel("いど端の活動イメージ");
-      await expect(visual).toBeVisible();
-
-      // The active channel and its category context stay readable in
-      // the folded strip and the two-rail layout alike.
-      await expect(visual.getByText("ひとりごと").first()).toBeVisible();
-
       const overflowPx = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );

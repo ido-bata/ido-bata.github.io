@@ -31,9 +31,9 @@ test.describe("Projects (static export)", () => {
       expect(response?.status() ?? 0).toBeLessThan(400);
       await expect(page.getByRole("heading", { level: 1, name: project.name })).toBeVisible();
 
-      // Every detail page carries the spec-required sections.
-      await expect(page.getByRole("heading", { name: "できること" })).toBeVisible();
-      await expect(page.getByRole("heading", { name: "対象者と利用例" })).toBeVisible();
+      // Every detail page carries the redesign-spec sections (#173 §6.2).
+      await expect(page.getByRole("heading", { name: "概要" })).toBeVisible();
+      await expect(page.getByRole("heading", { name: "使い方・導入" })).toBeVisible();
     });
   }
 });
