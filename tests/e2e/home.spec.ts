@@ -22,10 +22,12 @@ test.describe("Home page (static export)", () => {
     expect(response?.status() ?? 0).toBeLessThan(400);
 
     await expect(page.getByRole("heading", { level: 1, name: /いど端/ })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 2, name: "最新情報" })).toBeVisible();
+    // Second pass: the first viewport is hero + 今のサーバー panel, then
+    // the representative tools and the join links.
+    await expect(page.getByRole("heading", { level: 2, name: "今のサーバー" })).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "制作ツール" })).toBeVisible();
-    await expect(page.getByRole("heading", { level: 2, name: "活動" })).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "参加" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "すべてのプロジェクト" })).toBeVisible();
 
     // The old Discord preview (2026-03-21 chat post as the centerpiece)
     // is gone from the redesigned home.

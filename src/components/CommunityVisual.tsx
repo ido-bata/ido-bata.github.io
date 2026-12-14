@@ -121,7 +121,7 @@ const sidebarChannelIcon = css({
 
 const sidebarChannelActive = css({
   bg: "bg.subtle",
-  color: "fg.DEFAULT",
+  color: "fg",
   fontWeight: "semibold",
   transition: "background-color 150ms ease, color 150ms ease",
 });
@@ -197,7 +197,7 @@ export function CommunityVisual() {
               className={css({
                 fontSize: "2xs",
                 fontWeight: "semibold",
-                color: "fg.DEFAULT",
+                color: "fg",
               })}
             >
               いど端
@@ -276,7 +276,7 @@ export function CommunityVisual() {
               <p
                 className={css({
                   fontWeight: "semibold",
-                  color: "fg.DEFAULT",
+                  color: "fg",
                   fontSize: "sm",
                   lineHeight: "tight",
                 })}
@@ -315,9 +315,7 @@ export function CommunityVisual() {
               />
               <div className={cx(stack({ gap: 1 }))}>
                 <div className={css({ display: "flex", gap: "2", alignItems: "baseline" })}>
-                  <strong
-                    className={css({ fontSize: "sm", color: "fg.DEFAULT", fontWeight: "semibold" })}
-                  >
+                  <strong className={css({ fontSize: "sm", color: "fg", fontWeight: "semibold" })}>
                     {FEATURED_POST.author}
                   </strong>
                   <time

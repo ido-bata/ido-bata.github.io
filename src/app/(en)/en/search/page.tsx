@@ -51,7 +51,7 @@ export default function SearchPageEn() {
               fontWeight: "bold",
               lineHeight: "tight",
               letterSpacing: "-0.02em",
-              color: "fg.DEFAULT",
+              color: "fg",
             })}
           >
             {SEARCH_PAGE_EN.title}

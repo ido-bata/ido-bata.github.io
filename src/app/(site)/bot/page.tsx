@@ -40,7 +40,7 @@ export default function BotPage() {
               fontWeight: "bold",
               lineHeight: "tight",
               letterSpacing: "-0.02em",
-              color: "fg.DEFAULT",
+              color: "fg",
             })}
           >
             Bot
@@ -84,7 +84,7 @@ export default function BotPage() {
               )}
             >
               <div className={cx(stack({ gap: 1 }))}>
-                <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg.DEFAULT" })}>
+                <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg" })}>
                   {bot.name}
                 </h2>
                 <p
@@ -142,7 +142,7 @@ export default function BotPage() {
                     fontWeight: "medium",
                     borderRadius: "full",
                     bg: "bg.canvas",
-                    color: "fg.DEFAULT",
+                    color: "fg",
                     border: "1px solid",
                     borderColor: "border",
                     textDecoration: "none",

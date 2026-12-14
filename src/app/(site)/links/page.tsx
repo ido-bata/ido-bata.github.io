@@ -51,7 +51,7 @@ export default function LinksPage() {
               fontWeight: "bold",
               lineHeight: "tight",
               letterSpacing: "-0.02em",
-              color: "fg.DEFAULT",
+              color: "fg",
             })}
           >
             リンク集
@@ -108,11 +108,11 @@ export default function LinksPage() {
                     className={css({
                       fontSize: "md",
                       fontWeight: "medium",
-                      color: "fg.DEFAULT",
+                      color: "fg",
                       textDecoration: "underline",
                       textDecorationColor: "border",
                       textUnderlineOffset: "3px",
-                      _hover: { color: "accent.DEFAULT" },
+                      _hover: { color: "accent" },
                     })}
                   >
                     {link.name}

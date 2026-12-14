@@ -61,7 +61,7 @@ export default function WelcomePageEn() {
             fontWeight: "bold",
             lineHeight: "tight",
             letterSpacing: "-0.02em",
-            color: "fg.DEFAULT",
+            color: "fg",
           })}
         >
           Joining ido-bata
@@ -83,7 +83,7 @@ export default function WelcomePageEn() {
           className={css({
             fontSize: { base: "xl", md: "2xl" },
             fontWeight: "semibold",
-            color: "fg.DEFAULT",
+            color: "fg",
             letterSpacing: "-0.01em",
           })}
         >
@@ -124,7 +124,7 @@ export default function WelcomePageEn() {
               >
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <span className={css({ fontSize: "md", lineHeight: "relaxed", color: "fg.DEFAULT" })}>
+              <span className={css({ fontSize: "md", lineHeight: "relaxed", color: "fg" })}>
                 <span
                   className={css({
                     fontWeight: "semibold",
@@ -152,7 +152,7 @@ export default function WelcomePageEn() {
           className={css({
             fontSize: { base: "xl", md: "2xl" },
             fontWeight: "semibold",
-            color: "fg.DEFAULT",
+            color: "fg",
             letterSpacing: "-0.01em",
           })}
         >
@@ -176,9 +176,9 @@ export default function WelcomePageEn() {
                     gap: { base: "1", md: "4" },
                     alignItems: { md: "baseline" },
                     paddingY: "2.5",
-                    color: "fg.DEFAULT",
+                    color: "fg",
                     textDecoration: "none",
-                    _hover: { color: "accent.DEFAULT" },
+                    _hover: { color: "accent" },
                     _focusVisible: {
                       outlineWidth: "2px",
                       outlineStyle: "solid",

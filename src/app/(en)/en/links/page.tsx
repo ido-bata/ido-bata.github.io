@@ -59,7 +59,7 @@ export default function LinksPageEn() {
                 fontWeight: "bold",
                 lineHeight: "tight",
                 letterSpacing: "-0.02em",
-                color: "fg.DEFAULT",
+                color: "fg",
               })}
             >
               Links
@@ -104,9 +104,9 @@ export default function LinksPageEn() {
                     className={css({
                       fontSize: "md",
                       fontWeight: "medium",
-                      color: "fg.DEFAULT",
+                      color: "fg",
                       textDecoration: "none",
-                      _hover: { color: "accent.DEFAULT" },
+                      _hover: { color: "accent" },
                     })}
                   >
                     {copy?.name ?? link.name}

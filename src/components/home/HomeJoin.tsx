@@ -31,10 +31,10 @@ const link = css({
   display: "inline-flex",
   alignItems: "baseline",
   gap: "2",
-  color: "fg.DEFAULT",
+  color: "fg",
   textDecoration: "none",
-  _hover: { color: "accent.default" },
-  _focusVisible: { outline: "2px solid", outlineColor: "accent.default", outlineOffset: "2px" },
+  _hover: { color: "accent" },
+  _focusVisible: { outline: "2px solid", outlineColor: "accent", outlineOffset: "2px" },
 });
 
 const label = css({

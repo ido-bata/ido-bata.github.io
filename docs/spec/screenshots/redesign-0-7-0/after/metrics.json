@@ -1,98 +1,98 @@
 {
   "home.desktop.light": {
     "route": "/",
-    "pageHeight": 2600,
+    "pageHeight": 1256,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 2390,
+    "mainHeight": 1046,
     "footerLinks": 7
   },
   "home.desktop.dark": {
     "route": "/",
-    "pageHeight": 2600,
+    "pageHeight": 1256,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 2390,
+    "mainHeight": 1046,
     "footerLinks": 7
   },
   "home.mobile.light": {
     "route": "/",
-    "pageHeight": 2974,
+    "pageHeight": 1525,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 2727,
+    "mainHeight": 1278,
     "footerLinks": 7
   },
   "home.mobile.dark": {
     "route": "/",
-    "pageHeight": 2974,
+    "pageHeight": 1525,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 2727,
+    "mainHeight": 1278,
     "footerLinks": 7
   },
   "welcome.desktop.light": {
     "route": "/welcome",
-    "pageHeight": 1889,
+    "pageHeight": 1697,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 1679,
+    "mainHeight": 1487,
     "footerLinks": 7
   },
   "welcome.desktop.dark": {
     "route": "/welcome",
-    "pageHeight": 1889,
+    "pageHeight": 1697,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 1679,
+    "mainHeight": 1487,
     "footerLinks": 7
   },
   "welcome.mobile.light": {
     "route": "/welcome",
-    "pageHeight": 1778,
+    "pageHeight": 1682,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 1531,
+    "mainHeight": 1435,
     "footerLinks": 7
   },
   "welcome.mobile.dark": {
     "route": "/welcome",
-    "pageHeight": 1778,
+    "pageHeight": 1682,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 1531,
+    "mainHeight": 1435,
     "footerLinks": 7
   },
   "projects.desktop.light": {
     "route": "/projects",
-    "pageHeight": 2100,
+    "pageHeight": 1306,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 1890,
+    "mainHeight": 1096,
     "footerLinks": 7
   },
   "projects.desktop.dark": {
     "route": "/projects",
-    "pageHeight": 2100,
+    "pageHeight": 1306,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 1890,
+    "mainHeight": 1096,
     "footerLinks": 7
   },
   "projects.mobile.light": {
     "route": "/projects",
-    "pageHeight": 2494,
+    "pageHeight": 1515,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 2247,
+    "mainHeight": 1268,
     "footerLinks": 7
   },
   "projects.mobile.dark": {
     "route": "/projects",
-    "pageHeight": 2494,
+    "pageHeight": 1515,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 2247,
+    "mainHeight": 1268,
     "footerLinks": 7
   },
   "projects-ae-a8n.desktop.light": {
@@ -225,34 +225,34 @@
   },
   "projects-layer-note.desktop.light": {
     "route": "/projects/layer-note",
-    "pageHeight": 1761,
+    "pageHeight": 1705,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 1551,
+    "mainHeight": 1495,
     "footerLinks": 7
   },
   "projects-layer-note.desktop.dark": {
     "route": "/projects/layer-note",
-    "pageHeight": 1761,
+    "pageHeight": 1705,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 1551,
+    "mainHeight": 1495,
     "footerLinks": 7
   },
   "projects-layer-note.mobile.light": {
     "route": "/projects/layer-note",
-    "pageHeight": 1841,
+    "pageHeight": 1785,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 1594,
+    "mainHeight": 1538,
     "footerLinks": 7
   },
   "projects-layer-note.mobile.dark": {
     "route": "/projects/layer-note",
-    "pageHeight": 1841,
+    "pageHeight": 1785,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 1594,
+    "mainHeight": 1538,
     "footerLinks": 7
   },
   "projects-server-bot.desktop.light": {
@@ -353,34 +353,34 @@
   },
   "channels.desktop.light": {
     "route": "/channels",
-    "pageHeight": 4609,
+    "pageHeight": 4383,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 4399,
+    "mainHeight": 4173,
     "footerLinks": 7
   },
   "channels.desktop.dark": {
     "route": "/channels",
-    "pageHeight": 4609,
+    "pageHeight": 4383,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 4399,
+    "mainHeight": 4173,
     "footerLinks": 7
   },
   "channels.mobile.light": {
     "route": "/channels",
-    "pageHeight": 5788,
+    "pageHeight": 5715,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 5541,
+    "mainHeight": 5468,
     "footerLinks": 7
   },
   "channels.mobile.dark": {
     "route": "/channels",
-    "pageHeight": 5788,
+    "pageHeight": 5715,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 5541,
+    "mainHeight": 5468,
     "footerLinks": 7
   },
   "activities-idobata-time.desktop.light": {
@@ -481,34 +481,34 @@
   },
   "news.desktop.light": {
     "route": "/news",
-    "pageHeight": 993,
+    "pageHeight": 900,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 783,
+    "mainHeight": 690,
     "footerLinks": 7
   },
   "news.desktop.dark": {
     "route": "/news",
-    "pageHeight": 993,
+    "pageHeight": 900,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 783,
+    "mainHeight": 690,
     "footerLinks": 7
   },
   "news.mobile.light": {
     "route": "/news",
-    "pageHeight": 882,
+    "pageHeight": 823,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 635,
+    "mainHeight": 576,
     "footerLinks": 7
   },
   "news.mobile.dark": {
     "route": "/news",
-    "pageHeight": 882,
+    "pageHeight": 823,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 635,
+    "mainHeight": 576,
     "footerLinks": 7
   },
   "events.desktop.light": {
@@ -545,66 +545,66 @@
   },
   "members.desktop.light": {
     "route": "/members",
-    "pageHeight": 1112,
+    "pageHeight": 924,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 902,
+    "mainHeight": 714,
     "footerLinks": 7
   },
   "members.desktop.dark": {
     "route": "/members",
-    "pageHeight": 1112,
+    "pageHeight": 924,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 902,
+    "mainHeight": 714,
     "footerLinks": 7
   },
   "members.mobile.light": {
     "route": "/members",
-    "pageHeight": 1124,
+    "pageHeight": 1000,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 877,
+    "mainHeight": 753,
     "footerLinks": 7
   },
   "members.mobile.dark": {
     "route": "/members",
-    "pageHeight": 1124,
+    "pageHeight": 1000,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 877,
+    "mainHeight": 753,
     "footerLinks": 7
   },
   "showcase.desktop.light": {
     "route": "/showcase",
-    "pageHeight": 1140,
+    "pageHeight": 924,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 930,
+    "mainHeight": 714,
     "footerLinks": 7
   },
   "showcase.desktop.dark": {
     "route": "/showcase",
-    "pageHeight": 1140,
+    "pageHeight": 924,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 930,
+    "mainHeight": 714,
     "footerLinks": 7
   },
   "showcase.mobile.light": {
     "route": "/showcase",
-    "pageHeight": 1127,
+    "pageHeight": 975,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 880,
+    "mainHeight": 728,
     "footerLinks": 7
   },
   "showcase.mobile.dark": {
     "route": "/showcase",
-    "pageHeight": 1127,
+    "pageHeight": 975,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 880,
+    "mainHeight": 728,
     "footerLinks": 7
   },
   "bot.desktop.light": {
@@ -737,66 +737,66 @@
   },
   "about.desktop.light": {
     "route": "/about",
-    "pageHeight": 3272,
+    "pageHeight": 1582,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 3062,
+    "mainHeight": 1372,
     "footerLinks": 7
   },
   "about.desktop.dark": {
     "route": "/about",
-    "pageHeight": 3272,
+    "pageHeight": 1582,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 3062,
+    "mainHeight": 1372,
     "footerLinks": 7
   },
   "about.mobile.light": {
     "route": "/about",
-    "pageHeight": 3222,
+    "pageHeight": 1896,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 2975,
+    "mainHeight": 1649,
     "footerLinks": 7
   },
   "about.mobile.dark": {
     "route": "/about",
-    "pageHeight": 3222,
+    "pageHeight": 1896,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 2975,
+    "mainHeight": 1649,
     "footerLinks": 7
   },
   "contact.desktop.light": {
     "route": "/contact",
-    "pageHeight": 1249,
+    "pageHeight": 900,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 1039,
+    "mainHeight": 690,
     "footerLinks": 7
   },
   "contact.desktop.dark": {
     "route": "/contact",
-    "pageHeight": 1249,
+    "pageHeight": 900,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 1039,
+    "mainHeight": 690,
     "footerLinks": 7
   },
   "contact.mobile.light": {
     "route": "/contact",
-    "pageHeight": 1143,
+    "pageHeight": 823,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 896,
+    "mainHeight": 576,
     "footerLinks": 7
   },
   "contact.mobile.dark": {
     "route": "/contact",
-    "pageHeight": 1143,
+    "pageHeight": 823,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 896,
+    "mainHeight": 576,
     "footerLinks": 7
   },
   "search.desktop.light": {
@@ -833,34 +833,34 @@
   },
   "en.desktop.light": {
     "route": "/en",
-    "pageHeight": 2697,
+    "pageHeight": 1287,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 2487,
+    "mainHeight": 1077,
     "footerLinks": 7
   },
   "en.desktop.dark": {
     "route": "/en",
-    "pageHeight": 2697,
+    "pageHeight": 1287,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 2487,
+    "mainHeight": 1077,
     "footerLinks": 7
   },
   "en.mobile.light": {
     "route": "/en",
-    "pageHeight": 3132,
+    "pageHeight": 1489,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 2885,
+    "mainHeight": 1242,
     "footerLinks": 7
   },
   "en.mobile.dark": {
     "route": "/en",
-    "pageHeight": 3132,
+    "pageHeight": 1489,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 2885,
+    "mainHeight": 1242,
     "footerLinks": 7
   },
   "en-welcome.desktop.light": {
@@ -897,34 +897,34 @@
   },
   "en-projects.desktop.light": {
     "route": "/en/projects",
-    "pageHeight": 2100,
+    "pageHeight": 1844,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 1890,
+    "mainHeight": 1634,
     "footerLinks": 7
   },
   "en-projects.desktop.dark": {
     "route": "/en/projects",
-    "pageHeight": 2100,
+    "pageHeight": 1844,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 1890,
+    "mainHeight": 1634,
     "footerLinks": 7
   },
   "en-projects.mobile.light": {
     "route": "/en/projects",
-    "pageHeight": 2572,
+    "pageHeight": 2444,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 2325,
+    "mainHeight": 2197,
     "footerLinks": 7
   },
   "en-projects.mobile.dark": {
     "route": "/en/projects",
-    "pageHeight": 2572,
+    "pageHeight": 2444,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 2325,
+    "mainHeight": 2197,
     "footerLinks": 7
   },
   "en-projects-ae-a8n.desktop.light": {
@@ -1185,34 +1185,34 @@
   },
   "en-channels.desktop.light": {
     "route": "/en/channels",
-    "pageHeight": 4641,
+    "pageHeight": 4496,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 4431,
+    "mainHeight": 4286,
     "footerLinks": 7
   },
   "en-channels.desktop.dark": {
     "route": "/en/channels",
-    "pageHeight": 4641,
+    "pageHeight": 4496,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 4431,
+    "mainHeight": 4286,
     "footerLinks": 7
   },
   "en-channels.mobile.light": {
     "route": "/en/channels",
-    "pageHeight": 5893,
+    "pageHeight": 5890,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 5646,
+    "mainHeight": 5643,
     "footerLinks": 7
   },
   "en-channels.mobile.dark": {
     "route": "/en/channels",
-    "pageHeight": 5893,
+    "pageHeight": 5890,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 5646,
+    "mainHeight": 5643,
     "footerLinks": 7
   },
   "en-activities-idobata-time.desktop.light": {
@@ -1377,66 +1377,66 @@
   },
   "en-members.desktop.light": {
     "route": "/en/members",
-    "pageHeight": 1137,
+    "pageHeight": 949,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 927,
+    "mainHeight": 739,
     "footerLinks": 7
   },
   "en-members.desktop.dark": {
     "route": "/en/members",
-    "pageHeight": 1137,
+    "pageHeight": 949,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 927,
+    "mainHeight": 739,
     "footerLinks": 7
   },
   "en-members.mobile.light": {
     "route": "/en/members",
-    "pageHeight": 1152,
+    "pageHeight": 1000,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 905,
+    "mainHeight": 753,
     "footerLinks": 7
   },
   "en-members.mobile.dark": {
     "route": "/en/members",
-    "pageHeight": 1152,
+    "pageHeight": 1000,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 905,
+    "mainHeight": 753,
     "footerLinks": 7
   },
   "en-showcase.desktop.light": {
     "route": "/en/showcase",
-    "pageHeight": 1193,
+    "pageHeight": 977,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 983,
+    "mainHeight": 767,
     "footerLinks": 7
   },
   "en-showcase.desktop.dark": {
     "route": "/en/showcase",
-    "pageHeight": 1193,
+    "pageHeight": 977,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 983,
+    "mainHeight": 767,
     "footerLinks": 7
   },
   "en-showcase.mobile.light": {
     "route": "/en/showcase",
-    "pageHeight": 1180,
+    "pageHeight": 1028,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 933,
+    "mainHeight": 781,
     "footerLinks": 7
   },
   "en-showcase.mobile.dark": {
     "route": "/en/showcase",
-    "pageHeight": 1180,
+    "pageHeight": 1028,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 933,
+    "mainHeight": 781,
     "footerLinks": 7
   },
   "en-bot.desktop.light": {
@@ -1569,66 +1569,66 @@
   },
   "en-about.desktop.light": {
     "route": "/en/about",
-    "pageHeight": 3475,
+    "pageHeight": 1715,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 3265,
+    "mainHeight": 1505,
     "footerLinks": 7
   },
   "en-about.desktop.dark": {
     "route": "/en/about",
-    "pageHeight": 3475,
+    "pageHeight": 1715,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 3265,
+    "mainHeight": 1505,
     "footerLinks": 7
   },
   "en-about.mobile.light": {
     "route": "/en/about",
-    "pageHeight": 3334,
+    "pageHeight": 1980,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 3087,
+    "mainHeight": 1733,
     "footerLinks": 7
   },
   "en-about.mobile.dark": {
     "route": "/en/about",
-    "pageHeight": 3334,
+    "pageHeight": 1980,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 3087,
+    "mainHeight": 1733,
     "footerLinks": 7
   },
   "en-contact.desktop.light": {
     "route": "/en/contact",
-    "pageHeight": 1277,
+    "pageHeight": 900,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 1067,
+    "mainHeight": 690,
     "footerLinks": 7
   },
   "en-contact.desktop.dark": {
     "route": "/en/contact",
-    "pageHeight": 1277,
+    "pageHeight": 900,
     "viewportHeight": 900,
     "footerHeight": 146,
-    "mainHeight": 1067,
+    "mainHeight": 690,
     "footerLinks": 7
   },
   "en-contact.mobile.light": {
     "route": "/en/contact",
-    "pageHeight": 1199,
+    "pageHeight": 823,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 952,
+    "mainHeight": 576,
     "footerLinks": 7
   },
   "en-contact.mobile.dark": {
     "route": "/en/contact",
-    "pageHeight": 1199,
+    "pageHeight": 823,
     "viewportHeight": 823,
     "footerHeight": 183,
-    "mainHeight": 952,
+    "mainHeight": 576,
     "footerLinks": 7
   },
   "en-search.desktop.light": {

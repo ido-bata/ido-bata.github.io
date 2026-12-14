@@ -33,9 +33,6 @@ describe("About page", () => {
       "https://ty-plus-web.rebuild-up-up.workers.dev/",
     );
 
-    // Join lead points at /welcome (one CTA — the header owns the button).
-    expect(screen.getByRole("link", { name: "初めての方へ" }).getAttribute("href")).toBe(
-      "/welcome",
-    );
+    // The join band is gone — the header CTA and /welcome carry joining.
   });
 });

@@ -62,7 +62,7 @@ export function NotFoundContent() {
             fontWeight: "semibold",
             lineHeight: "tight",
             letterSpacing: "-0.02em",
-            color: "fg.DEFAULT",
+            color: "fg",
           })}
         >
           ページが見つかりません
@@ -121,7 +121,7 @@ export function NotFoundContent() {
                     border: "1px solid",
                     borderColor: "border",
                     bg: "bg.canvas",
-                    color: "fg.DEFAULT",
+                    color: "fg",
                     fontSize: "sm",
                     fontWeight: "medium",
                     textDecoration: "none",

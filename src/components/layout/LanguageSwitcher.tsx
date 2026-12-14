@@ -56,10 +56,10 @@ export function LanguageSwitcher({ locale }: { locale: Locale }) {
         color: "fg.muted",
         fontSize: "sm",
         textDecoration: "none",
-        _hover: { color: "fg.DEFAULT", borderColor: "border.strong" },
+        _hover: { color: "fg", borderColor: "border.strong" },
         _focusVisible: {
           outline: "2px solid",
-          outlineColor: "accent.DEFAULT",
+          outlineColor: "accent",
           outlineOffset: "2px",
         },
       })}

@@ -222,6 +222,10 @@ export interface ChromeCopy {
   menuCloseLabel: string;
   /** Accessible name of the header brand link. */
   homeLinkLabel: string;
+  /** Desktop disclosure label (secondary routes). */
+  moreLabel: string;
+  /** `aria-label` of the secondary-routes panel. */
+  secondaryNavLabel: string;
   /** Discord CTA in the header / hero contexts. */
   discordCta: string;
   /** Default label of the shared Discord button. */
@@ -265,6 +269,8 @@ export const CHROME_COPY: Record<Locale, ChromeCopy> = {
     menuOpenLabel: "メニューを開く",
     menuCloseLabel: "メニューを閉じる",
     homeLinkLabel: "ido-bata トップへ戻る",
+    moreLabel: "もっと見る",
+    secondaryNavLabel: "その他のページ",
     discordCta: "Discord に参加",
     discordCtaDefault: "Discord サーバーに参加",
     themeLabels: { light: "ライト", dark: "ダーク", system: "システム" },
@@ -289,6 +295,8 @@ export const CHROME_COPY: Record<Locale, ChromeCopy> = {
     menuOpenLabel: "Open menu",
     menuCloseLabel: "Close menu",
     homeLinkLabel: "Back to the ido-bata home page",
+    moreLabel: "More",
+    secondaryNavLabel: "Other pages",
     discordCta: "Join Discord",
     discordCtaDefault: "Join the Discord server",
     themeLabels: { light: "Light", dark: "Dark", system: "System" },

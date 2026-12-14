@@ -52,7 +52,7 @@ export default function CommunityRulesPageEn() {
               fontWeight: "bold",
               lineHeight: "tight",
               letterSpacing: "-0.02em",
-              color: "fg.DEFAULT",
+              color: "fg",
             })}
           >
             Server rules / guidelines
@@ -89,7 +89,7 @@ export default function CommunityRulesPageEn() {
                   className={css({
                     fontSize: { base: "xl", md: "2xl" },
                     fontWeight: "semibold",
-                    color: "fg.DEFAULT",
+                    color: "fg",
                     lineHeight: "tight",
                     letterSpacing: "-0.01em",
                   })}

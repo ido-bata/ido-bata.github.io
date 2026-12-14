@@ -45,7 +45,7 @@ export default function BotPageEn() {
               fontWeight: "bold",
               lineHeight: "tight",
               letterSpacing: "-0.02em",
-              color: "fg.DEFAULT",
+              color: "fg",
             })}
           >
             {BOT_PAGE_EN.title}
@@ -90,7 +90,7 @@ export default function BotPageEn() {
                   }),
                 )}
               >
-                <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg.DEFAULT" })}>
+                <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg" })}>
                   {bot.name}
                 </h2>
                 <p
@@ -149,7 +149,7 @@ export default function BotPageEn() {
                       fontWeight: "medium",
                       borderRadius: "full",
                       bg: "bg.canvas",
-                      color: "fg.DEFAULT",
+                      color: "fg",
                       border: "1px solid",
                       borderColor: "border",
                       textDecoration: "none",

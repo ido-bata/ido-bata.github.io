@@ -50,7 +50,7 @@ export default function NewsPageEn() {
               fontWeight: "bold",
               lineHeight: "tight",
               letterSpacing: "-0.02em",
-              color: "fg.DEFAULT",
+              color: "fg",
             })}
           >
             {NEWS_PAGE_EN.title}
@@ -183,7 +183,7 @@ export default function NewsPageEn() {
                       cursor: "pointer",
                       fontSize: "sm",
                       color: "fg.muted",
-                      _hover: { color: "fg.DEFAULT" },
+                      _hover: { color: "fg" },
                     })}
                   >
                     Read the full announcement

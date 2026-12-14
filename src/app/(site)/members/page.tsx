@@ -54,27 +54,17 @@ export default function MembersPage() {
               fontWeight: "bold",
               lineHeight: "tight",
               letterSpacing: "-0.02em",
-              color: "fg.DEFAULT",
+              color: "fg",
             })}
           >
             メンバー
           </h1>
-          <p
-            className={css({
-              fontSize: "md",
-              color: "fg.muted",
-              lineHeight: "relaxed",
-              maxW: "48ch",
-            })}
-          >
-            コミュニティのメンバーをご紹介します。
-          </p>
         </div>
       </section>
 
       {MEMBERS.length === 0 ? (
         <section aria-label="メンバー紹介について" className={cx(section({ variant: "flow" }))}>
-          <p className={css({ fontSize: "md", color: "fg.DEFAULT", lineHeight: "relaxed" })}>
+          <p className={css({ fontSize: "md", color: "fg", lineHeight: "relaxed" })}>
             {MEMBER_OPT_IN_GUIDE.emptyStateLead}
           </p>
         </section>
@@ -104,7 +94,7 @@ export default function MembersPage() {
                   }),
                 )}
               >
-                <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg.DEFAULT" })}>
+                <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg" })}>
                   {member.name}
                 </h2>
                 <p className={css({ fontSize: "sm", color: "fg.subtle", margin: 0 })}>
@@ -139,10 +129,10 @@ export default function MembersPage() {
                         <a
                           href={link.href}
                           className={css({
-                            color: "fg.DEFAULT",
+                            color: "fg",
                             textDecoration: "underline",
                             textDecorationColor: "border",
-                            _hover: { color: "accent.DEFAULT" },
+                            _hover: { color: "accent" },
                           })}
                         >
                           {link.label}
@@ -170,7 +160,7 @@ export default function MembersPage() {
             }),
           )}
         >
-          <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg.DEFAULT" })}>
+          <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg" })}>
             掲載を希望する方へ
           </h2>
           <p className={css({ fontSize: "sm", color: "fg.muted", lineHeight: "relaxed" })}>
@@ -191,7 +181,7 @@ export default function MembersPage() {
                 fontWeight: "medium",
                 borderRadius: "full",
                 bg: "bg.canvas",
-                color: "fg.DEFAULT",
+                color: "fg",
                 border: "1px solid",
                 borderColor: "border",
                 textDecoration: "none",

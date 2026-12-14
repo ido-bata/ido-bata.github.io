@@ -42,6 +42,14 @@ export function Header({ locale = "ja" }: { locale?: Locale }) {
     setMenuOpen(false);
   }
 
+  // Close the desktop「もっと見る」disclosure whenever the route changes
+  // (the native <details> state survives client-side navigation).
+  useEffect(() => {
+    document
+      .querySelectorAll("header details[open]")
+      .forEach((details) => details.removeAttribute("open"));
+  }, [pathname]);
+
   // Escape closes the menu while it is open.
   useEffect(() => {
     if (!menuOpen) return;
@@ -65,6 +73,10 @@ export function Header({ locale = "ja" }: { locale?: Locale }) {
   }, [menuOpen]);
 
   const primaryLinks = SITE_LINKS.slice(1, 4); // 底力タイム / プロジェクト / チャネル
+  // Desktop keeps only the three primary destinations visible; everything
+  // else folds into the「もっと見る」disclosure so the header stays short
+  // without hiding the routes (the mobile menu lists all of them).
+  const secondaryLinks = [SITE_LINKS[0], ...SITE_LINKS.slice(4)];
 
   return (
     <header
@@ -97,7 +109,7 @@ export function Header({ locale = "ja" }: { locale?: Locale }) {
             display: "inline-flex",
             alignItems: "center",
             gap: "2",
-            color: "fg.DEFAULT",
+            color: "fg",
             textDecoration: "none",
             fontWeight: "semibold",
             letterSpacing: "-0.01em",
@@ -139,10 +151,10 @@ export function Header({ locale = "ja" }: { locale?: Locale }) {
                 fontSize: "sm",
                 textDecoration: "none",
                 borderRadius: "sm",
-                _hover: { color: "fg.DEFAULT" },
+                _hover: { color: "fg" },
                 _focusVisible: {
                   outline: "2px solid",
-                  outlineColor: "accent.DEFAULT",
+                  outlineColor: "accent",
                   outlineOffset: "2px",
                 },
               })}
@@ -150,6 +162,74 @@ export function Header({ locale = "ja" }: { locale?: Locale }) {
               {navLabel(link, locale)}
             </Link>
           ))}
+          {/* Desktop-only disclosure with the secondary routes. */}
+          <details
+            className={css({
+              position: "relative",
+              display: { base: "none", md: "inline-block" },
+            })}
+          >
+            <summary
+              className={css({
+                display: "inline-flex",
+                alignItems: "center",
+                fontSize: "sm",
+                color: "fg.muted",
+                listStyle: "none",
+                cursor: "pointer",
+                borderRadius: "sm",
+                _hover: { color: "fg" },
+                _focusVisible: {
+                  outline: "2px solid",
+                  outlineColor: "accent",
+                  outlineOffset: "2px",
+                },
+              })}
+            >
+              {copy.moreLabel}
+            </summary>
+            <nav
+              aria-label={copy.secondaryNavLabel}
+              className={css({
+                position: "absolute",
+                top: "calc(100% + 4px)",
+                right: 0,
+                display: "grid",
+                gap: "0.5",
+                padding: "2",
+                bg: "bg.canvas",
+                border: "1px solid",
+                borderColor: "border",
+                borderRadius: "lg",
+                boxShadow: "md",
+                zIndex: "110",
+              })}
+            >
+              {secondaryLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={css({
+                    paddingX: "3",
+                    paddingY: "2",
+                    fontSize: "sm",
+                    whiteSpace: "nowrap",
+                    color: "fg.muted",
+                    textDecoration: "none",
+                    borderRadius: "sm",
+                    _hover: { bg: "bg.subtle", color: "fg" },
+                    _focusVisible: {
+                      outline: "2px solid",
+                      outlineColor: "accent",
+                      outlineOffset: "-2px",
+                    },
+                  })}
+                >
+                  {navLabel(link, locale)}
+                </Link>
+              ))}
+            </nav>
+          </details>
           <Link
             href="/search"
             aria-current={pathname === "/search" ? "page" : undefined}
@@ -158,10 +238,10 @@ export function Header({ locale = "ja" }: { locale?: Locale }) {
               fontSize: "sm",
               textDecoration: "none",
               borderRadius: "sm",
-              _hover: { color: "fg.DEFAULT" },
+              _hover: { color: "fg" },
               _focusVisible: {
                 outline: "2px solid",
-                outlineColor: "accent.DEFAULT",
+                outlineColor: "accent",
                 outlineOffset: "2px",
               },
             })}
@@ -205,10 +285,10 @@ export function Header({ locale = "ja" }: { locale?: Locale }) {
               bg: "transparent",
               color: "fg.muted",
               cursor: "pointer",
-              _hover: { color: "fg.DEFAULT", borderColor: "border.strong" },
+              _hover: { color: "fg", borderColor: "border.strong" },
               _focusVisible: {
                 outline: "2px solid",
-                outlineColor: "accent.DEFAULT",
+                outlineColor: "accent",
                 outlineOffset: "2px",
               },
             })}
@@ -262,10 +342,10 @@ export function Header({ locale = "ja" }: { locale?: Locale }) {
                   fontSize: "md",
                   color: "fg.muted",
                   textDecoration: "none",
-                  _hover: { bg: "bg.subtle", color: "fg.DEFAULT" },
+                  _hover: { bg: "bg.subtle", color: "fg" },
                   _focusVisible: {
                     outline: "2px solid",
-                    outlineColor: "accent.DEFAULT",
+                    outlineColor: "accent",
                     outlineOffset: "-2px",
                   },
                 })}

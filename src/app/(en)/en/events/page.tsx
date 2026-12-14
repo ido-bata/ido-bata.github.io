@@ -50,7 +50,7 @@ export default function EventsPageEn() {
               fontWeight: "bold",
               lineHeight: "tight",
               letterSpacing: "-0.02em",
-              color: "fg.DEFAULT",
+              color: "fg",
             })}
           >
             Events and study-session log
@@ -92,7 +92,7 @@ export default function EventsPageEn() {
               <a
                 href="https://github.com/ido-bata/ido-bata.github.io/blob/main/src/content/events.ts"
                 className={css({
-                  color: "accent.DEFAULT",
+                  color: "accent",
                   textDecoration: "underline",
                   textUnderlineOffset: "2px",
                 })}

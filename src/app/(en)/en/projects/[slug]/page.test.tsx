@@ -1,11 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import ProjectPageEn, { generateStaticParams } from "./page";
-import {
-  PROJECT_CATEGORY_LABELS_EN,
-  PROJECT_STATUS_TAG_LABELS_EN,
-  getProjectCopyEn,
-} from "@/content/i18n/projects.en";
+import { getProjectCopyEn } from "@/content/i18n/projects.en";
 import { PROJECTS } from "@/content/projects";
 
 /**
@@ -34,15 +30,10 @@ describe("Project page (en)", () => {
       screen.getByRole("heading", { level: 2, name: "Current status & constraints" }),
     ).toBeTruthy();
 
-    // Same merged meta line as the ja page, with the translated
-    // category / status labels and audience copy.
+    // Second pass: the meta line is gone; the audience is the For: line
+    // at the top of the Overview section.
     const copy = getProjectCopyEn(project);
-    const metaLine = [
-      PROJECT_CATEGORY_LABELS_EN[project.category],
-      PROJECT_STATUS_TAG_LABELS_EN[project.statusTag],
-      `For: ${copy.audience.join(", ")}`,
-    ].join(" · ");
-    expect(screen.getByText(metaLine)).toBeTruthy();
+    expect(screen.getByText(`For: ${copy.audience.join(", ")}`)).toBeTruthy();
 
     for (const link of project.links) {
       const label = copy.linkLabels[link.href] ?? link.label;

@@ -255,15 +255,9 @@ describe("Project detail page", () => {
         expect(screen.getByRole("heading", { level: 2, name: "AE開発基盤の関係" })).toBeTruthy();
       }
 
-      // Spec §6.2: category / distribution state / audience merge into
-      // ONE meta line under the title — the separate status panel,
-      // category line and audience panel are gone.
-      const metaLine = [
-        PROJECT_CATEGORY_LABELS[project.category],
-        PROJECT_STATUS_TAG_LABELS[project.statusTag],
-        `対象: ${project.audience.join("、")}`,
-      ].join(" · ");
-      expect(screen.getByText(metaLine)).toBeTruthy();
+      // Second pass: the meta line is gone. The audience appears once,
+      // as a 対象: line at the top of the 概要 section.
+      expect(screen.getByText(`対象: ${project.audience.join("、")}`)).toBeTruthy();
       expect(screen.queryByText("ステータス")).toBeNull();
 
       for (const link of project.links) {

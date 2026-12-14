@@ -35,7 +35,7 @@ const groupHeading = css({
 const bodyHeading = css({
   fontSize: "2xl",
   fontWeight: "bold",
-  color: "fg.DEFAULT",
+  color: "fg",
 });
 
 /**
@@ -51,7 +51,7 @@ const bodyList = css({
   gap: "2",
   fontSize: "sm",
   lineHeight: "relaxed",
-  color: "fg.DEFAULT",
+  color: "fg",
   listStyleType: "disc",
 });
 
@@ -60,7 +60,7 @@ const bodyText = css({
   margin: 0,
   fontSize: "sm",
   lineHeight: "relaxed",
-  color: "fg.DEFAULT",
+  color: "fg",
 });
 
 /**
@@ -166,22 +166,12 @@ export function ProjectDetailPage({
 }) {
   const {
     project: view,
-    statusLabel,
-    categoryLabel,
     labels,
     homeHref,
     linkLabel,
     crossLinkHref,
     relationship,
   } = localizeProject(project, locale);
-
-  // Spec §6.2: category · distribution state · audience, merged into a
-  // single line under the title instead of separate panels / chips.
-  const metaLine = [
-    categoryLabel,
-    statusLabel,
-    `${labels.audiencePrefix}${view.audience.join(labels.audienceJoiner)}`,
-  ].join(" · ");
 
   return (
     <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
@@ -207,20 +197,11 @@ export function ProjectDetailPage({
               fontSize: { base: "3xl", md: "4xl" },
               fontWeight: "bold",
               lineHeight: "tight",
-              color: "fg.DEFAULT",
+              color: "fg",
             })}
           >
             {view.name}
           </h1>
-          <p
-            className={css({
-              fontSize: "sm",
-              lineHeight: "relaxed",
-              color: "fg.muted",
-            })}
-          >
-            {metaLine}
-          </p>
           <p
             className={css({
               fontSize: { base: "md", md: "lg" },
@@ -303,6 +284,17 @@ export function ProjectDetailPage({
         <h2 id="overview-heading" className={bodyHeading}>
           {labels.overview}
         </h2>
+        <p
+          className={css({
+            fontSize: "sm",
+            color: "fg.muted",
+            lineHeight: "relaxed",
+            margin: 0,
+          })}
+        >
+          {labels.audiencePrefix}
+          {view.audience.join(labels.audienceJoiner)}
+        </p>
         <ul className={bodyList}>
           {view.features.map((feature) => (
             <li key={feature}>{feature}</li>

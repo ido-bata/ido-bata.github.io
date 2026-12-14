@@ -19,7 +19,7 @@ const headingStyle = css({
   fontWeight: "bold",
   lineHeight: "tight",
   letterSpacing: "-0.02em",
-  color: "fg.DEFAULT",
+  color: "fg",
 });
 
 /** Localized chrome copy of the blog index (Issue #23). */
@@ -102,7 +102,7 @@ export function BlogIndexView({
             <a
               href="/feed.xml"
               className={css({
-                color: "accent.DEFAULT",
+                color: "accent",
                 textDecoration: "underline",
                 textUnderlineOffset: "2px",
               })}

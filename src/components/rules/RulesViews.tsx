@@ -15,7 +15,7 @@ export function RuleSectionView({ section }: { section: RuleSection }) {
         className={css({
           fontSize: { base: "xl", md: "2xl" },
           fontWeight: "semibold",
-          color: "fg.DEFAULT",
+          color: "fg",
           lineHeight: "tight",
         })}
       >
@@ -25,7 +25,7 @@ export function RuleSectionView({ section }: { section: RuleSection }) {
         <p
           className={css({
             fontSize: "md",
-            color: "fg.DEFAULT",
+            color: "fg",
             lineHeight: "relaxed",
           })}
         >
@@ -38,7 +38,7 @@ export function RuleSectionView({ section }: { section: RuleSection }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={css({
-                  color: "accent.DEFAULT",
+                  color: "accent",
                   fontWeight: "semibold",
                   textDecoration: "underline",
                   textUnderlineOffset: "2px",
@@ -60,7 +60,7 @@ export function RuleSectionView({ section }: { section: RuleSection }) {
             flexDirection: "column",
             gap: "2",
             fontSize: "md",
-            color: "fg.DEFAULT",
+            color: "fg",
             lineHeight: "relaxed",
           })}
         >
@@ -100,7 +100,7 @@ export function ChannelRuleCard({
             fontFamily: "mono",
             fontSize: "md",
             fontWeight: "semibold",
-            color: "accent.DEFAULT",
+            color: "accent",
           })}
         >
           {channel.name}
@@ -134,7 +134,7 @@ export function ChannelRuleCard({
           flexDirection: "column",
           gap: "1",
           fontSize: "sm",
-          color: "fg.DEFAULT",
+          color: "fg",
           lineHeight: "relaxed",
         })}
       >

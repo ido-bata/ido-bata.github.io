@@ -77,8 +77,19 @@
   `NEXT_PUBLIC_DISCORD_INVITE` が未設定のビルドでは CTA が表示されないため、
   証跡は本番の条件と一致させること。
 
-## 仕様からの逸脱と判断
+## 仕様からの逸脱と判断 (受入監査後に修正)
 
-- なし。実装は仕様 §3–§7 に従う。
-  - /projects 一覧の冒頭にカテゴリ説明から最初のカードまでの余白がある
-    (視覚的な階層のための意図的な呼吸)。情報の重複はない。
+受入監査
+([issue #173 コメント](https://github.com/ido-bata/ido-bata.github.io/issues/173#issuecomment-7690590573))
+で、このドキュメントの初版に書いた「逸脱なし」「重複なし」は誤りだったことが判明した。
+撤回して訂正する:
+
+- Home は全8プロジェクトの summary を /projects と二重掲載していた
+- 活動欄の12個の chip がすべて同じ遷移先 (/channels) だった
+- /about は 03/04/05 の section 間で Issues・外部リンクを重複掲載していた
+- 詳細ページの meta 行が本文 (対象者・状態) と重複していた
+- 「基本」badge と Discord CTA が light で白地に白になる Panda token
+  パスの bug (`fg.DEFAULT` / `accent.DEFAULT` が無効な CSS 値として出力される)
+  を抱えていた — 第二パスで全置換して修正
+
+これらの修正は [`site-redesign-0-7-1.md`](./site-redesign-0-7-1.md) (第二パス) に記録する。

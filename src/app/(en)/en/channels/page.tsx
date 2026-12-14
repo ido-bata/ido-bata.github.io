@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { css, cx } from "@/styled-system/css";
 import { cluster, container, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
-import { DiscordJoinButton } from "@/components/DiscordJoinButton";
-import { DISCORD_INVITE } from "@/lib/env";
 import {
   CHANNELS,
   CHANNEL_CATEGORIES,
@@ -16,6 +14,11 @@ import {
   channelDescriptionEn,
 } from "@/content/i18n/channels.en";
 import { englishPageAlternates } from "@/lib/i18n";
+
+/** Anchor id for a category heading (used by the in-page jump row). */
+function slugify(category: string): string {
+  return encodeURIComponent(category.toLowerCase().replaceAll(" ", "-"));
+}
 
 export const metadata: Metadata = {
   title: "Channels",
@@ -45,7 +48,6 @@ function groupByCategory(): ReadonlyArray<{
  * as heading + compact rows (spec §7).
  */
 export default function ChannelsPageEn() {
-  const invite = DISCORD_INVITE;
   const grouped = groupByCategory();
   const hasChannels = grouped.some(({ channels }) => channels.length > 0);
 
@@ -72,7 +74,7 @@ export default function ChannelsPageEn() {
             fontWeight: "bold",
             lineHeight: "tight",
             letterSpacing: "-0.02em",
-            color: "fg.DEFAULT",
+            color: "fg",
           })}
         >
           Channels
@@ -89,11 +91,35 @@ export default function ChannelsPageEn() {
           {CHANNEL_SNAPSHOT_DATE}). The moderator-only channel is excluded because it is private.
           Channel names are shown verbatim in Japanese as they appear on the server.
         </p>
-        {invite ? (
-          <div className={cx(cluster({ gap: 3 }))}>
-            <DiscordJoinButton href={invite} size="lg" />
-          </div>
-        ) : null}
+        <nav aria-label="Categories" className={cx(cluster({ gap: 2 }))}>
+          {grouped
+            .filter(({ channels }) => channels.length > 0)
+            .map(({ category }) => (
+              <a
+                key={category}
+                href={`#category-${slugify(category)}`}
+                className={css({
+                  fontSize: "sm",
+                  color: "fg.muted",
+                  border: "1px solid",
+                  borderColor: "border.hairline",
+                  borderRadius: "full",
+                  paddingX: "3",
+                  paddingY: "1",
+                  textDecoration: "none",
+                  whiteSpace: "nowrap",
+                  _hover: { color: "fg", borderColor: "border.strong" },
+                  _focusVisible: {
+                    outline: "2px solid",
+                    outlineColor: "accent",
+                    outlineOffset: "2px",
+                  },
+                })}
+              >
+                {category}
+              </a>
+            ))}
+        </nav>
       </section>
 
       {hasChannels ? (
@@ -101,6 +127,7 @@ export default function ChannelsPageEn() {
           {grouped.map(({ category, channels }) =>
             channels.length === 0 ? null : (
               <div
+                id={`category-${slugify(category)}`}
                 key={category}
                 className={cx(
                   stack({ gap: 2 }),
@@ -114,7 +141,7 @@ export default function ChannelsPageEn() {
                   className={css({
                     fontSize: "xl",
                     fontWeight: "semibold",
-                    color: "fg.DEFAULT",
+                    color: "fg",
                     letterSpacing: "-0.01em",
                   })}
                 >
@@ -146,9 +173,7 @@ export default function ChannelsPageEn() {
                         <span aria-hidden="true" className={css({ color: "fg.subtle" })}>
                           #
                         </span>
-                        <span className={css({ fontSize: "md", color: "fg.DEFAULT" })}>
-                          {channel.name}
-                        </span>
+                        <span className={css({ fontSize: "md", color: "fg" })}>{channel.name}</span>
                         {/* Text channels render unlabelled — only voice /
                             forum / announcement kinds carry a type label. */}
                         {channel.type !== "text" ? (

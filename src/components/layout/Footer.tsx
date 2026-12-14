@@ -66,7 +66,7 @@ export function Footer({ locale = "ja" }: { locale?: Locale }) {
                   margin: 0,
                   fontSize: "sm",
                   fontWeight: "semibold",
-                  color: "fg.DEFAULT",
+                  color: "fg",
                 })}
               >
                 ido-bata
@@ -162,10 +162,10 @@ const footerLink = css({
   color: "fg.muted",
   fontSize: "sm",
   textDecoration: "none",
-  _hover: { color: "fg.DEFAULT", textDecoration: "underline" },
+  _hover: { color: "fg", textDecoration: "underline" },
   _focusVisible: {
     outline: "2px solid",
-    outlineColor: "accent.DEFAULT",
+    outlineColor: "accent",
     outlineOffset: "2px",
   },
 });

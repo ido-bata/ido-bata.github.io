@@ -4,59 +4,62 @@ import Home from "./page";
 import { IDOBATA_TIME } from "@/content/activities";
 import { PROJECTS } from "@/content/projects";
 import { getNewsSortedByDateDesc } from "@/content/news";
-import { getPublishedPosts } from "@/content/posts";
 
 describe("Home page", () => {
   afterEach(cleanup);
 
-  it("renders the spec §5 structure: hero → 最新情報 → 制作ツール → 活動 → 参加", () => {
+  it("renders the second-pass structure: hero + 今のサーバー panel → 制作ツール → 参加", () => {
     render(<Home />);
 
     expect(screen.getByRole("heading", { level: 1, name: "いど端" })).toBeTruthy();
-    expect(screen.getByRole("heading", { level: 2, name: "最新情報" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "今のサーバー" })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 2, name: "制作ツール" })).toBeTruthy();
-    expect(screen.getByRole("heading", { level: 2, name: "活動" })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 2, name: "参加" })).toBeTruthy();
+    // 活動 lives inside the panel as a row, not as its own section band.
+    expect(screen.getByText("活動")).toBeTruthy();
   });
 
-  it("shows the 3 latest news items and the 2 latest blog posts as list rows", () => {
+  it("shows the latest updates in the panel", () => {
     render(<Home />);
 
-    const news = getNewsSortedByDateDesc().slice(0, 3);
-    // Spec asks for the 3 latest; the data currently holds 2 entries.
-    expect(news.length).toBeLessThanOrEqual(3);
-    expect(news.length).toBeGreaterThan(0);
+    const news = getNewsSortedByDateDesc().slice(0, 2);
     for (const item of news) {
       expect(screen.getByText(item.title)).toBeTruthy();
     }
-
-    const posts = getPublishedPosts().slice(0, 2);
-    for (const post of posts) {
-      expect(screen.getByText(post.title)).toBeTruthy();
-    }
   });
 
-  it("links every project to its detail page", () => {
+  it("lists the representative tools (short functional label) and links the full list", () => {
     render(<Home />);
 
-    for (const project of PROJECTS) {
+    const tools = PROJECTS.filter((project) => project.category === "tool");
+    for (const project of tools) {
       const link = screen
         .getAllByRole("link")
         .find((element) => element.getAttribute("href") === `/projects/${project.slug}`);
-      // The visible name + one-line summary + status word.
+      expect(link, `${project.slug} must be linked from the list`).toBeTruthy();
       expect(link?.textContent).toContain(project.name);
-      expect(link?.textContent).toContain(project.summary);
+      expect(link?.textContent).toContain(project.listLabel);
+      // The home page shows the short label, never the long summary.
+      expect(link?.textContent).not.toContain(project.summary);
     }
+    // Server infrastructure is not a tool on the home page.
+    for (const project of PROJECTS.filter((p) => p.category === "community")) {
+      expect(
+        screen
+          .getAllByRole("link")
+          .some((element) => element.getAttribute("href") === `/projects/${project.slug}`),
+      ).toBe(false);
+    }
+    // …and the way into the full list is one link.
+    expect(screen.getByRole("link", { name: "すべてのプロジェクト" })).toBeTruthy();
   });
 
   it("keeps the recurring activity as one line linked to its page", () => {
     render(<Home />);
 
-    // The activity name is also a channel-category chip label, so match
-    // on the href rather than the accessible name.
     const link = screen
       .getAllByRole("link")
-      .find((element) => element.getAttribute("href") === "/activities/idobata-time");
+      .find((element) => element.getAttribute("href") === IDOBATA_TIME.path);
     expect(link).toBeTruthy();
     expect(link?.textContent).toContain(IDOBATA_TIME.name);
     expect(link?.textContent).toContain(IDOBATA_TIME.time);
@@ -73,15 +76,13 @@ describe("Home page", () => {
     );
   });
 
-  it("does not render the removed sections (運営とサイト / 参考ページ) or a Discord preview", () => {
+  it("does not render a Discord preview or the channel category chips", () => {
     render(<Home />);
 
-    expect(screen.queryByRole("heading", { name: "運営とサイト" })).toBeNull();
-    expect(screen.queryByRole("heading", { name: "参考ページ" })).toBeNull();
     // The Discord chat mockup is gone — its sample message must not remain.
     expect(screen.queryByText(/VSCodeのUXデザイン/)).toBeNull();
-    // The administrator profile block only lived in the 運営とサイト section.
-    expect(screen.queryByText("サーバー管理者 / ido-bata organizer")).toBeNull();
+    // The 12 same-destination category chips are gone.
+    expect(screen.queryByText("チャネルカテゴリ")).toBeNull();
   });
 
   it("hides the Discord CTA when NEXT_PUBLIC_DISCORD_INVITE is unset", () => {

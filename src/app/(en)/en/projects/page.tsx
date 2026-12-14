@@ -29,7 +29,7 @@ const statusBadge = css({
   borderRadius: "full",
   border: "1px solid",
   borderColor: "border.strong",
-  color: "fg.DEFAULT",
+  color: "fg",
   whiteSpace: "nowrap",
 });
 
@@ -69,7 +69,7 @@ export default function ProjectsPageEn() {
               fontWeight: "bold",
               lineHeight: "tight",
               letterSpacing: "-0.02em",
-              color: "fg.DEFAULT",
+              color: "fg",
             })}
           >
             Projects
@@ -96,7 +96,7 @@ export default function ProjectsPageEn() {
           <div className={cx(stack({ gap: 2 }))}>
             <h2
               id={`category-${category}-heading`}
-              className={css({ fontSize: "2xl", fontWeight: "bold", color: "fg.DEFAULT" })}
+              className={css({ fontSize: "2xl", fontWeight: "bold", color: "fg" })}
             >
               {PROJECT_CATEGORY_LABELS_EN[category]}
             </h2>
@@ -136,7 +136,7 @@ function ProjectCard({ project }: { project: Project }) {
             border: "1px solid",
             borderColor: "border.subtle",
             borderRadius: "lg",
-            color: "fg.DEFAULT",
+            color: "fg",
             textDecoration: "none",
             _hover: { bg: "bg.subtle", borderColor: "border.strong" },
             _focusVisible: {

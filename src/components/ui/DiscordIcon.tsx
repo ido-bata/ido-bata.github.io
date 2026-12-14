@@ -8,7 +8,7 @@ import { css, cx } from "@/styled-system/css";
  * breaks `fill="currentColor"` — the icon would render at a fixed
  * colour regardless of theme or button variant. Inlining the SVG
  * keeps `currentColor` working so the icon inherits the surrounding
- * text colour (e.g. white on the Blurple CTA, theme-aware `fg.DEFAULT`
+ * text colour (e.g. white on the Blurple CTA, theme-aware `fg`
  * in the ghost-variant footer link).
  *
  * Sized via `size` (px) and className so callers can compose layout

@@ -39,7 +39,7 @@ export default function EventsPage() {
               fontWeight: "bold",
               lineHeight: "tight",
               letterSpacing: "-0.02em",
-              color: "fg.DEFAULT",
+              color: "fg",
             })}
           >
             イベント・勉強会ログ
@@ -80,7 +80,7 @@ export default function EventsPage() {
               <a
                 href="https://github.com/ido-bata/ido-bata.github.io/blob/main/src/content/events.ts"
                 className={css({
-                  color: "accent.DEFAULT",
+                  color: "accent",
                   textDecoration: "underline",
                   textUnderlineOffset: "2px",
                 })}

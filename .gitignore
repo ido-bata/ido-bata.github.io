@@ -70,3 +70,4 @@ Thumbs.db
 bun.lockb
 # redesign evidence: full capture set is a local artifact, curated set is committed
 .screenshots-full/
+.screenshots-secondpass/

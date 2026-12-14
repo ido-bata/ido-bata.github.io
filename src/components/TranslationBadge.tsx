@@ -20,7 +20,7 @@ const badgeStyle = css({
 });
 
 const linkBadgeStyle = css({
-  color: "accent.DEFAULT",
+  color: "accent",
   borderColor: "border",
   _hover: { textDecoration: "underline", textUnderlineOffset: "2px" },
 });

@@ -30,7 +30,7 @@ export default function IdobataTimePage() {
                 fontSize: { base: "3xl", md: "4xl" },
                 fontWeight: "bold",
                 lineHeight: "tight",
-                color: "fg.DEFAULT",
+                color: "fg",
               })}
             >
               {IDOBATA_TIME.name}
@@ -61,14 +61,10 @@ export default function IdobataTimePage() {
               }),
             )}
           >
-            <p className={css({ fontWeight: "semibold", color: "fg.DEFAULT" })}>
-              毎日 {IDOBATA_TIME.time}
-            </p>
+            <p className={css({ fontWeight: "semibold", color: "fg" })}>毎日 {IDOBATA_TIME.time}</p>
             <div>
               <p className={css({ fontSize: "xs", color: "fg.muted", marginBottom: "1" })}>会場</p>
-              <p className={css({ color: "fg.DEFAULT", fontFamily: "mono" })}>
-                {IDOBATA_TIME.channel}
-              </p>
+              <p className={css({ color: "fg", fontFamily: "mono" })}>{IDOBATA_TIME.channel}</p>
             </div>
           </aside>
         </div>
@@ -79,7 +75,7 @@ export default function IdobataTimePage() {
       >
         <h2
           id="schedule-heading"
-          className={css({ fontSize: "2xl", fontWeight: "bold", color: "fg.DEFAULT" })}
+          className={css({ fontSize: "2xl", fontWeight: "bold", color: "fg" })}
         >
           進行
         </h2>
@@ -107,9 +103,7 @@ export default function IdobataTimePage() {
                 }),
               )}
             >
-              <span className={css({ fontWeight: "semibold", color: "fg.DEFAULT" })}>
-                {phase.label}
-              </span>
+              <span className={css({ fontWeight: "semibold", color: "fg" })}>{phase.label}</span>
               <span className={css({ fontSize: "sm", color: "fg.muted", fontFamily: "mono" })}>
                 {phase.time}
               </span>

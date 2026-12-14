@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { css, cx } from "@/styled-system/css";
 import { cluster, container, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
-import { DiscordJoinButton } from "@/components/DiscordJoinButton";
-import { DISCORD_INVITE } from "@/lib/env";
 import {
   CHANNELS,
   CHANNEL_CATEGORIES,
@@ -12,6 +10,11 @@ import {
   type ChannelCategory,
 } from "@/content/channels";
 import { japanesePageAlternates } from "@/lib/i18n";
+
+/** Anchor id for a category heading (used by the in-page jump row). */
+function slugify(category: string): string {
+  return encodeURIComponent(category.toLowerCase().replaceAll(" ", "-"));
+}
 
 export const metadata: Metadata = {
   alternates: japanesePageAlternates("/channels"),
@@ -46,7 +49,6 @@ function groupByCategory(): ReadonlyArray<{
  * would violate the #101 no-invented-copy policy.
  */
 export default function ChannelsPage() {
-  const invite = DISCORD_INVITE;
   const grouped = groupByCategory();
   const hasChannels = grouped.some(({ channels }) => channels.length > 0);
 
@@ -55,17 +57,6 @@ export default function ChannelsPage() {
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: "Channels" }]} />
 
       <section aria-labelledby="channels-heading" className={cx(section({ variant: "flow" }))}>
-        <p
-          className={css({
-            fontSize: "xs",
-            fontWeight: "medium",
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
-            color: "fg.muted",
-          })}
-        >
-          Channels
-        </p>
         <h1
           id="channels-heading"
           className={css({
@@ -73,7 +64,7 @@ export default function ChannelsPage() {
             fontWeight: "bold",
             lineHeight: "tight",
             letterSpacing: "-0.02em",
-            color: "fg.DEFAULT",
+            color: "fg",
           })}
         >
           チャネル一覧
@@ -86,14 +77,39 @@ export default function ChannelsPage() {
             color: "fg.muted",
           })}
         >
-          井戸端色の Discord サーバの主要カテゴリ・チャネル構成です（{CHANNEL_SNAPSHOT_DATE}{" "}
-          時点）。モデレーター専用チャネルは非公開のため除外しています。
+          {CHANNEL_SNAPSHOT_DATE} 時点のチャネル構成。モデレーター専用チャネルは除外。
         </p>
-        {invite ? (
-          <div className={cx(cluster({ gap: 3 }))}>
-            <DiscordJoinButton href={invite} size="lg" />
-          </div>
-        ) : null}
+        {/* Category anchors — the page is one long data list, so the
+            categories get an in-page jump row instead of a second intro. */}
+        <nav aria-label="カテゴリ" className={cx(cluster({ gap: 2 }))}>
+          {grouped
+            .filter(({ channels }) => channels.length > 0)
+            .map(({ category }) => (
+              <a
+                key={category}
+                href={`#category-${slugify(category)}`}
+                className={css({
+                  fontSize: "sm",
+                  color: "fg.muted",
+                  border: "1px solid",
+                  borderColor: "border.hairline",
+                  borderRadius: "full",
+                  paddingX: "3",
+                  paddingY: "1",
+                  textDecoration: "none",
+                  whiteSpace: "nowrap",
+                  _hover: { color: "fg", borderColor: "border.strong" },
+                  _focusVisible: {
+                    outline: "2px solid",
+                    outlineColor: "accent",
+                    outlineOffset: "2px",
+                  },
+                })}
+              >
+                {category}
+              </a>
+            ))}
+        </nav>
       </section>
 
       {hasChannels ? (
@@ -101,6 +117,7 @@ export default function ChannelsPage() {
           {grouped.map(({ category, channels }) =>
             channels.length === 0 ? null : (
               <div
+                id={`category-${slugify(category)}`}
                 key={category}
                 className={cx(
                   stack({ gap: 2 }),
@@ -115,7 +132,7 @@ export default function ChannelsPage() {
                   className={css({
                     fontSize: "xl",
                     fontWeight: "semibold",
-                    color: "fg.DEFAULT",
+                    color: "fg",
                     letterSpacing: "-0.01em",
                   })}
                 >
@@ -147,9 +164,7 @@ export default function ChannelsPage() {
                         <span aria-hidden="true" className={css({ color: "fg.subtle" })}>
                           #
                         </span>
-                        <span className={css({ fontSize: "md", color: "fg.DEFAULT" })}>
-                          {channel.name}
-                        </span>
+                        <span className={css({ fontSize: "md", color: "fg" })}>{channel.name}</span>
                         {/* テキストチャネルは無印 — voice / forum などだけ
                             種別を示す (Discord の表示に揃える)。 */}
                         {channel.type !== "text" ? (

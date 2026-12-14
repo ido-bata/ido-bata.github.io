@@ -60,7 +60,7 @@ export default function NewsPage() {
               fontWeight: "bold",
               lineHeight: "tight",
               letterSpacing: "-0.02em",
-              color: "fg.DEFAULT",
+              color: "fg",
             })}
           >
             お知らせ
@@ -183,7 +183,7 @@ export default function NewsPage() {
                       cursor: "pointer",
                       fontSize: "sm",
                       color: "fg.muted",
-                      _hover: { color: "fg.DEFAULT" },
+                      _hover: { color: "fg" },
                     })}
                   >
                     本文を読む

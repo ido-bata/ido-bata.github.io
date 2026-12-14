@@ -22,14 +22,14 @@ describe("Contact page", () => {
     vi.stubGlobal("fetch", fetchMock);
     render(<ContactPage />);
 
-    // No form section and no fallback card list in no-endpoint mode.
+    // No form section in no-endpoint mode.
     expect(screen.queryByRole("heading", { name: "お問い合わせフォーム" })).toBeNull();
     expect(document.querySelector("form")).toBeNull();
-    // The body channel cards are the single source of the links.
+    // The two link rows are the single source of the channels.
     expect(screen.getAllByRole("link", { name: "Issues を開く" })).toHaveLength(1);
     // The Discord CTA renders only when the invite env var is set
-    // (unset in the test environment — the pending note shows instead).
-    expect(screen.getByText("招待リンクは準備中です。")).toBeTruthy();
+    // (unset in the test environment — the row is skipped).
+    expect(screen.queryByRole("link", { name: /Discord サーバに参加/ })).toBeNull();
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });

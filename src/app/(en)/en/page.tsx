@@ -1,20 +1,16 @@
 import type { Metadata } from "next";
-import { cx } from "@/styled-system/css";
-import { container } from "@/styles/recipes";
+import { css, cx } from "@/styled-system/css";
+import { container, grid } from "@/styles/recipes";
 import { HomeHero } from "@/components/home/HomeHero";
-import { HomeLatest } from "@/components/home/HomeLatest";
+import { HomeNowPanel } from "@/components/home/HomeNowPanel";
 import { HomeProjects } from "@/components/home/HomeProjects";
-import { HomeActivities } from "@/components/home/HomeActivities";
 import { HomeJoin } from "@/components/home/HomeJoin";
-import { DISCORD_STATS, DISCORD_STATS_DATE } from "@/content/discord-stats";
-import { CHANNEL_CATEGORIES } from "@/content/channels";
-import { IDOBATA_TIME } from "@/content/activities";
 import { PROJECTS, getProjectPath } from "@/content/projects";
-import { PROJECT_STATUS_TAG_LABELS_EN, getProjectCopyEn } from "@/content/i18n/projects.en";
-import { CHANNEL_CATEGORY_LABELS_EN } from "@/content/i18n/channels.en";
+import { getProjectCopyEn } from "@/content/i18n/projects.en";
+import { DISCORD_STATS, DISCORD_STATS_DATE } from "@/content/discord-stats";
+import { IDOBATA_TIME } from "@/content/activities";
 import { getNewsSortedByDateDesc } from "@/content/news";
 import { getPublishedPosts } from "@/content/posts";
-import { formatEnglishDate } from "@/lib/date";
 import { englishPageAlternates } from "@/lib/i18n";
 
 export const metadata: Metadata = {
@@ -25,76 +21,73 @@ export const metadata: Metadata = {
 };
 
 /**
- * English top page (Issue #23, restructured to spec §5 of
- * docs/spec/site-redesign-0-7-0.md / issue #173).
- *
- * Structure mirrors the Japanese top page section-for-section (same
- * `src/components/home/` components); the copy comes from this page
- * and the existing en content modules (projects.en / channels.en /
- * activities.en). News entries and blog posts are written in Japanese
- * and are shown verbatim — the destinations carry the language note,
- * and a short note under the list says so here too.
+ * English top page (mirrors the Japanese one, spec §5 of
+ * docs/spec/site-redesign-0-7-0.md): identity + join on the left, the
+ * server's "now" (activity + latest updates) in a panel on the right.
+ * News titles and posts are written in Japanese; the destinations
+ * carry the language note.
  */
 export default function EnglishTopPage() {
   return (
     <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
-      <HomeHero
-        id="en-hero-heading"
-        label="A practical Discord community by samuido"
-        title="ido-bata"
-        sentence="A small community on Discord for moving making and development forward — bring your work-in-progress, ask the person who knows, keep going."
-        joinLabel="Join Discord"
-        memberLine={`${DISCORD_STATS.memberCount} members · ${DISCORD_STATS.onlineCount} online (as of ${DISCORD_STATS_DATE})`}
-      />
-
-      <HomeLatest
-        id="en-latest-heading"
-        heading="Latest"
-        newsLabel="News"
-        postsLabel="Blog"
-        news={getNewsSortedByDateDesc()
-          .slice(0, 3)
-          .map((item) => ({
-            date: item.date,
-            dateLabel: formatEnglishDate(item.date),
-            title: item.title,
-            tag: item.tags?.[0],
-            href: "/en/news",
-          }))}
-        posts={getPublishedPosts()
-          .slice(0, 2)
-          .map((post) => ({
-            date: post.date,
-            dateLabel: formatEnglishDate(post.date),
-            title: post.title,
-            href: "/en/blog",
-          }))}
-        note="Announcements and posts are written in Japanese; their titles are shown as published."
-      />
+      <div className={cx(grid({ cols: 12, gap: 8 }))}>
+        <div className={css({ gridColumn: { base: "1", md: "1 / span 7" } })}>
+          <HomeHero
+            id="en-hero-heading"
+            label="A practical Discord community by samuido"
+            title="ido-bata"
+            sentence="A small community on Discord for moving making and development forward — bring your work-in-progress, ask the person who knows, keep going."
+            joinLabel="Join Discord"
+            memberLine={`${DISCORD_STATS.memberCount} members · ${DISCORD_STATS.onlineCount} online (as of ${DISCORD_STATS_DATE})`}
+          />
+        </div>
+        <div
+          className={css({
+            gridColumn: { base: "1", md: "8 / span 5" },
+            display: "flex",
+            alignItems: "center",
+          })}
+        >
+          <HomeNowPanel
+            id="en-now-heading"
+            heading="Now"
+            activityLabel="Activity"
+            activity={{
+              label: IDOBATA_TIME.name,
+              note: `daily ${IDOBATA_TIME.time} JST`,
+              href: IDOBATA_TIME.path,
+            }}
+            latestLabel="Updates"
+            latest={[
+              ...getNewsSortedByDateDesc()
+                .slice(0, 2)
+                .map((item) => ({
+                  date: item.date,
+                  title: item.title,
+                  href: "/en/news",
+                })),
+              ...getPublishedPosts()
+                .slice(0, 1)
+                .map((post) => ({
+                  date: post.date,
+                  title: post.title,
+                  href: `/en/blog/${post.slug}`,
+                })),
+            ]}
+          />
+        </div>
+      </div>
 
       <HomeProjects
         id="en-projects-heading"
         heading="Projects"
-        items={PROJECTS.map((project) => ({
+        entries={PROJECTS.filter((project) => project.category === "tool").map((project) => ({
           name: project.name,
-          summary: getProjectCopyEn(project).summary,
-          status: PROJECT_STATUS_TAG_LABELS_EN[project.statusTag],
+          listLabel: getProjectCopyEn(project).listLabel,
           href: `/en${getProjectPath(project)}`,
         }))}
-      />
-
-      <HomeActivities
-        id="en-activities-heading"
-        heading="Activities"
-        activity={{
-          label: `${IDOBATA_TIME.name} (daily ${IDOBATA_TIME.time} JST)`,
-          href: "/en/activities/idobata-time",
-        }}
-        chipsLabel="Channel categories"
-        chips={CHANNEL_CATEGORIES.map((category) => ({
-          label: CHANNEL_CATEGORY_LABELS_EN[category],
-          href: "/en/channels",
-        }))}
+        allLabel="All projects"
+        allHref="/en/projects"
       />
 
       <HomeJoin
@@ -103,7 +96,7 @@ export default function EnglishTopPage() {
         links={[
           {
             label: "New here",
-            description: "How to join the server and find your footing on day one.",
+            description: "Joining steps and the server rules.",
             href: "/en/welcome",
           },
           {

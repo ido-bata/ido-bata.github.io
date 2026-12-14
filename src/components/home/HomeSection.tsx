@@ -13,7 +13,7 @@ export type HomeSectionProps = {
 const heading = css({
   fontSize: "2xl",
   fontWeight: "bold",
-  color: "fg.DEFAULT",
+  color: "fg",
 });
 
 /**

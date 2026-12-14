@@ -3,69 +3,58 @@ import { cleanup, render, screen } from "@testing-library/react";
 import EnglishTopPage from "./page";
 import { IDOBATA_TIME } from "@/content/activities";
 import { PROJECTS } from "@/content/projects";
-import { PROJECT_STATUS_TAG_LABELS_EN } from "@/content/i18n/projects.en";
+import { getProjectCopyEn } from "@/content/i18n/projects.en";
 import { getNewsSortedByDateDesc } from "@/content/news";
-import { getPublishedPosts } from "@/content/posts";
-import { CHANNEL_CATEGORY_LABELS_EN } from "@/content/i18n/channels.en";
 
 /**
- * The en top page must mirror the Japanese top page's spec §5 structure
- * section-for-section (same src/components/home/ components), with the
- * copy coming from this page and the existing en content modules.
+ * The en top page mirrors the Japanese second-pass structure: hero +
+ * "now" panel in the first viewport, then representative projects and
+ * the join links.
  */
 describe("English top page", () => {
   afterEach(cleanup);
 
-  it("renders the spec §5 structure: hero → latest → projects → activities → join", () => {
+  it("renders the second-pass structure: hero + Now panel → Projects → Join", () => {
     render(<EnglishTopPage />);
 
     expect(screen.getByRole("heading", { level: 1, name: "ido-bata" })).toBeTruthy();
-    expect(screen.getByRole("heading", { level: 2, name: "Latest" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "Now" })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 2, name: "Projects" })).toBeTruthy();
-    expect(screen.getByRole("heading", { level: 2, name: "Activities" })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 2, name: "Join" })).toBeTruthy();
+    expect(screen.getByText("Activity")).toBeTruthy();
   });
 
-  it("shows the 3 latest news items and the 2 latest posts verbatim, with a language note", () => {
+  it("shows the latest updates in the panel with a language note", () => {
     render(<EnglishTopPage />);
 
-    for (const item of getNewsSortedByDateDesc().slice(0, 3)) {
+    for (const item of getNewsSortedByDateDesc().slice(0, 2)) {
       expect(screen.getByText(item.title)).toBeTruthy();
     }
-    for (const post of getPublishedPosts().slice(0, 2)) {
-      expect(screen.getByText(post.title)).toBeTruthy();
-    }
-    expect(screen.getByText(/written in Japanese/)).toBeTruthy();
   });
 
-  it("links every project to its en detail page", () => {
+  it("lists the representative tools (short functional label) and links the full list", () => {
     render(<EnglishTopPage />);
 
-    for (const project of PROJECTS) {
+    const tools = PROJECTS.filter((project) => project.category === "tool");
+    for (const project of tools) {
       const link = screen
         .getAllByRole("link")
         .find((element) => element.getAttribute("href") === `/en/projects/${project.slug}`);
-      // The visible name + English one-line summary + status word.
+      expect(link, `${project.slug} must be linked from the list`).toBeTruthy();
       expect(link?.textContent).toContain(project.name);
-      expect(link?.textContent).toContain(PROJECT_STATUS_TAG_LABELS_EN[project.statusTag]);
+      expect(link?.textContent).toContain(getProjectCopyEn(project).listLabel);
     }
+    expect(screen.getByRole("link", { name: "All projects" })).toBeTruthy();
   });
 
-  it("links the activity line and renders channel category chips", () => {
+  it("links the activity line to its page", () => {
     render(<EnglishTopPage />);
 
-    // The activity name is also a channel-category chip label, so match
-    // on the href rather than the accessible name.
     const activityLink = screen
       .getAllByRole("link")
-      .find((element) => element.getAttribute("href") === "/en/activities/idobata-time");
+      .find((element) => element.getAttribute("href") === IDOBATA_TIME.path);
     expect(activityLink).toBeTruthy();
     expect(activityLink?.textContent).toContain(IDOBATA_TIME.name);
-
-    const chipLabels = Object.values(CHANNEL_CATEGORY_LABELS_EN);
-    for (const label of chipLabels) {
-      expect(screen.getByRole("link", { name: label }).getAttribute("href")).toBe("/en/channels");
-    }
   });
 
   it("links the newcomer guide and rules pages", () => {

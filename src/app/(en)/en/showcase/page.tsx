@@ -54,27 +54,17 @@ export default function ShowcasePageEn() {
               fontWeight: "bold",
               lineHeight: "tight",
               letterSpacing: "-0.02em",
-              color: "fg.DEFAULT",
+              color: "fg",
             })}
           >
             Showcase
           </h1>
-          <p
-            className={css({
-              fontSize: "md",
-              color: "fg.muted",
-              lineHeight: "relaxed",
-              maxW: "48ch",
-            })}
-          >
-            Extensions, scripts and other works made by members of the ido-bata community.
-          </p>
         </div>
       </section>
 
       {SHOWCASE_ENTRIES.length === 0 ? (
         <section aria-label="About the showcase" className={cx(section({ variant: "flow" }))}>
-          <p className={css({ fontSize: "md", color: "fg.DEFAULT", lineHeight: "relaxed" })}>
+          <p className={css({ fontSize: "md", color: "fg", lineHeight: "relaxed" })}>
             {SHOWCASE_SUBMISSION_GUIDE_EN.emptyStateLead}
           </p>
         </section>
@@ -104,12 +94,12 @@ export default function ShowcasePageEn() {
                   }),
                 )}
               >
-                <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg.DEFAULT" })}>
+                <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg" })}>
                   {entry.url ? (
                     <a
                       href={entry.url}
                       className={css({
-                        color: "fg.DEFAULT",
+                        color: "fg",
                         textDecoration: "underline",
                         textUnderlineOffset: "2px",
                       })}
@@ -152,7 +142,7 @@ export default function ShowcasePageEn() {
             }),
           )}
         >
-          <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg.DEFAULT" })}>
+          <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg" })}>
             Submitting your work
           </h2>
           <p className={css({ fontSize: "sm", color: "fg.muted", lineHeight: "relaxed" })}>
@@ -173,7 +163,7 @@ export default function ShowcasePageEn() {
                 fontWeight: "medium",
                 borderRadius: "full",
                 bg: "bg.canvas",
-                color: "fg.DEFAULT",
+                color: "fg",
                 border: "1px solid",
                 borderColor: "border",
                 textDecoration: "none",

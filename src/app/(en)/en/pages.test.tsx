@@ -78,8 +78,8 @@ describe("English tree pages (route existence, Issue #23)", () => {
 
   it("renders the en contact page", () => {
     render(<ContactPageEn />);
-    expect(screen.getAllByText("Discord server").length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText("GitHub Issues").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("Join the Discord server").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("Open Issues").length).toBeGreaterThanOrEqual(1);
   });
 
   it("renders the en channels page with translated categories and verbatim names", () => {

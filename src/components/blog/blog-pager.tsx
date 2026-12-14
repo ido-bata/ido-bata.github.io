@@ -25,7 +25,7 @@ const pagerLinkStyle = css({
   gap: "1",
   fontSize: "sm",
   fontWeight: "medium",
-  color: "accent.DEFAULT",
+  color: "accent",
   textDecoration: "none",
   _hover: { textDecoration: "underline", textUnderlineOffset: "2px" },
 });

@@ -78,7 +78,7 @@ export default function CommunityRulesPage() {
               fontWeight: "bold",
               lineHeight: "tight",
               letterSpacing: "-0.02em",
-              color: "fg.DEFAULT",
+              color: "fg",
             })}
           >
             サーバルール / ガイドライン
@@ -126,7 +126,7 @@ export default function CommunityRulesPage() {
                   className={css({
                     fontSize: { base: "xl", md: "2xl" },
                     fontWeight: "semibold",
-                    color: "fg.DEFAULT",
+                    color: "fg",
                     lineHeight: "tight",
                     letterSpacing: "-0.01em",
                   })}

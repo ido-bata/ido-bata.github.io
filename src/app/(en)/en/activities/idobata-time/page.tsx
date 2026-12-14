@@ -41,7 +41,7 @@ export default function IdobataTimePageEn() {
                 fontSize: { base: "3xl", md: "4xl" },
                 fontWeight: "bold",
                 lineHeight: "tight",
-                color: "fg.DEFAULT",
+                color: "fg",
               })}
             >
               {IDOBATA_TIME_NAME_EN}
@@ -72,14 +72,12 @@ export default function IdobataTimePageEn() {
               }),
             )}
           >
-            <p className={css({ fontWeight: "semibold", color: "fg.DEFAULT" })}>
+            <p className={css({ fontWeight: "semibold", color: "fg" })}>
               Every day {IDOBATA_TIME.time}
             </p>
             <div>
               <p className={css({ fontSize: "xs", color: "fg.muted", marginBottom: "1" })}>Venue</p>
-              <p className={css({ color: "fg.DEFAULT", fontFamily: "mono" })}>
-                {IDOBATA_TIME.channel}
-              </p>
+              <p className={css({ color: "fg", fontFamily: "mono" })}>{IDOBATA_TIME.channel}</p>
             </div>
           </aside>
         </div>
@@ -90,7 +88,7 @@ export default function IdobataTimePageEn() {
       >
         <h2
           id="schedule-heading"
-          className={css({ fontSize: "2xl", fontWeight: "bold", color: "fg.DEFAULT" })}
+          className={css({ fontSize: "2xl", fontWeight: "bold", color: "fg" })}
         >
           How the session runs
         </h2>
@@ -118,7 +116,7 @@ export default function IdobataTimePageEn() {
                 }),
               )}
             >
-              <span className={css({ fontWeight: "semibold", color: "fg.DEFAULT" })}>
+              <span className={css({ fontWeight: "semibold", color: "fg" })}>
                 {PHASE_LABELS_EN[phase.label]}
               </span>
               <span className={css({ fontSize: "sm", color: "fg.muted", fontFamily: "mono" })}>

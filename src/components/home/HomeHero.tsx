@@ -48,7 +48,7 @@ export function HomeHero({ id, label, title, sentence, joinLabel, memberLine }: 
             fontWeight: "bold",
             lineHeight: "tight",
             letterSpacing: "-0.02em",
-            color: "fg.DEFAULT",
+            color: "fg",
           })}
         >
           {title}

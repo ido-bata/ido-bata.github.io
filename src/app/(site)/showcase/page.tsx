@@ -52,27 +52,17 @@ export default function ShowcasePage() {
               fontWeight: "bold",
               lineHeight: "tight",
               letterSpacing: "-0.02em",
-              color: "fg.DEFAULT",
+              color: "fg",
             })}
           >
             作品紹介
           </h1>
-          <p
-            className={css({
-              fontSize: "md",
-              color: "fg.muted",
-              lineHeight: "relaxed",
-              maxW: "48ch",
-            })}
-          >
-            コミュニティのメンバーが制作した拡張機能・スクリプト・作品を紹介します。
-          </p>
         </div>
       </section>
 
       {SHOWCASE_ENTRIES.length === 0 ? (
         <section aria-label="作品紹介について" className={cx(section({ variant: "flow" }))}>
-          <p className={css({ fontSize: "md", color: "fg.DEFAULT", lineHeight: "relaxed" })}>
+          <p className={css({ fontSize: "md", color: "fg", lineHeight: "relaxed" })}>
             {SHOWCASE_SUBMISSION_GUIDE.emptyStateLead}
           </p>
         </section>
@@ -102,12 +92,12 @@ export default function ShowcasePage() {
                   }),
                 )}
               >
-                <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg.DEFAULT" })}>
+                <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg" })}>
                   {entry.url ? (
                     <a
                       href={entry.url}
                       className={css({
-                        color: "fg.DEFAULT",
+                        color: "fg",
                         textDecoration: "underline",
                         textUnderlineOffset: "2px",
                       })}
@@ -150,7 +140,7 @@ export default function ShowcasePage() {
             }),
           )}
         >
-          <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg.DEFAULT" })}>
+          <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg" })}>
             作品の投稿について
           </h2>
           <p className={css({ fontSize: "sm", color: "fg.muted", lineHeight: "relaxed" })}>
@@ -170,7 +160,7 @@ export default function ShowcasePage() {
                 fontWeight: "medium",
                 borderRadius: "full",
                 bg: "bg.canvas",
-                color: "fg.DEFAULT",
+                color: "fg",
                 border: "1px solid",
                 borderColor: "border",
                 textDecoration: "none",

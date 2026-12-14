@@ -35,7 +35,7 @@ export function EventMaterialLinks({ event }: { event: EventRecord }) {
             target="_blank"
             rel="noopener noreferrer"
             className={css({
-              color: "accent.DEFAULT",
+              color: "accent",
               textDecoration: "underline",
               textUnderlineOffset: "2px",
             })}
@@ -51,7 +51,7 @@ export function EventMaterialLinks({ event }: { event: EventRecord }) {
             target="_blank"
             rel="noopener noreferrer"
             className={css({
-              color: "accent.DEFAULT",
+              color: "accent",
               textDecoration: "underline",
               textUnderlineOffset: "2px",
             })}
