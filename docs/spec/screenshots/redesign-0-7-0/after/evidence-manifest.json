@@ -2,11 +2,35 @@
   "build": {
     "branch": "release-0-7-0",
     "capture": "bunx playwright test tests/e2e/screenshots.spec.ts (SCREENSHOT_DIR=.screenshots-full/third-pass)",
-    "commit": "3f5fa603b1aa4d78107a1d21a31a1702b7e0a937",
     "env": {
       "NEXT_PUBLIC_CONTACT_FORM_ENDPOINT": "unset (= production default)",
       "NEXT_PUBLIC_DISCORD_INVITE": "set (= .env.example)"
-    }
+    },
+    "srcTreeAtCapture": [
+      {
+        "buildRun": 1,
+        "routes": [
+          "home",
+          "projects",
+          "projects-ty-plus",
+          "projects-ae-a8n",
+          "contact",
+          "members",
+          "about",
+          "channels",
+          "en",
+          "en-projects",
+          "en-contact",
+          "en-members"
+        ],
+        "srcCommit": "3f5fa603b1aa4d78107a1d21a31a1702b7e0a937 (この build と src 同一 — 差分は docs と /showcase ページのみ)"
+      },
+      {
+        "buildRun": 2,
+        "routes": ["showcase", "en-showcase"],
+        "srcCommit": "4ebd2dadd6d5489c589bba5cb301fde7d3a18083"
+      }
+    ]
   },
   "images": {
     "desktop/dark/about.first.jpg": "08164db27c6c13790180d381291de9fa4c276c7d",
@@ -94,5 +118,5 @@
     "mobile/light/showcase.first.jpg": "ea9d22c1a93a228ac671582515d9735a60271585",
     "mobile/light/showcase.full.jpg": "d7b37ba961e9ac6b7f99d94e9b2228f28f12938b"
   },
-  "note": "この build で取得した画像。第二パス (063ee510) 以降にページコードが変わった route の全画像と、監査で bf5df582 blob のまま残っていた stale 画像を置き換えた。commit は build 後に docs/metrics/manifest のみ追記しているため、src はこの build と同一。"
+  "note": "第二パス受入監査 (063ee510) で、5 枚の after 画像が第一パス (bf5df582) と同一 blob のまま残る不整合を指摘された。第3パスでは、コードを変更した route (home / projects / 代表詳細 ty-plus・ae-a8n / contact / members / showcase と en ミラー) の first/full と metrics を本番同等 env の候補 build から再取得し、画像 blob SHA ↔ build の対応をここに記録する。再取得していない route (ページコード不変) の画像は第二パス (063ee510) のままで、監査の「全ページ再撮影不要」に従う。"
 }
