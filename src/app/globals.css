@@ -25,3 +25,103 @@
 :root {
   --chrome-height: 3.5rem;
 }
+
+/*
+ * ---------------------------------------------------------------------------
+ * prefers-reduced-motion (Issue #35)
+ * ---------------------------------------------------------------------------
+ * Site-wide kill switch for motion. Panda's `motionSafe` / `motionReduce`
+ * conditions gate component-level animation opt-ins (see
+ * `panda.config.mjs#conditions`); this rule is the safety net that also
+ * collapses any transition / animation that forgot to opt in, plus the
+ * route-change view transitions enabled by React's <ViewTransition> in
+ * `src/app/layout.tsx` (Issue #39).
+ *
+ * `0.01ms` instead of `0` keeps transition/animation `transitionend` /
+ * `animationend` events firing (a hard `0` can leave JS-driven state
+ * machines stuck waiting for an event that never dispatches).
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* View Transitions API (root crossfade on route change): with the
+     animation removed the old/new snapshot pair swaps instantly, which
+     is exactly the reduced-motion behaviour. */
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/*
+ * ---------------------------------------------------------------------------
+ * Print stylesheet (Issue #60)
+ * ---------------------------------------------------------------------------
+ * Goals, in order:
+ *   1. The page chrome (sticky header, footer, breadcrumb nav) is noise on
+ *      paper — hide the site-level ones. `body >` scoping keeps in-article
+ *      `<header>` / `<nav>` elements (e.g. the blog post title band) intact.
+ *   2. Links on content pages must survive losing the pointer: the target
+ *      URL is printed after the link text. In-page anchors are excluded.
+ *   3. Dark theme must not print near-black backgrounds: the Panda
+ *      semantic-token variables (`--colors-*`, see
+ *      `src/styled-system` / `panda.config.mjs#semanticTokens`) are forced
+ *      to their light values for both themes, so the printout is
+ *      dark-on-white regardless of the `data-theme` the user had active.
+ */
+@media print {
+  :root,
+  [data-theme="dark"],
+  [data-theme="light"] {
+    --colors-bg-canvas: #ffffff;
+    --colors-bg-subtle: #fafafa;
+    --colors-bg-muted: #f4f4f5;
+    --colors-fg: #171717;
+    --colors-fg-muted: #52525b;
+    --colors-fg-subtle: #737373;
+    --colors-border: #e4e4e7;
+    --colors-border-subtle: #f4f4f5;
+    --colors-border-hairline: #e4e4e7;
+    --colors-border-strong: #d4d4d8;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #171717 !important;
+  }
+
+  /* Site chrome only — `body >` keeps article-internal header/footer
+     landmarks (blog post title band) printable. */
+  body > header,
+  body > footer {
+    display: none !important;
+  }
+
+  /* Breadcrumbs are navigation chrome. */
+  main nav {
+    display: none !important;
+  }
+
+  main a {
+    color: #1d4ed8 !important;
+    text-decoration: underline !important;
+  }
+
+  /* Print the destination after the link text so the paper copy is not
+     a dead end. Relative hrefs are shown as-is (they resolve against the
+     site root); in-page anchors carry no information and stay silent. */
+  main a:not([href^="#"])::after {
+    content: " (" attr(href) ")";
+    font-size: 0.875em;
+    color: #737373;
+  }
+}

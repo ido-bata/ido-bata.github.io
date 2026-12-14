@@ -53,6 +53,9 @@ next-env.d.ts
 .reference/
 agent.stash.tmp/
 
+# component catalog output (bun run catalog, Issue #41)
+/.catalog-out/
+
 # Panda CSS generated runtime (do NOT commit)
 /src/styled-system/
 

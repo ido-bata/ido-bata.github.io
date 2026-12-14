@@ -10,6 +10,54 @@
 
 ### Changed
 
+- スコープ決定 (issue #172): v0.6.0 は GitHub Pages 単体の静的サイトとして完成させる。
+  外部バックエンド (Workers / OAuth / 外部 LLM) を公開条件から外し、
+  #33 (メンバー OAuth) のバックエンド実装はサーバー実装ごと scope 外へ
+  (サーバー実装は Git 履歴から取得可能)。ブラウザ内 Q&A・全プロジェクト掲載・
+  既存の静的機能は維持する
+
+## [0.6.0] - 2026-12-13
+
+サイトを「案内ページ」から「活動・制作物・機能を実際に利用できるサイト」へ発展させた minor リリース。
+
+### Added
+
+- 全公開プロジェクト (8件) の掲載: `ae-a8n` / `ae-test` / `ae-devtools` / `aepic` / website 自身を追加し、一覧をカテゴリ別セクションに再設計 (#161)
+- `/blog` 一覧 + `/blog/<slug>` 詳細 (frontmatter / draft 除外 / ページネーション) (#13)
+- build 時生成の `/feed.xml` (RSS 2.0) (#25)
+- `/events` イベント・勉強会ログ (実データ未取得のため空状態 + データ契約) (#32)
+- `/search` サイト内検索 (Pagefind, postbuild インデックス) (#44)
+- `/members` opt-in メンバー紹介 (空状態 + 参加導線) (#30)
+- `/showcase` 共有作品ショーケース (投稿契約 + 空状態) (#31)
+- `/bot` Bot 案内 (実在 Bot のみ) (#47)
+- `/links` 外部プラットフォーム一覧 (検証済みアカウントのみ) (#48)
+- `/contact` 問い合わせ導線 (honeypot 対応 stub + Discord 既定導線) (#43)
+- ページ別 OG 画像 (`opengraph-image` / `ImageResponse`) (#24)
+- スキップリンク + `:focus-visible` フォーカス (#34)
+- `prefers-reduced-motion` 尊重 (#35)
+- View Transitions (クライアント遷移) (#39)
+- ja/en locale 構造 (route groups + 言語スイッチャー、`/en/` トップページ) (#23)
+- 手書き Service Worker によるオフライン fallback (`/offline/`) (#61)
+- security meta (referrer policy) (#37 の成立範囲)
+- ADR-0004〜0007: Discord OAuth 境界 / サイト内 Q&A bot / 軽量 analytics / トーン&マナー (#33 #57 #50)
+- `discord-announce.yml` (release 告知 webhook, secret 未登録時は skip) (#54)
+- `discord-stats-pr.yml` (workflow_dispatch 専用の統計更新 PR route) (#42 #157)
+- backlog 対応表 (`docs/spec/backlog-ledger-0-6-0.md`)
+- v0.6.0 spec (`docs/spec/site-expansion-0-6-0.md` §B3 実装記録含む)
+
+### Changed
+
+- `publish-release.yml` が `docs/CHANGELOG.md` を参照するよう修正 (#127 による移設への追従) と no-op 時の notice (#160 baseline)
+- Home featured 行を固定 cap からキュレーション (`HOMEPAGE_FEATURED_PROJECT_SLUGS`) へ変更 (#161)
+- プロジェクト一覧をカテゴリ別セクション + 配布状態 badge 付きカードに再設計 (#161)
+
+### 未完 (明示)
+
+- #23 の翻訳は共通 chrome + `/en/` トップページのみ (コンテンツ全翻訳は後続)
+- #29/#36/#58 は測定・評価の記録まで (Lighthouse CI 導入、custom image loader は後続)
+- #37 の CSP/HSTS は GitHub Pages の制約により meta 代替のみ (#37)
+- #33/#55 の本番有効化は外部設定 (OAuth app / SaaS 登録) の承認待ち
+
 ## [0.5.0] - 2026-12-12
 
 全面更新 (#128)。現行のコミュニティ・活動・プロダクト・開発基盤の実態を正本 (route inventory とコンテンツ出典台帳 `docs/spec/site-refresh-0-5-0.md`) と整合させたリリース。

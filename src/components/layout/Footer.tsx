@@ -4,8 +4,9 @@ import { css, cx } from "@/styled-system/css";
 import { cluster, container, grid, stack } from "@/styles/recipes";
 import { DiscordJoinButton } from "@/components/DiscordJoinButton";
 import { ADMINISTRATOR, CONTRIBUTION_LINKS } from "@/content/community";
-import { SITE_LINKS } from "@/content/nav";
+import { SITE_LINKS, navLabel } from "@/content/nav";
 import { DISCORD_INVITE } from "@/lib/env";
+import { getChromeCopy, type Locale } from "@/lib/i18n";
 
 const headingStyle = css({
   fontSize: "xs",
@@ -23,7 +24,8 @@ const linkStyle = css({
   _hover: { color: "fg.DEFAULT", textDecoration: "underline" },
 });
 
-export function Footer() {
+export function Footer({ locale = "ja" }: { locale?: Locale }) {
+  const copy = getChromeCopy(locale);
   return (
     <footer
       className={css({
@@ -77,7 +79,7 @@ export function Footer() {
                     fontFamily: "mono",
                   })}
                 >
-                  Discord community · 井戸端色の実験場
+                  {copy.footer.brandSub}
                 </span>
               </div>
             </div>
@@ -89,10 +91,47 @@ export function Footer() {
                 lineHeight: "relaxed",
               })}
             >
-              つくる途中を持ち寄り、制作や開発を前へ進めるDiscordサーバー。
+              {copy.footer.tagline}
             </p>
+
+            {/* Philosophy — the three principles the server runs on,
+                rendered on every page (Issue #62). Wording follows the
+                /about page's Principle section
+                (`ABOUT_SECTIONS` in src/content/community.ts) and the
+                participation model described on /welcome: 実利 first,
+                information shared by the members themselves, and
+                joining / leaving is always the member's own call. */}
+            <div className={cx(stack({ gap: 2 }))}>
+              <h3 className={headingStyle}>{copy.footer.philosophyHeading}</h3>
+              <dl className={cx(stack({ gap: 2 }), css({ margin: 0 }))}>
+                {copy.footer.philosophy.map((item) => (
+                  <div key={item.term}>
+                    <dt
+                      className={css({
+                        fontSize: "sm",
+                        fontWeight: "semibold",
+                        color: "fg.DEFAULT",
+                      })}
+                    >
+                      {item.term}
+                    </dt>
+                    <dd
+                      className={css({
+                        margin: 0,
+                        fontSize: "sm",
+                        color: "fg.muted",
+                        lineHeight: "relaxed",
+                      })}
+                    >
+                      {item.description}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
             {DISCORD_INVITE ? (
-              <DiscordJoinButton href={DISCORD_INVITE} label="Discordに参加" size="sm" />
+              <DiscordJoinButton href={DISCORD_INVITE} label={copy.discordCtaFooter} size="sm" />
             ) : null}
           </div>
 
@@ -109,7 +148,7 @@ export function Footer() {
               gap: "6",
             })}
           >
-            <nav aria-label="サイト案内" className={cx(stack({ gap: 4 }))}>
+            <nav aria-label={copy.footer.siteNavLabel} className={cx(stack({ gap: 4 }))}>
               <h3 className={headingStyle}>Explore</h3>
               <ul
                 className={cx(stack({ gap: 3 }), css({ listStyle: "none", margin: 0, padding: 0 }))}
@@ -117,14 +156,14 @@ export function Footer() {
                 {SITE_LINKS.map((link) => (
                   <li key={link.href}>
                     <Link href={link.href} className={linkStyle}>
-                      {link.label}
+                      {navLabel(link, locale)}
                     </Link>
                   </li>
                 ))}
               </ul>
             </nav>
 
-            <nav aria-label="サイトへの参加" className={cx(stack({ gap: 4 }))}>
+            <nav aria-label={copy.footer.contributeNavLabel} className={cx(stack({ gap: 4 }))}>
               <h3 className={headingStyle}>Contribute</h3>
               <ul
                 className={cx(stack({ gap: 3 }), css({ listStyle: "none", margin: 0, padding: 0 }))}
@@ -137,7 +176,7 @@ export function Footer() {
                       rel="noopener noreferrer"
                       className={linkStyle}
                     >
-                      {link.label} ↗
+                      {locale === "en" ? (link.labelEn ?? link.label) : link.label} ↗
                     </a>
                   </li>
                 ))}
@@ -149,7 +188,7 @@ export function Footer() {
               <div className={cx(cluster({ gap: 3 }))}>
                 <Image
                   src={ADMINISTRATOR.profileImageUrl}
-                  alt={`${ADMINISTRATOR.name}のプロフィール写真`}
+                  alt={copy.footer.adminPhotoAlt(ADMINISTRATOR.name)}
                   width={40}
                   height={40}
                   className={css({ width: "10", height: "10", borderRadius: "full" })}

@@ -1,0 +1,107 @@
+# Discord 告知配信 (issue #54, spec site-expansion-0-6-0 §C)。
+#
+# GitHub Release が publish されたとき、および手動実行時に、Release の
+# 概要を Discord Webhook へ送信する。
+#
+# 注意 (issue #54): Release が built-in GITHUB_TOKEN で作成された場合
+# (publish-release.yml 経由)、GitHub は recursive workflow trigger を
+# ブロックするため本 workflow は起動しない。その経路の告知は
+# publish-release.yml 内の "Announce release to Discord" step が直接
+# 行う。本 workflow は人手で Release を作成した場合と、過去 Release の
+# 再告知 (workflow_dispatch) を担う。
+#
+# 安全境界:
+# - Webhook URL は secrets.DISCORD_WEBHOOK_URL からのみ読む。実 URL は
+#   このファイル・リポジトリのどこにも commit しない
+# - secret が未設定の場合は workflow を失敗させず notice を出して
+#   skip する (Pages deploy 等の既存経路に影響しない)
+# - workflow_dispatch 時は最新の GitHub Release を対象にする (retry /
+#   再告知用)。payload に個人データは含まない (Release の tag / name /
+#   URL / CHANGELOG 要約のみ)
+# - Webhook への送信 logic は scripts/notify-discord-release.ts に集約し、
+#   publish-release.yml と共通化している
+#
+# 送信先 (Discord Webhook) の登録は運営者の承認事項であり、
+# 「Repository Settings → Secrets and variables → Actions」に
+# DISCORD_WEBHOOK_URL を登録する作業は samuido が行う。
+
+name: discord-announce
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: discord-announce
+  cancel-in-progress: false
+
+jobs:
+  announce:
+    name: Announce release to Discord
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Skip when the webhook secret is absent
+        id: webhook
+        env:
+          WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$WEBHOOK_URL" ]]; then
+            echo "::notice::DISCORD_WEBHOOK_URL が未設定のため Discord への告知を skip しました。Repository Settings → Secrets and variables → Actions に登録すると有効になります。"
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Resolve target release
+        if: steps.webhook.outputs.configured == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ "${{ github.event_name }}" == "release" ]]; then
+            TAG="${{ github.event.release.tag_name }}"
+          else
+            # 手動実行: 最新の published release を対象にする (再告知用)。
+            TAG="$(gh release list --repo "$GITHUB_REPOSITORY" \
+              --limit 1 --json tagName --jq '.[0].tagName')"
+            if [[ -z "$TAG" ]]; then
+              echo "::notice::published な GitHub Release が存在しないため告知を skip しました。"
+              exit 0
+            fi
+          fi
+          echo "tag=$TAG" >> "$GITHUB_ENV"
+
+      - name: Setup Bun
+        if: steps.webhook.outputs.configured == 'true'
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - name: Send release announcement
+        if: steps.webhook.outputs.configured == 'true' && env.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_RELEASE_TAG: ${{ env.tag }}
+          DISCORD_RELEASE_NAME: ${{ github.event.release.name }}
+          DISCORD_RELEASE_URL: ${{ github.event.release.html_url }}
+          DISCORD_RELEASE_NOTES: ${{ github.event.release.body }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          # workflow_dispatch 時は github.event.release が空のため、
+          # 対象 release の body を gh で取得する。
+          # fence 剥がし / 1000 字への要約は script 側で行う。
+          if [[ -z "${DISCORD_RELEASE_NOTES:-}" ]]; then
+            export DISCORD_RELEASE_NOTES="$(gh release view "$DISCORD_RELEASE_TAG" \
+              --repo "$GITHUB_REPOSITORY" --json body --jq '.body')"
+          fi
+
+          bun scripts/notify-discord-release.ts

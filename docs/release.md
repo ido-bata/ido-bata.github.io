@@ -177,6 +177,7 @@ merge 実行権限は user が保持。Agent は ready-to-merge 状態で停止�
 ## 関連ドキュメント
 
 - [`docs/architecture.md`](./architecture.md) — 配信パイプライン / ビルド成果物
+- [`docs/ci-workflows.md`](./ci-workflows.md) — 測定 / 通知系 CI workflow と運用手順
 - [`docs/development.md`](./development.md) — ローカル開発・テスト
 - [`docs/security.md`](./security.md) — advisory 対応
 - [`docs/agent-collaboration.md`](./agent-collaboration.md) — fresh agent / recovery / parent-child / side-effect

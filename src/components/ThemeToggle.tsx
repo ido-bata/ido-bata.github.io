@@ -44,6 +44,7 @@ import type { ResolvedTheme, ThemePreference } from "@/lib/theme.types";
 import { Button } from "@/components/ui/button";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { css } from "@/styled-system/css";
+import { getChromeCopy, type Locale } from "@/lib/i18n";
 
 interface ThemeSnapshot {
   preference: ThemePreference;
@@ -130,7 +131,7 @@ function Glyph({ theme }: { theme: ThemePreference }) {
   return <MaterialIcon name="settings_brightness" size={18} />;
 }
 
-export function ThemeToggle() {
+export function ThemeToggle({ locale = "ja" }: { locale?: Locale }) {
   // useSyncExternalStore handles SSR (returns SERVER_SNAPSHOT) and
   // re-renders when the OS theme or localStorage value changes.
   const { preference, resolved } = useSyncExternalStore(
@@ -147,8 +148,14 @@ export function ThemeToggle() {
     window.dispatchEvent(new StorageEvent("storage", { key: THEME_STORAGE_KEY }));
   }, [preference]);
 
-  const label = `テーマ: ${PREFERENCE_LABEL[preference]} (${PREFERENCE_LABEL[resolved]})`;
-  const nextLabel = PREFERENCE_LABEL[nextPreference(preference)];
+  // Chrome copy is locale-aware (Issue #23); PREFERENCE_LABEL keeps the
+  // canonical Japanese labels for the ja locale.
+  const themeLabels = locale === "ja" ? PREFERENCE_LABEL : getChromeCopy(locale).themeLabels;
+  const label = getChromeCopy(locale).themeAriaTemplate(
+    themeLabels[preference],
+    themeLabels[resolved],
+  );
+  const nextLabel = themeLabels[nextPreference(preference)];
 
   return (
     <Button
@@ -157,7 +164,7 @@ export function ThemeToggle() {
       size="md"
       onClick={onClick}
       aria-label={label}
-      title={`テーマを切り替える (次: ${nextLabel})`}
+      title={getChromeCopy(locale).themeTitleTemplate(nextLabel)}
       data-theme-preference={preference}
       data-theme-resolved={resolved}
       data-theme-attr={THEME_ATTRIBUTE}
@@ -171,7 +178,7 @@ export function ThemeToggle() {
       })}
     >
       <Glyph theme={preference} />
-      <span aria-hidden="true">{PREFERENCE_LABEL[preference]}</span>
+      <span aria-hidden="true">{themeLabels[preference]}</span>
     </Button>
   );
 }

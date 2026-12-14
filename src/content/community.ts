@@ -13,6 +13,8 @@ export const ADMINISTRATOR = {
 export type ContributionLink = {
   kind: "repository" | "issues" | "guide";
   label: string;
+  /** English label for the localized chrome (Issue #23). */
+  labelEn?: string;
   description: string;
   href: string;
 };
@@ -21,6 +23,7 @@ export const CONTRIBUTION_LINKS: readonly ContributionLink[] = [
   {
     kind: "repository",
     label: "GitHubリポジトリ",
+    labelEn: "GitHub repository",
     description: "サイトのソースコードと変更履歴を見る",
     href: "https://github.com/ido-bata/ido-bata.github.io",
   },
@@ -33,6 +36,7 @@ export const CONTRIBUTION_LINKS: readonly ContributionLink[] = [
   {
     kind: "guide",
     label: "コントリビューションガイド",
+    labelEn: "Contribution guide",
     description: "変更を提案する前に手順を確認する",
     href: "https://github.com/ido-bata/ido-bata.github.io/blob/main/CONTRIBUTING.md",
   },

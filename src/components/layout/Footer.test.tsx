@@ -12,4 +12,13 @@ describe("Footer", () => {
     expect(screen.getByRole("link", { name: /GitHubリポジトリ/ })).toBeTruthy();
     expect(screen.getByRole("link", { name: /@361do_sleep/ })).toBeTruthy();
   });
+
+  it("carries the three philosophy principles on every page (Issue #62)", () => {
+    render(<Footer />);
+
+    expect(screen.getAllByText("理念").length).toBeGreaterThan(0);
+    for (const term of ["実利", "情報共有主体", "自由参加・自由脱退"]) {
+      expect(screen.getAllByText(term).length).toBeGreaterThan(0);
+    }
+  });
 });

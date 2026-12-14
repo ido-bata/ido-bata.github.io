@@ -18,20 +18,39 @@ cd ido-bata.github.io
 bun install
 ```
 
+公開環境変数（`NEXT_PUBLIC_*`）の契約は `.env.example` のコメントを参照。
+お問い合わせフォームの送信先設定は [`docs/contact-form.md`](./contact-form.md)。
+
 ## よく使うコマンド
 
-| コマンド                   | 用途                                         |
-| -------------------------- | -------------------------------------------- |
-| `bun run dev`              | ローカル開発 (http://localhost:3000)         |
-| `bun run build`            | 本番ビルド (`./out` に静的書き出し)          |
-| `bun run lint`             | ESLint                                       |
-| `bun run typecheck`        | TypeScript 型チェック                        |
-| `bun run format`           | Prettier で一括整形                          |
-| `bun run format:check`     | CI 用: 整形済みかを検査                      |
-| `bun run test`             | テスト実行（`test:unit` + `test:e2e`）       |
-| `bun run test:unit`        | Vitest（happy-dom, React Testing Library）   |
-| `bun run test:e2e`         | Playwright（Chromium, `tests/e2e/**`）       |
-| `bun run test:e2e:install` | Playwright ブラウザ初期化（Chromium + 依存） |
+| コマンド                   | 用途                                            |
+| -------------------------- | ----------------------------------------------- |
+| `bun run dev`              | ローカル開発 (http://localhost:3000)            |
+| `bun run build`            | 本番ビルド (`./out` に静的書き出し)             |
+| `bun run lint`             | ESLint                                          |
+| `bun run typecheck`        | TypeScript 型チェック                           |
+| `bun run format`           | Prettier で一括整形                             |
+| `bun run format:check`     | CI 用: 整形済みかを検査                         |
+| `bun run test`             | テスト実行（`test:unit` + `test:e2e`）          |
+| `bun run test:unit`        | Vitest（happy-dom, React Testing Library）      |
+| `bun run test:e2e`         | Playwright（Chromium, `tests/e2e/**`）          |
+| `bun run test:e2e:install` | Playwright ブラウザ初期化（Chromium + 依存）    |
+| `bun run catalog`          | コンポーネントカタログを `.catalog-out/` に生成 |
+
+## コンポーネントカタログ (Issue #41)
+
+`bun run catalog` で、Breadcrumb / EventCard / DiscordJoinButton / ThemeToggle /
+BlogPager / NotFoundContent / Analytics をサーバーサイド (`react-dom/server`)
+で静的 HTML として `.catalog-out/`（gitignore 済み）に書き出す。各エントリは
+コンポーネント名と `src/content` モジュール・既存 fixture からの実サンプル
+データ付きで表示され、Analytics は未設定時に何もレンダリングしないこと
+(ADR-0006) を検証する。実装の詳細は `src/catalog/README.md` を参照。
+
+Storybook / Histoire は採用していない。静的エクスポートサイトに対する新規
+ツールチェーン（依存・ビルドランタイム・メンテナンスコスト）の導入コストが
+メリットを上回るとの判断による（2026-12-13 監査で #41 は v0.6.0 scope 外と
+記録済み）。コンポーネントの動作保証は既存の unit / e2e テストが担い、
+カタログは開発時の参照用に最小実装として留めている。
 
 ## 開発フロー
 
@@ -68,6 +87,8 @@ bun install
 
 - `.github/workflows/ci.yml` の `quality` ジョブに `bun run test:unit` を追加する
 - Playwright の CI 実行はバンドルサイズ・実行時間の都合で optional。別 Issue で判断する
+- 測定系 (`bundle-analysis` / `lighthouse`)・通知系 (`publish-release` の Discord 通知)・
+  `discord-stats-pr` の dry-run 運用は [`docs/ci-workflows.md`](./ci-workflows.md) を参照
 
 ### テストを追加するときの注意
 
@@ -103,6 +124,16 @@ bun run dev   # 数秒起動して停止
 - Prettier が整形の single source of truth
 - ESLint は静的解析と import 規則
 - `bun run format` を commit 前に一度通す
+
+## 画像の最適化 (Issue #58)
+
+`public/` 配下のラスタ画像は `bun scripts/optimize-images.ts` で最適化する
+(JPEG は mozjpeg q85、PNG / WebP は可逆。SHA-256 状態ファイルにより冪等)。
+
+`bun run build` の prebuild は `--check` モードで走り、未最適化の画像が
+あると build を失敗させる。画像を追加・更新したら commit 前に optimizer を
+実行し、`public/` の画像と `scripts/optimize-images.state.json` をセットで
+コミットすること。
 
 ## 新規依存の追加
 

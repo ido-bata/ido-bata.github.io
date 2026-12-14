@@ -114,10 +114,13 @@ export default defineConfig({
           // Material Icons font — referenced by `.material-icons` /
           // `.material-icons-outlined` utility classes so any span
           // can render an icon glyph by its ligature name. The font
-          // is loaded from the Google Fonts CDN (see layout.tsx) so
-          // we point at the literal family name rather than a CSS
-          // variable.
-          icon: { value: "'Material Icons'" },
+          // is self-hosted via `next/font/local` (see
+          // `src/components/layout/HtmlShell.tsx`) and registered as
+          // a CSS variable on `<html>`, the same pattern as the
+          // sans / display faces.
+          icon: {
+            value: "var(--font-material-icons), 'Material Icons', sans-serif",
+          },
           mono: { value: "var(--font-geist-mono), ui-monospace, monospace" },
         },
         fontSizes: {
@@ -368,9 +371,9 @@ export default defineConfig({
     "h1:last-child, h2:last-child, h3:last-child, h4:last-child, h5:last-child, h6:last-child": {
       marginBlockEnd: "0",
     },
-    // Material Icons ligature class. The font is loaded via
-    // `next/font/google` (Material_Icons) and registered as a CSS
-    // variable in `src/app/layout.tsx`. Components render icons by
+    // Material Icons ligature class. The font is self-hosted via
+    // `next/font/local` and registered as a CSS variable in
+    // `src/components/layout/HtmlShell.tsx`. Components render icons by
     //    <span className={iconClass}>icon_name</span>
     // and the font's ligatures substitute the glyph automatically.
     ".material-icons, .material-icons-outlined, .material-icons-round, .material-icons-sharp": {
@@ -393,6 +396,22 @@ export default defineConfig({
       color: "inherit",
       textDecoration: "none",
     },
+    // Keyboard focus ring for every interactive element (Issue #34).
+    // The site previously declared `_focusVisible` ad hoc on some links;
+    // this global is the baseline so nothing focusable (links, buttons,
+    // toggles, accordions, form controls) can ship without a visible
+    // focus indicator. Components may override with their own
+    // `_focusVisible` — atomic classes outrank this element selector.
+    // `:not([tabindex='-1'])` keeps programmatic focus targets (the
+    // skip-link's `<main id="main" tabIndex={-1}>`) from showing a ring
+    // when they receive focus after a skip-link jump.
+    "a:focus-visible, button:focus-visible, summary:focus-visible, [role='button']:focus-visible, [role='tab']:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:not([tabindex='-1']):focus-visible":
+      {
+        outline: "2px solid",
+        outlineColor: "accent.DEFAULT",
+        outlineOffset: "2px",
+        borderRadius: "sm",
+      },
     "*, *::before, *::after": {
       boxSizing: "border-box",
     },

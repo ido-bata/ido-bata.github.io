@@ -1,0 +1,54 @@
+name: メンバー掲載の申請 (opt-in)
+description: コミュニティサイトの /members ページへの自身の掲載を申請する
+labels: ["area: ui / page", "type: docs"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        `/members` ページへの掲載は **本人の同意 (opt-in) がある場合のみ** です
+        (src/content/members.ts の OPT-IN POLICY 参照)。
+        このフォームは **ご本人だけ** が使用してください。他人の掲載は申請できません。
+
+        運営 (samuido) が内容を確認の上、`src/content/members.ts` へ追加します。
+        掲載後に削除・修正を希望する場合は、この Issue 上でその旨を伝えるか、
+        新規 Issue を作成してください。
+
+  - type: input
+    id: display-name
+    attributes:
+      label: 掲載するお名前
+      description: 公開を希望する表示名。そのまま掲載されます。
+    validations:
+      required: true
+
+  - type: input
+    id: role
+    attributes:
+      label: 役割・活動内容
+      description: コミュニティ内での役割・活動 (日本語、1行)。
+    validations:
+      required: true
+
+  - type: textarea
+    id: bio
+    attributes:
+      label: 自己紹介
+      description: 日本語で 1〜2 文。
+    validations:
+      required: true
+
+  - type: textarea
+    id: links
+    attributes:
+      label: 掲載を希望するリンク (任意)
+      description: "1行につき `ラベル: URL` 形式。公開を希望するものだけ記載してください。例: `GitHub: https://github.com/...`"
+
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 同意確認
+      options:
+        - label: 掲載される内容が自分自身に関するものであり、サイトへの公開に同意します
+          required: true
+        - label: 掲載内容の削除・修正をいつでも依頼できることを理解しています
+          required: true

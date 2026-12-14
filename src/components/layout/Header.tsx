@@ -3,7 +3,9 @@ import Image from "next/image";
 import { DISCORD_INVITE } from "@/lib/env";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { DiscordJoinButton } from "@/components/DiscordJoinButton";
-import { PRIMARY_NAV_LINKS } from "@/content/nav";
+import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
+import { PRIMARY_NAV_LINKS, navLabel } from "@/content/nav";
+import { getChromeCopy, type Locale } from "@/lib/i18n";
 import { css, cx } from "@/styled-system/css";
 import { cluster, container } from "@/styles/recipes";
 
@@ -61,7 +63,8 @@ import { cluster, container } from "@/styles/recipes";
  *
  * See Issue #22 (theme), Issue #90 (Ark UI / Discord icon).
  */
-export function Header() {
+export function Header({ locale = "ja" }: { locale?: Locale }) {
+  const copy = getChromeCopy(locale);
   return (
     <header
       className={css({
@@ -87,7 +90,7 @@ export function Header() {
       >
         <Link
           href="/"
-          aria-label="ido-bata トップへ戻る"
+          aria-label={copy.homeLinkLabel}
           className={css({
             display: "inline-flex",
             alignItems: "center",
@@ -116,7 +119,7 @@ export function Header() {
         </Link>
 
         <nav
-          aria-label="主なページ"
+          aria-label={copy.primaryNavLabel}
           className={css({
             display: { base: "none", md: "flex" },
             alignItems: "center",
@@ -141,15 +144,16 @@ export function Header() {
                 },
               })}
             >
-              {link.label}
+              {navLabel(link, locale)}
             </Link>
           ))}
         </nav>
 
         <div className={cx(cluster({ justify: "end" }))}>
-          <ThemeToggle />
+          <ThemeToggle locale={locale} />
+          <LanguageSwitcher locale={locale} />
           {DISCORD_INVITE ? (
-            <DiscordJoinButton href={DISCORD_INVITE} label="Discord に参加" size="sm" />
+            <DiscordJoinButton href={DISCORD_INVITE} label={copy.discordCta} size="sm" />
           ) : null}
         </div>
       </div>

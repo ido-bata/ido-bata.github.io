@@ -1,0 +1,29 @@
+{
+  // Issue #56: dev container for this repository.
+  // Stack (docs/architecture.md): Next.js 16 (App Router) + Bun + PandaCSS.
+  // The image ships Node (for Next.js tooling that assumes Node) and Bun is
+  // installed on top, matching the `packageManager: "bun@1.4.2"` pin.
+  "name": "ido-bata website",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:22",
+  "features": {
+    "ghcr.io/antsmartian/feature-bun:1": {}
+  },
+  "postCreateCommand": "bun install",
+  "customizations": {
+    "vscode": {
+      "extensions": ["dbaeumer.vscode-eslint", "esbenp.prettier-vscode"],
+      "settings": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnSave": true
+      }
+    }
+  },
+  // `next dev` (Turbopack) の既定ポート。ホストへ転送してブラウザで確認できるようにする。
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "next dev",
+      "onAutoForward": "notify"
+    }
+  }
+}

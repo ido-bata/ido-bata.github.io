@@ -1,14 +1,18 @@
 {
   "name": "ido-bata-website",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "packageManager": "bun@1.4.2",
   "scripts": {
     "prepare": "panda codegen",
     "dev": "next dev",
     "build": "next build",
-    "postbuild": "bun scripts/ensure-404.ts",
+    "prebuild": "bun scripts/optimize-images.ts --check",
+    "analyze": "ANALYZE=true next build --webpack",
+    "postbuild": "bun scripts/ensure-404.ts && bun run search:index && bun run qa:index",
+    "search:index": "bun scripts/pagefind-index.ts",
     "icons:generate": "bun scripts/gen-icons.ts",
+    "catalog": "bun scripts/catalog.ts",
     "stats:fetch": "bun scripts/fetch-discord-stats.ts",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
@@ -22,15 +26,20 @@
     "gate:worker": "bash scripts/quality-gate.sh worker",
     "gate:integration": "bash scripts/quality-gate.sh integration",
     "gate:e2e": "bash scripts/quality-gate.sh e2e",
-    "gate:release": "bash scripts/quality-gate.sh release"
+    "gate:release": "bash scripts/quality-gate.sh release",
+    "qa:index": "bun scripts/qa-index.ts"
   },
   "dependencies": {
     "@ark-ui/react": "^5.39.1",
+    "gray-matter": "^4.0.3",
     "next": "16.3.5",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "remark": "^15.0.1",
+    "remark-html": "^16.0.1"
   },
   "devDependencies": {
+    "@next/bundle-analyzer": "^16.5.1",
     "@pandacss/dev": "^1.12.1",
     "@playwright/test": "^1.49.1",
     "@resvg/resvg-js": "^2.6.2",
@@ -42,6 +51,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.3.5",
     "happy-dom": "^15.11.7",
+    "pagefind": "^1.6.0",
     "prettier": "^3.3.3",
     "sharp": "^0.35.4",
     "typescript": "^6",
