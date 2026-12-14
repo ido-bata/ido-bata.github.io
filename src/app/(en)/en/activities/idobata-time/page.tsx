@@ -20,34 +20,21 @@ export const metadata: Metadata = {
 };
 
 /**
- * English twin of the Japanese `/activities/idobata-time` page (Issue #23).
+ * English twin of the Japanese `/activities/idobata-time` page (Issue #23,
+ * redesign spec §3 / issue #173).
  *
  * Layout mirrors `src/app/(site)/activities/idobata-time/page.tsx`: the
- * session schedule (phases, times) is shared canonical data and only the
- * surrounding copy is translated (`src/content/i18n/activities.en.ts`).
- * The activity name is a proper noun on the server and stays verbatim —
- * the en FAQ already refers to it the same way. The bot link points at
- * the en twin of the bot's project page.
+ * session schedule (phases, times) sits at the top and the surrounding copy
+ * stays short. The activity name is a proper noun on the server and stays
+ * verbatim; the bot link points at the en twin of the bot's project page.
  */
 export default function IdobataTimePageEn() {
   return (
     <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
       <Breadcrumb items={[{ href: "/en/", label: "Home" }, { label: IDOBATA_TIME_NAME_EN }]} />
-
       <section aria-labelledby="activity-heading" className={cx(section({ variant: "flow" }))}>
         <div className={cx(grid({ cols: 12, gap: 6 }))}>
           <div className={cx(stack({ gap: 4 }), css({ gridColumn: { base: "1", md: "span 7" } }))}>
-            <p
-              className={css({
-                fontSize: "xs",
-                fontWeight: "medium",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "fg.muted",
-              })}
-            >
-              Daily work session
-            </p>
             <h1
               id="activity-heading"
               className={css({
@@ -69,12 +56,10 @@ export default function IdobataTimePageEn() {
             >
               {IDOBATA_TIME_SUMMARY_EN}
             </p>
-            <Button asChild variant="outline" size="lg">
-              <Link href="/en/projects/server-bot">See how the bot runs it</Link>
-            </Button>
           </div>
+          {/* The schedule itself — kept at the top of the page (spec §3). */}
           <aside
-            aria-label="Participation details"
+            aria-label="Schedule"
             className={cx(
               stack({ gap: 4 }),
               css({
@@ -96,13 +81,9 @@ export default function IdobataTimePageEn() {
                 {IDOBATA_TIME.channel}
               </p>
             </div>
-            <p className={css({ fontSize: "sm", lineHeight: "relaxed", color: "fg.muted" })}>
-              {IDOBATA_TIME_PARTICIPATION_EN}
-            </p>
           </aside>
         </div>
       </section>
-
       <section
         aria-labelledby="schedule-heading"
         className={cx(section({ variant: "flow" }), stack({ gap: 5 }))}
@@ -146,6 +127,19 @@ export default function IdobataTimePageEn() {
             </li>
           ))}
         </ol>
+        <p
+          className={css({
+            fontSize: "sm",
+            lineHeight: "relaxed",
+            color: "fg.muted",
+            maxW: "52ch",
+          })}
+        >
+          {IDOBATA_TIME_PARTICIPATION_EN}
+        </p>
+        <Button asChild variant="outline" size="lg">
+          <Link href="/en/projects/server-bot">See how the bot runs it</Link>
+        </Button>
       </section>
     </main>
   );

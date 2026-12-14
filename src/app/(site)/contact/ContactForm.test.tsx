@@ -14,14 +14,11 @@
  *      announcement through the aria-live region.
  *   5. Fetch failure: network errors and non-2xx responses both show
  *      the failure announcement and never leave the button stuck.
- *   6. No-endpoint mode: the fallback renders the always-working
- *      channels (Discord / GitHub Issues) and ships no form at all.
  */
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { ContactForm } from "./ContactForm";
-import { ContactFormFallback } from "./ContactFormFallback";
 import { CONTACT_FORM, CONTACT_FORM_FIELDS, CONTACT_FORM_HONEYPOT_NAME } from "@/content/contact";
 
 const ENDPOINT = "https://formspree.io/f/test-form-id";
@@ -217,35 +214,5 @@ describe("ContactForm — submission", () => {
     // interpreted as HTML nor copied into the announcement.
     expect(screen.getByRole("status").querySelector("img")).toBeNull();
     expect(screen.getByRole("status").textContent).not.toContain("onerror");
-  });
-});
-
-describe("ContactFormFallback (no-endpoint mode)", () => {
-  afterEach(() => {
-    cleanup();
-    vi.unstubAllGlobals();
-  });
-
-  it("renders the always-working channels and no form", () => {
-    const fetchMock = vi.fn();
-    vi.stubGlobal("fetch", fetchMock);
-    const { container } = render(<ContactFormFallback discordHref="https://discord.gg/example" />);
-
-    expect(container.querySelector("form")).toBeNull();
-    expect(screen.getByRole("status").textContent).toContain(CONTACT_FORM.fallback.note);
-    const discordLink = screen.getByRole("link", { name: "Discord サーバに参加" });
-    expect(discordLink.getAttribute("href")).toBe("https://discord.gg/example");
-    const issuesLink = screen.getByRole("link", { name: "Issues を開く" });
-    expect(issuesLink.getAttribute("href")).toBe(
-      "https://github.com/ido-bata/ido-bata.github.io/issues",
-    );
-    expect(fetchMock).not.toHaveBeenCalled();
-  });
-
-  it("keeps an honest placeholder when the Discord invite env var is also unset", () => {
-    render(<ContactFormFallback discordHref={undefined} />);
-
-    expect(screen.getByText("招待リンクは準備中です。")).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Issues を開く" })).toBeTruthy();
   });
 });

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { css, cx } from "@/styled-system/css";
-import { container, grid, section, stack } from "@/styles/recipes";
+import { container, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { DiscordJoinButton } from "@/components/DiscordJoinButton";
@@ -44,86 +44,45 @@ export default function FaqPage() {
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: "FAQ" }]} />
 
       <section aria-labelledby="faq-heading" className={cx(section({ variant: "flow" }))}>
-        <div className={cx(grid({ cols: 12, gap: 6 }))}>
-          <div className={cx(stack({ gap: 4 }), css({ gridColumn: { base: "1", md: "span 7" } }))}>
-            <p
-              className={css({
-                fontSize: "xs",
-                fontWeight: "medium",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "fg.muted",
-              })}
-            >
-              FAQ
-            </p>
-            <h1
-              id="faq-heading"
-              className={css({
-                fontSize: { base: "3xl", md: "4xl" },
-                fontWeight: "bold",
-                lineHeight: "tight",
-                letterSpacing: "-0.02em",
-                color: "fg.DEFAULT",
-              })}
-            >
-              よくある質問
-            </h1>
-            <p
-              className={css({
-                fontSize: "md",
-                color: "fg.muted",
-                lineHeight: "relaxed",
-                maxW: "48ch",
-              })}
-            >
-              コミュニティの運営方針・サーバルール・参加方法など、運営や参加者から頻出する質問と回答を順次掲載しています。
-              新しい Q&A はサーバ運営の中で合意が取れたものを追加していきます。
-            </p>
-          </div>
-
-          <aside
-            aria-label="ページ情報"
-            className={cx(
-              stack({ gap: 3 }),
-              css({
-                gridColumn: { base: "1", md: "span 5" },
-                bg: "bg.subtle",
-                borderRadius: "lg",
-                padding: { base: "5", md: "6" },
-                border: "1px solid",
-                borderColor: "border.subtle",
-                alignSelf: "stretch",
-              }),
-            )}
+        <div
+          className={cx(
+            stack({ gap: 4 }),
+            css({ gridColumn: { base: "1", md: "span 7" }, maxW: "64ch" }),
+          )}
+        >
+          <p
+            className={css({
+              fontSize: "xs",
+              fontWeight: "medium",
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              color: "fg.muted",
+            })}
           >
-            <p
-              className={css({
-                fontSize: "xs",
-                fontWeight: "medium",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "fg.subtle",
-              })}
-            >
-              ページ情報
-            </p>
-            <dl
-              className={css({
-                display: "grid",
-                gridTemplateColumns: "auto 1fr",
-                columnGap: "4",
-                rowGap: "3",
-                margin: 0,
-                fontSize: "sm",
-              })}
-            >
-              <dt className={css({ color: "fg.muted" })}>件数</dt>
-              <dd className={css({ color: "fg.DEFAULT", margin: 0 })}>{FAQ_ITEMS.length}</dd>
-              <dt className={css({ color: "fg.muted" })}>並び順</dt>
-              <dd className={css({ color: "fg.DEFAULT", margin: 0 })}>参加前の疑問から</dd>
-            </dl>
-          </aside>
+            FAQ
+          </p>
+          <h1
+            id="faq-heading"
+            className={css({
+              fontSize: { base: "3xl", md: "4xl" },
+              fontWeight: "bold",
+              lineHeight: "tight",
+              letterSpacing: "-0.02em",
+              color: "fg.DEFAULT",
+            })}
+          >
+            よくある質問
+          </h1>
+          <p
+            className={css({
+              fontSize: "md",
+              color: "fg.muted",
+              lineHeight: "relaxed",
+              maxW: "48ch",
+            })}
+          >
+            コミュニティの運営方針・サーバルール・参加方法など、頻出する質問と回答を掲載しています。
+          </p>
         </div>
       </section>
 

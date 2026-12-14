@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { css, cx } from "@/styled-system/css";
-import { cluster, container, grid, section, stack } from "@/styles/recipes";
+import { container, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { DiscordJoinButton } from "@/components/DiscordJoinButton";
 import { DISCORD_INVITE } from "@/lib/env";
@@ -28,7 +28,8 @@ function toEnHref(jaHref: string): string {
 }
 
 /**
- * English twin of the Japanese `/welcome` page (Issue #23).
+ * English twin of the Japanese `/welcome` page (Issue #23, redesign spec
+ * §3 / issue #173).
  *
  * Layout mirrors `src/app/(site)/welcome/page.tsx`; the copy comes from
  * the `welcome.en.ts` translations of the canonical content in
@@ -42,102 +43,104 @@ export default function WelcomePageEn() {
       <Breadcrumb items={[{ href: "/en/", label: "Home" }, { label: "Getting started" }]} />
 
       <section aria-labelledby="welcome-heading" className={cx(section({ variant: "flow" }))}>
-        <div className={cx(grid({ cols: 12, gap: 6 }))}>
-          <div className={cx(stack({ gap: 5 }), css({ gridColumn: { base: "1", md: "span 7" } }))}>
-            <p
-              className={css({
-                fontSize: "xs",
-                fontWeight: "medium",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "fg.muted",
-              })}
-            >
-              Welcome
-            </p>
-            <h1
-              id="welcome-heading"
-              className={css({
-                fontSize: { base: "3xl", md: "4xl" },
-                fontWeight: "bold",
-                lineHeight: "tight",
-                letterSpacing: "-0.02em",
-                color: "fg.DEFAULT",
-              })}
-            >
-              Joining ido-bata
-            </h1>
-            <div className={cx(stack({ gap: 4 }), css({ maxW: "52ch" }))}>
-              <p className={ledeParagraph}>
-                ido-bata is a Discord server where creators and engineers move their making and
-                development forward. It is used for speciality discussions, sharing works in
-                progress, and keeping a record of ongoing work.
-              </p>
-              <p className={ledeParagraph}>
-                After joining, pick the roles for your interests and tools, and start from the
-                channels you need.
-              </p>
-            </div>
-            {DISCORD_INVITE ? (
-              <div className={cx(cluster({ gap: 3 }))}>
-                <DiscordJoinButton href={DISCORD_INVITE} size="lg" />
-              </div>
-            ) : null}
+        <p
+          className={css({
+            fontSize: "xs",
+            fontWeight: "medium",
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
+            color: "fg.muted",
+          })}
+        >
+          Welcome
+        </p>
+        <h1
+          id="welcome-heading"
+          className={css({
+            fontSize: { base: "3xl", md: "4xl" },
+            fontWeight: "bold",
+            lineHeight: "tight",
+            letterSpacing: "-0.02em",
+            color: "fg.DEFAULT",
+          })}
+        >
+          Joining ido-bata
+        </h1>
+        <p className={cx(ledeParagraph, css({ maxW: "52ch" }))}>
+          ido-bata is a Discord server where creators and engineers move their making and
+          development forward.
+        </p>
+        {DISCORD_INVITE ? (
+          <div className={css({ display: "flex", gap: "3", flexWrap: "wrap" })}>
+            <DiscordJoinButton href={DISCORD_INVITE} size="lg" />
           </div>
+        ) : null}
+      </section>
 
-          <aside
-            aria-labelledby="getting-started-heading"
-            className={cx(
-              stack({ gap: 4 }),
-              css({
-                gridColumn: { base: "1", md: "span 5" },
-                bg: "bg.subtle",
-                borderRadius: "lg",
-                padding: { base: "5", md: "6" },
-                border: "1px solid",
-                borderColor: "border.subtle",
-                alignSelf: "stretch",
-              }),
-            )}
-          >
-            <h2
-              id="getting-started-heading"
+      <section aria-labelledby="welcome-steps-heading" className={cx(section({ variant: "flow" }))}>
+        <h2
+          id="welcome-steps-heading"
+          className={css({
+            fontSize: { base: "xl", md: "2xl" },
+            fontWeight: "semibold",
+            color: "fg.DEFAULT",
+            letterSpacing: "-0.01em",
+          })}
+        >
+          How to join
+        </h2>
+        <p
+          className={css({
+            fontSize: "md",
+            color: "fg.muted",
+            lineHeight: "relaxed",
+            maxW: "52ch",
+          })}
+        >
+          After joining, pick the roles for your interests and tools, and start from the channels
+          you need.
+        </p>
+        <ol
+          className={cx(
+            stack({ gap: 3 }),
+            css({ listStyle: "none", margin: 0, padding: 0, maxW: "64ch" }),
+          )}
+        >
+          {START_GUIDE.map((item, index) => (
+            <li
+              key={item.category}
               className={css({
-                fontSize: "lg",
-                fontWeight: "semibold",
-                color: "fg.DEFAULT",
+                display: "flex",
+                gap: "3",
+                alignItems: "baseline",
+                borderTop: "1px solid",
+                borderColor: "border.hairline",
+                paddingTop: "3",
               })}
             >
-              Once you have joined
-            </h2>
-            <ul
-              className={cx(stack({ gap: 3 }), css({ listStyle: "none", margin: 0, padding: 0 }))}
-            >
-              {START_GUIDE.map((item) => (
-                <li
-                  key={item.category}
+              <span
+                aria-hidden="true"
+                className={css({ fontSize: "sm", fontFamily: "mono", color: "fg.subtle" })}
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span className={css({ fontSize: "md", lineHeight: "relaxed", color: "fg.DEFAULT" })}>
+                <span
                   className={css({
-                    fontSize: "sm",
-                    lineHeight: "relaxed",
-                    color: "fg.muted",
+                    fontWeight: "semibold",
+                    display: "block",
+                    mb: "1",
                   })}
                 >
-                  <span
-                    className={css({
-                      fontWeight: "semibold",
-                      color: "fg.DEFAULT",
-                      display: "block",
-                      mb: "1",
-                    })}
-                  >
-                    {CHANNEL_CATEGORY_LABELS_EN[item.category]}
-                  </span>
+                  {CHANNEL_CATEGORY_LABELS_EN[item.category]}
+                </span>
+                <span className={css({ fontSize: "sm", color: "fg.muted" })}>
                   {START_GUIDE_BODIES_EN[item.category]}
-                </li>
-              ))}
-            </ul>
-          </aside>
-        </div>
+                </span>
+              </span>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section
@@ -157,8 +160,8 @@ export default function WelcomePageEn() {
         </h2>
         <ul
           className={cx(
-            grid({ cols: 2, gap: 4 }),
-            css({ listStyle: "none", margin: 0, padding: 0 }),
+            stack({ gap: 1 }),
+            css({ listStyle: "none", margin: 0, padding: 0, maxW: "64ch" }),
           )}
         >
           {RELATED_LINKS.map((related) => {
@@ -167,26 +170,22 @@ export default function WelcomePageEn() {
               <li key={related.href}>
                 <Link
                   href={toEnHref(related.href)}
-                  className={cx(
-                    stack({ gap: 2 }),
-                    css({
-                      p: "5",
-                      borderRadius: "lg",
-                      border: "1px solid",
-                      borderColor: "border",
-                      bg: "bg.canvas",
-                      color: "fg.DEFAULT",
-                      height: "100%",
-                      textDecoration: "none",
-                      _hover: { bg: "bg.subtle", borderColor: "border.strong" },
-                      _focusVisible: {
-                        outlineWidth: "2px",
-                        outlineStyle: "solid",
-                        outlineColor: "accent",
-                        outlineOffset: "2px",
-                      },
-                    }),
-                  )}
+                  className={css({
+                    display: "flex",
+                    flexDirection: { base: "column", md: "row" },
+                    gap: { base: "1", md: "4" },
+                    alignItems: { md: "baseline" },
+                    paddingY: "2.5",
+                    color: "fg.DEFAULT",
+                    textDecoration: "none",
+                    _hover: { color: "accent.DEFAULT" },
+                    _focusVisible: {
+                      outlineWidth: "2px",
+                      outlineStyle: "solid",
+                      outlineColor: "accent",
+                      outlineOffset: "2px",
+                    },
+                  })}
                 >
                   <span className={css({ fontSize: "md", fontWeight: "semibold" })}>
                     {link.label}
@@ -194,7 +193,6 @@ export default function WelcomePageEn() {
                   <span
                     className={css({
                       fontSize: "sm",
-                      fontWeight: "normal",
                       color: "fg.muted",
                       lineHeight: "relaxed",
                     })}

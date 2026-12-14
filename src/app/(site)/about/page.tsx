@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { css, cx } from "@/styled-system/css";
 import { cluster, container, grid, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
-import { ABOUT_SECTIONS, ADMINISTRATOR } from "@/content/community";
+import { ABOUT_SECTIONS, ADMINISTRATOR, CONTRIBUTION_LINKS } from "@/content/community";
+import { EXTERNAL_LINKS } from "@/content/links";
 import { japanesePageAlternates } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   alternates: japanesePageAlternates("/about"),
   title: "About",
-  description: "いど端 Discord サーバーの運営スタンス、管理者、このサイトへの貢献方法。",
+  description: "いど端 Discord サーバーの運営・理念と、公式サイト・GitHub・外部リンクの案内。",
 };
 
 const eyebrow = css({
@@ -31,24 +33,26 @@ const roleStyle = css({
   lineHeight: "relaxed",
 });
 
-const contributionLink = css({
+const linkRow = css({
   display: "flex",
   flexDirection: "column",
   gap: "1",
+  paddingY: "3",
+  width: "100%",
   color: "fg.DEFAULT",
   textDecoration: "none",
   _hover: { color: "accent.DEFAULT" },
   _focusVisible: { outline: "2px solid", outlineColor: "accent.DEFAULT", outlineOffset: "2px" },
 });
 
-const contributionLinkHeading = css({
+const linkRowHeading = css({
   display: "inline-flex",
   alignItems: "baseline",
   gap: "2",
   width: "fit-content",
 });
 
-const contributionLinkArrow = css({
+const linkRowArrow = css({
   color: "fg.subtle",
   fontSize: "sm",
 });
@@ -57,6 +61,12 @@ function sectionNumber(index: number): string {
   return String(index + 1).padStart(2, "0");
 }
 
+/**
+ * /about — 運営・理念・サイト情報の受け皿 (redesign spec §6.5, issue #173).
+ *
+ * Order: 運営 (administrator + X) → 理念 (ABOUT_SECTIONS) →
+ * このサイト (GitHub / Issues / guide) → 外部リンク (/links の統合) → 参加導線.
+ */
 export default function AboutPage() {
   return (
     <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
@@ -185,13 +195,13 @@ export default function AboutPage() {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={contributionLink}
+                      className={linkRow}
                     >
-                      <span className={contributionLinkHeading}>
+                      <span className={linkRowHeading}>
                         <strong className={css({ fontSize: "lg", fontWeight: "semibold" })}>
                           {link.label}
                         </strong>
-                        <span aria-hidden="true" className={contributionLinkArrow}>
+                        <span aria-hidden="true" className={linkRowArrow}>
                           ↗
                         </span>
                       </span>
@@ -203,6 +213,184 @@ export default function AboutPage() {
           </div>
         </section>
       ))}
+
+      <section
+        aria-labelledby="about-site-heading"
+        className={cx(
+          section({ variant: "flow" }),
+          css({ borderTop: "1px solid", borderColor: "border.hairline" }),
+        )}
+      >
+        <div className={cx(grid({ cols: 12, gap: 6 }))}>
+          <p className={cx(eyebrow, css({ gridColumn: { base: "1", md: "span 4" } }))}>04 / Site</p>
+          <div
+            className={cx(
+              stack({ gap: 4 }),
+              css({ gridColumn: { base: "1", md: "span 8" }, maxW: "64ch" }),
+            )}
+          >
+            <h2
+              id="about-site-heading"
+              className={css({
+                fontSize: { base: "2xl", md: "3xl" },
+                fontWeight: "bold",
+                color: "fg.DEFAULT",
+              })}
+            >
+              このサイト
+            </h2>
+            <p
+              className={css({
+                fontSize: { base: "md", md: "lg" },
+                color: "fg.muted",
+                lineHeight: "relaxed",
+              })}
+            >
+              いど端の公式サイトです。ソースコードは GitHub で公開しています。
+            </p>
+            <ul
+              className={cx(
+                stack({ gap: 1 }),
+                css({ listStyle: "none", margin: 0, padding: 0, width: "100%" }),
+              )}
+            >
+              {CONTRIBUTION_LINKS.map((link) => (
+                <li
+                  key={link.kind}
+                  className={css({ borderTop: "1px solid", borderColor: "border.hairline" })}
+                >
+                  <a href={link.href} target="_blank" rel="noopener noreferrer" className={linkRow}>
+                    <span className={linkRowHeading}>
+                      <strong className={css({ fontSize: "md", fontWeight: "semibold" })}>
+                        {link.label}
+                      </strong>
+                      <span aria-hidden="true" className={linkRowArrow}>
+                        ↗
+                      </span>
+                    </span>
+                    <span
+                      className={css({ fontSize: "sm", color: "fg.muted", lineHeight: "relaxed" })}
+                    >
+                      {link.description}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="about-links-heading"
+        className={cx(
+          section({ variant: "flow" }),
+          css({ borderTop: "1px solid", borderColor: "border.hairline" }),
+        )}
+      >
+        <div className={cx(grid({ cols: 12, gap: 6 }))}>
+          <p className={cx(eyebrow, css({ gridColumn: { base: "1", md: "span 4" } }))}>
+            05 / Links
+          </p>
+          <div
+            className={cx(
+              stack({ gap: 4 }),
+              css({ gridColumn: { base: "1", md: "span 8" }, maxW: "64ch" }),
+            )}
+          >
+            <h2
+              id="about-links-heading"
+              className={css({
+                fontSize: { base: "2xl", md: "3xl" },
+                fontWeight: "bold",
+                color: "fg.DEFAULT",
+              })}
+            >
+              外部リンク
+            </h2>
+            <ul
+              className={cx(
+                stack({ gap: 1 }),
+                css({ listStyle: "none", margin: 0, padding: 0, width: "100%" }),
+              )}
+            >
+              {EXTERNAL_LINKS.map((link) => (
+                <li
+                  key={link.url}
+                  className={css({ borderTop: "1px solid", borderColor: "border.hairline" })}
+                >
+                  <a href={link.url} target="_blank" rel="noopener noreferrer" className={linkRow}>
+                    <span className={linkRowHeading}>
+                      <strong className={css({ fontSize: "md", fontWeight: "semibold" })}>
+                        {link.name}
+                      </strong>
+                      <span aria-hidden="true" className={linkRowArrow}>
+                        ↗
+                      </span>
+                    </span>
+                    <span
+                      className={css({ fontSize: "sm", color: "fg.muted", lineHeight: "relaxed" })}
+                    >
+                      {link.description}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="about-join-heading"
+        className={cx(
+          section({ variant: "flow" }),
+          css({ borderTop: "1px solid", borderColor: "border.hairline" }),
+        )}
+      >
+        <div className={cx(grid({ cols: 12, gap: 6 }))}>
+          <p className={cx(eyebrow, css({ gridColumn: { base: "1", md: "span 4" } }))}>06 / Join</p>
+          <div
+            className={cx(
+              stack({ gap: 4 }),
+              css({ gridColumn: { base: "1", md: "span 8" }, maxW: "64ch" }),
+            )}
+          >
+            <h2
+              id="about-join-heading"
+              className={css({
+                fontSize: { base: "2xl", md: "3xl" },
+                fontWeight: "bold",
+                color: "fg.DEFAULT",
+              })}
+            >
+              参加する
+            </h2>
+            <p
+              className={css({
+                fontSize: { base: "md", md: "lg" },
+                color: "fg.muted",
+                lineHeight: "relaxed",
+              })}
+            >
+              初めての方は、参加手順をまとめた
+              <Link
+                href="/welcome"
+                className={css({
+                  color: "fg.DEFAULT",
+                  fontWeight: "semibold",
+                  textDecoration: "underline",
+                  textDecorationColor: "border",
+                  _hover: { color: "accent.DEFAULT" },
+                })}
+              >
+                初めての方へ
+              </Link>
+              からどうぞ。
+            </p>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

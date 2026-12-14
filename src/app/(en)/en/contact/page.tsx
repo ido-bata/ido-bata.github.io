@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { css, cx } from "@/styled-system/css";
-import { container, grid, section, stack } from "@/styles/recipes";
+import { container, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { DiscordIcon } from "@/components/ui/DiscordIcon";
 import { DISCORD_INVITE, CONTACT_FORM_ENDPOINT } from "@/lib/env";
 import { CONTACT_CHANNELS } from "@/content/contact";
 import { CONTACT_CHANNELS_EN, CONTACT_FORM_EN } from "@/content/i18n/contact.en";
 import { ContactForm } from "@/app/(site)/contact/ContactForm";
-import { ContactFormFallback } from "@/app/(site)/contact/ContactFormFallback";
 import { englishPageAlternates } from "@/lib/i18n";
 
 export const metadata: Metadata = {
@@ -18,15 +17,17 @@ export const metadata: Metadata = {
 };
 
 /**
- * English twin of the Japanese `/contact` page (Issue #23).
+ * English twin of the Japanese `/contact` page (Issue #23, redesign spec
+ * §6.4 / issue #173).
  *
- * The static-safe boundary and the form are shared with the Japanese
- * page: the same `ContactForm` / `ContactFormFallback` components run
- * here, only fed the English `ContactFormCopy` (`CONTACT_FORM_EN`).
- * Field names / ids / the honeypot stay canonical, so the form service
- * receives identical payloads from both locales. The submission logic
- * itself lives in `src/app/(site)/contact/ContactForm.tsx` and is not
- * modified by this page.
+ * The body is the single source: Discord (primary) → GitHub Issues →
+ * form. The form renders only when `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT`
+ * is configured at build time; when it is unset the page shows the
+ * channel cards only. The static-safe boundary and the form are shared
+ * with the Japanese page: the same `ContactForm` component runs here,
+ * fed the English `ContactFormCopy` (`CONTACT_FORM_EN`). Field names /
+ * ids / the honeypot stay canonical, so the form service receives
+ * identical payloads from both locales.
  */
 export default function ContactPageEn() {
   const invite = DISCORD_INVITE;
@@ -37,45 +38,41 @@ export default function ContactPageEn() {
       <Breadcrumb items={[{ href: "/en/", label: "Home" }, { label: "Contact" }]} />
 
       <section aria-labelledby="contact-heading" className={cx(section({ variant: "flow" }))}>
-        <div className={cx(grid({ cols: 12, gap: 6 }))}>
-          <div className={cx(stack({ gap: 4 }), css({ gridColumn: { base: "1", md: "span 7" } }))}>
-            <p
-              className={css({
-                fontSize: "xs",
-                fontWeight: "medium",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "fg.muted",
-              })}
-            >
-              Contact
-            </p>
-            <h1
-              id="contact-heading"
-              className={css({
-                fontSize: { base: "3xl", md: "4xl" },
-                fontWeight: "bold",
-                lineHeight: "tight",
-                letterSpacing: "-0.02em",
-                color: "fg.DEFAULT",
-              })}
-            >
-              Contact
-            </h1>
-            <p
-              className={css({
-                fontSize: "md",
-                color: "fg.muted",
-                lineHeight: "relaxed",
-                maxW: "48ch",
-              })}
-            >
-              The Discord server is the primary channel for questions, consultation and
-              introductions. Bugs and improvement proposals for the site or the projects are also
-              accepted on GitHub Issues.
-            </p>
-          </div>
-        </div>
+        <p
+          className={css({
+            fontSize: "xs",
+            fontWeight: "medium",
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
+            color: "fg.muted",
+          })}
+        >
+          Contact
+        </p>
+        <h1
+          id="contact-heading"
+          className={css({
+            fontSize: { base: "3xl", md: "4xl" },
+            fontWeight: "bold",
+            lineHeight: "tight",
+            letterSpacing: "-0.02em",
+            color: "fg.DEFAULT",
+          })}
+        >
+          Contact
+        </h1>
+        <p
+          className={css({
+            fontSize: "md",
+            color: "fg.muted",
+            lineHeight: "relaxed",
+            maxW: "48ch",
+          })}
+        >
+          The Discord server is the primary channel for questions, consultation and introductions.
+          Bugs and improvement proposals for the site or the projects are also accepted on GitHub
+          Issues.
+        </p>
       </section>
 
       <section aria-label="Contact channels" className={cx(section({ variant: "flow" }))}>
@@ -166,7 +163,7 @@ export default function ContactPageEn() {
                         })}
                       >
                         <DiscordIcon size={16} />
-                        {CONTACT_FORM_EN.fallback.discordCta}
+                        {CONTACT_FORM_EN.channelCta.discord}
                       </a>
                     ) : (
                       <a
@@ -188,35 +185,28 @@ export default function ContactPageEn() {
                           _hover: { bg: "bg.muted" },
                         })}
                       >
-                        {CONTACT_FORM_EN.fallback.issuesCta}
+                        {CONTACT_FORM_EN.channelCta.issues}
                       </a>
                     )}
                   </div>
                 ) : (
                   <p className={css({ fontSize: "sm", color: "fg.subtle", margin: 0 })}>
-                    {CONTACT_FORM_EN.fallback.discordPending}
+                    {CONTACT_FORM_EN.channelCta.discordPending}
                   </p>
                 )}
               </li>
             );
           })}
         </ul>
-      </section>
 
-      <section aria-labelledby="contact-form-heading" className={cx(section({ variant: "flow" }))}>
-        <h2
-          id="contact-form-heading"
-          className={css({ fontSize: "lg", fontWeight: "bold", color: "fg.DEFAULT" })}
-        >
-          {CONTACT_FORM_EN.title}
-        </h2>
         {endpoint ? (
-          <div className={css({ maxWidth: "640px" })}>
+          <div className={cx(stack({ gap: 4 }), css({ maxWidth: "640px" }))}>
+            <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg.DEFAULT" })}>
+              {CONTACT_FORM_EN.title}
+            </h2>
             <ContactForm endpoint={endpoint} copy={CONTACT_FORM_EN} />
           </div>
-        ) : (
-          <ContactFormFallback discordHref={invite} copy={CONTACT_FORM_EN} />
-        )}
+        ) : null}
       </section>
     </main>
   );

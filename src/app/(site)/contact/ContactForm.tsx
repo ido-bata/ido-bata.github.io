@@ -35,8 +35,8 @@ const errorColor = { base: "#dc2626", _darkTheme: "#f87171" } as const;
  * Posts to the build-time-configured external form endpoint
  * (`NEXT_PUBLIC_CONTACT_FORM_ENDPOINT`, Formspree-compatible). The
  * component itself never decides the endpoint — it receives it as a
- * prop from the server page. When the prop is absent the page renders
- * `ContactFormFallback` instead, so this component only ever runs in
+ * prop from the server page. When the prop is absent the page renders the
+ * channel cards only — no form section, so this component only ever runs in
  * endpoint mode.
  *
  * All visitor-facing copy arrives via the `copy` prop (Japanese

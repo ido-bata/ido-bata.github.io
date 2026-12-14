@@ -5,7 +5,8 @@
  *   - `CONTACT_CHANNELS_EN` — visitor-facing copy of the channel cards,
  *     keyed by `ContactChannel.id`.
  *   - `CONTACT_FORM_EN` — the `ContactFormCopy` instance consumed by
- *     `ContactForm` / `ContactFormFallback` via their `copy` prop.
+ *     `ContactForm` via its `copy` prop; `channelCta` also labels the
+ *     always-rendered channel cards.
  *
  * Field names, ids, the honeypot name and the privacy URL stay in the
  * canonical data file — the form service receives identical field names
@@ -55,16 +56,10 @@ export const CONTACT_FORM_EN: ContactFormCopy = {
     messageTooLong: "Please keep your message within 5000 characters.",
   },
   privacyLabel: "Privacy policy",
-  fallback: {
-    note: "Form submissions are not configured in the current deployment. Please use the channels below instead.",
-    discordTitle: "Discord server",
-    discordDescription: "Discord is the most reliable place for questions and consultation.",
-    discordCta: "Join the Discord server",
+  channelCta: {
+    discord: "Join the Discord server",
+    issues: "Open Issues",
     discordPending: "The invite link is not ready yet.",
-    issuesTitle: "GitHub Issues",
-    issuesDescription:
-      "Bugs and improvement proposals for the site or the projects can be shared publicly as Issues.",
-    issuesCta: "Open Issues",
   },
 };
 
