@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { css, cx } from "@/styled-system/css";
-import { container, section, stack } from "@/styles/recipes";
+import { cluster, container, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { DiscordJoinButton } from "@/components/DiscordJoinButton";
 import { DISCORD_INVITE } from "@/lib/env";
@@ -21,9 +21,9 @@ const SUBMISSION_FORM_URL =
  *
  * `SHOWCASE_ENTRIES` contains only works whose author has permitted
  * the listing (spec `docs/spec/site-expansion-0-6-0.md` §B2, issue #31).
- * Layout follows the redesign spec §6.3: current-state sentence + one
- * submission block (Discord / Issue form) — the former page-information
- * rail, the field checklist and the numbered guide are gone.
+ * Layout follows the redesign spec §6.3 second pass: ONE section —
+ * the current-state sentence and the submission block sit directly
+ * under the h1 as one unit (same judgement as /members).
  */
 export default function ShowcasePage() {
   const invite = DISCORD_INVITE;
@@ -32,42 +32,31 @@ export default function ShowcasePage() {
     <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: "作品紹介" }]} />
 
-      <section aria-labelledby="showcase-heading" className={cx(section({ variant: "flow" }))}>
-        <div className={cx(stack({ gap: 4 }))}>
-          <p
-            className={css({
-              fontSize: "xs",
-              fontWeight: "medium",
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              color: "fg.muted",
-            })}
-          >
-            Showcase
-          </p>
-          <h1
-            id="showcase-heading"
-            className={css({
-              fontSize: { base: "3xl", md: "4xl" },
-              fontWeight: "bold",
-              lineHeight: "tight",
-              letterSpacing: "-0.02em",
-              color: "fg",
-            })}
-          >
-            作品紹介
-          </h1>
-        </div>
-      </section>
+      <section
+        aria-labelledby="showcase-heading"
+        className={cx(
+          section({ variant: "flow" }),
+          css({ gap: { base: "5", md: "6" }, paddingTop: { base: "6", md: "8" } }),
+        )}
+      >
+        <h1
+          id="showcase-heading"
+          className={css({
+            fontSize: { base: "3xl", md: "4xl" },
+            fontWeight: "bold",
+            lineHeight: "tight",
+            letterSpacing: "-0.02em",
+            color: "fg",
+          })}
+        >
+          作品紹介
+        </h1>
 
-      {SHOWCASE_ENTRIES.length === 0 ? (
-        <section aria-label="作品紹介について" className={cx(section({ variant: "flow" }))}>
-          <p className={css({ fontSize: "md", color: "fg", lineHeight: "relaxed" })}>
+        {SHOWCASE_ENTRIES.length === 0 ? (
+          <p className={css({ fontSize: "md", color: "fg", lineHeight: "relaxed", margin: 0 })}>
             {SHOWCASE_SUBMISSION_GUIDE.emptyStateLead}
           </p>
-        </section>
-      ) : (
-        <section aria-label="作品一覧" className={cx(section({ variant: "flow" }))}>
+        ) : (
           <ul
             className={cx(
               css({
@@ -77,6 +66,7 @@ export default function ShowcasePage() {
                 listStyle: "none",
                 padding: 0,
                 margin: 0,
+                width: "100%",
               }),
             )}
           >
@@ -124,12 +114,10 @@ export default function ShowcasePage() {
               </li>
             ))}
           </ul>
-        </section>
-      )}
+        )}
 
-      {/* Single submission block (spec §6.3): Discord (main) + the Issue
-          form for people outside the server. */}
-      <section className={cx(section({ variant: "prose" }))}>
+        {/* Submission (spec §6.3): Discord (main) + the Issue form for
+            people outside the server — the same unit, one card. */}
         <div
           className={cx(
             stack({ gap: 3 }),
@@ -137,24 +125,27 @@ export default function ShowcasePage() {
               bg: "bg.subtle",
               borderRadius: "lg",
               padding: { base: "5", md: "6" },
+              width: "100%",
             }),
           )}
         >
-          <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg" })}>
+          <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg", margin: 0 })}>
             作品の投稿について
           </h2>
-          <p className={css({ fontSize: "sm", color: "fg.muted", lineHeight: "relaxed" })}>
+          <p
+            className={css({ fontSize: "sm", color: "fg.muted", lineHeight: "relaxed", margin: 0 })}
+          >
             投稿・相談は Discord サーバで受け付けています。Discord に参加していない場合は、GitHub
             の「作品掲載の申請」Issue フォームからも申請できます。
           </p>
-          <div className={cx(css({ display: "flex", flexWrap: "wrap", gap: "3", marginTop: "2" }))}>
+          <div className={cx(cluster({ gap: 3 }), css({ width: "100%" }))}>
             {invite ? <DiscordJoinButton href={invite} size="lg" /> : null}
             <a
               href={SUBMISSION_FORM_URL}
               className={css({
                 display: "inline-flex",
                 alignItems: "center",
-                height: "10",
+                height: "12",
                 paddingX: "4",
                 fontSize: "sm",
                 fontWeight: "medium",

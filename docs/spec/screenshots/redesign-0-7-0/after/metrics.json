@@ -994,32 +994,32 @@
   "en-showcase.desktop.dark": {
     "footerHeight": 146,
     "footerLinks": 7,
-    "mainHeight": 767,
-    "pageHeight": 977,
+    "mainHeight": 690,
+    "pageHeight": 900,
     "route": "/en/showcase",
     "viewportHeight": 900
   },
   "en-showcase.desktop.light": {
     "footerHeight": 146,
     "footerLinks": 7,
-    "mainHeight": 767,
-    "pageHeight": 977,
+    "mainHeight": 690,
+    "pageHeight": 900,
     "route": "/en/showcase",
     "viewportHeight": 900
   },
   "en-showcase.mobile.dark": {
     "footerHeight": 183,
     "footerLinks": 7,
-    "mainHeight": 781,
-    "pageHeight": 1028,
+    "mainHeight": 603,
+    "pageHeight": 850,
     "route": "/en/showcase",
     "viewportHeight": 823
   },
   "en-showcase.mobile.light": {
     "footerHeight": 183,
     "footerLinks": 7,
-    "mainHeight": 781,
-    "pageHeight": 1028,
+    "mainHeight": 603,
+    "pageHeight": 850,
     "route": "/en/showcase",
     "viewportHeight": 823
   },
@@ -1602,32 +1602,32 @@
   "showcase.desktop.dark": {
     "footerHeight": 146,
     "footerLinks": 7,
-    "mainHeight": 714,
-    "pageHeight": 924,
+    "mainHeight": 690,
+    "pageHeight": 900,
     "route": "/showcase",
     "viewportHeight": 900
   },
   "showcase.desktop.light": {
     "footerHeight": 146,
     "footerLinks": 7,
-    "mainHeight": 714,
-    "pageHeight": 924,
+    "mainHeight": 690,
+    "pageHeight": 900,
     "route": "/showcase",
     "viewportHeight": 900
   },
   "showcase.mobile.dark": {
     "footerHeight": 183,
     "footerLinks": 7,
-    "mainHeight": 728,
-    "pageHeight": 975,
+    "mainHeight": 576,
+    "pageHeight": 823,
     "route": "/showcase",
     "viewportHeight": 823
   },
   "showcase.mobile.light": {
     "footerHeight": 183,
     "footerLinks": 7,
-    "mainHeight": 728,
-    "pageHeight": 975,
+    "mainHeight": 576,
+    "pageHeight": 823,
     "route": "/showcase",
     "viewportHeight": 823
   },
