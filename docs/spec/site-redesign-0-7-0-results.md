@@ -83,7 +83,8 @@ desktop 1440×900 / mobile 412×823) で、第二パス受入監査で指摘さ�
   第3パス候補の単一 build から代表テンプレート分を同一 env で再取得した
   (Home / Projects / 代表詳細 ty-plus・ae-a8n / Contact / Members / about・channels
   の full、および en ミラー)。未再取得の route (ページコード不変) は第二パス
-  build (`063ee510`) の画像のまま manifest に区別して記録する。
+  build (`063ee510`) の画像のまま manifest に区別して記録する。第3パス
+  build の SHA: `3f5fa603b1aa4d78107a1d21a31a1702b7e0a937`。
 - 完全セットの再生成: `bunx playwright test tests/e2e/screenshots.spec.ts`
   (`SCREENSHOT_DIR` + `SCREENSHOT_ROUTES` env)。before は v0.6.0 正本の
   worktree からビルド (`git worktree add` `4e1110b`)。
