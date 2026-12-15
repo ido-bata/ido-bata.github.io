@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { css, cx } from "@/styled-system/css";
-import { cluster, container, section, stack } from "@/styles/recipes";
+import { container, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { DiscordIcon } from "@/components/ui/DiscordIcon";
 import { DISCORD_INVITE, CONTACT_FORM_ENDPOINT } from "@/lib/env";

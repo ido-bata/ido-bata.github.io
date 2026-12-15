@@ -7,12 +7,18 @@ export type HomeNowRow = {
   date: string;
   title: string;
   href: string;
+  /**
+   * Optional small chip after the title, e.g. the "Japanese only"
+   * translation-state label on the en page (Issue #23 contract).
+   */
+  tag?: string;
 };
 
 /**
- * The home "今のサーバー" panel (spec §5.1): the recurring activity
- * first, then the merged chronological updates. One panel, plain rows —
- * details live on the linked pages, nothing is described twice.
+ * The home "今のサーバー" panel (spec §5.1 third pass): the recurring
+ * activity first, then the merged chronological updates. One panel,
+ * plain rows — details live on the linked pages, nothing is described
+ * twice.
  */
 export function HomeNowPanel({
   id,
@@ -67,6 +73,7 @@ export function HomeNowPanel({
                 {item.date}
               </time>
               <span className={css({ fontSize: "sm", minWidth: 0 })}>{item.title}</span>
+              {item.tag ? <span className={tag}>{item.tag}</span> : null}
             </Link>
           </li>
         ))}
@@ -99,5 +106,18 @@ const date = css({
   fontSize: "sm",
   color: "fg.subtle",
   fontVariantNumeric: "tabular-nums",
+  whiteSpace: "nowrap",
+});
+
+const tag = css({
+  display: "inline-flex",
+  alignItems: "center",
+  border: "1px solid",
+  borderColor: "border.subtle",
+  color: "fg.muted",
+  borderRadius: "full",
+  paddingInline: "2",
+  fontSize: "xs",
+  lineHeight: "1.6",
   whiteSpace: "nowrap",
 });

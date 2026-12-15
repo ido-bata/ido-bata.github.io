@@ -34,6 +34,40 @@ test.describe("Home page (static export)", () => {
     await expect(page.getByLabel("いど端の活動イメージ")).toHaveCount(0);
   });
 
+  test("mobile keyboard order follows the DOM priority (hero → tools → join → now)", async ({
+    page,
+  }) => {
+    // Third-pass audit finding 4: DOM order is the mobile priority, so
+    // tabbing reaches the primary paths in visual order (no CSS-order
+    // divergence). Desktop additionally places the Now panel beside the
+    // hero via an explicit grid row; tab order is unchanged there.
+    await page.setViewportSize({ width: 412, height: 823 });
+    await page.goto("/");
+    // Start at the hero's CTA (the first focusable inside main) and tab
+    // through the primary flow.
+    await page.getByRole("main").locator("a").first().focus();
+
+    const order: string[] = [];
+    for (let i = 0; i < 10; i += 1) {
+      await page.keyboard.press("Tab");
+      const href = await page.evaluate(() =>
+        (document.activeElement as HTMLAnchorElement | null)?.getAttribute("href"),
+      );
+      if (href) order.push(href);
+    }
+
+    const indexOf = (href: string) => order.indexOf(href);
+    // Primary flow first: representative tools → full list → join paths.
+    expect(indexOf("/projects/layer-note/"), "the tool rows follow the hero CTA").toBeGreaterThan(
+      -1,
+    );
+    expect(indexOf("/projects/layer-note/")).toBeLessThan(indexOf("/projects/ty-plus/"));
+    expect(indexOf("/projects/ty-plus/")).toBeLessThan(indexOf("/welcome/"));
+    expect(indexOf("/welcome/")).toBeLessThan(indexOf("/community/rules/"));
+    // The Now panel (activity + updates) comes after the primary flow.
+    expect(indexOf("/community/rules/")).toBeLessThan(indexOf("/activities/idobata-time/"));
+  });
+
   for (const entry of [
     { href: "/activities/idobata-time", heading: "いど端 底力 タイム" },
     { href: "/projects/layer-note", heading: "LayerNote" },
@@ -45,6 +79,58 @@ test.describe("Home page (static export)", () => {
       await expect(page.getByRole("heading", { level: 1, name: entry.heading })).toBeVisible();
     });
   }
+
+  test("en home: every rendered link reaches an existing page (issue #173 third-pass audit finding 1)", async ({
+    page,
+  }) => {
+    // Posts are Japanese-only (Issue #23): the en home's update rows
+    // must reach the Japanese article, never a non-existent
+    // /en/blog/<slug> (the second-pass candidate linked there and 404'd).
+    await page.goto("/en");
+    const links = await page
+      .getByRole("main")
+      .locator("a[href]")
+      .evaluateAll((elements) =>
+        elements
+          .map((element) => (element as HTMLAnchorElement).getAttribute("href"))
+          .filter((href): href is string => href !== null && href.startsWith("/")),
+      );
+
+    expect(links.length).toBeGreaterThan(0);
+    for (const href of links) {
+      // page.request resolves against the Playwright baseURL.
+      const response = await page.request.get(href);
+      expect(
+        response.status(),
+        `${href} linked from /en must exist on the candidate build`,
+      ).toBeLessThan(400);
+    }
+
+    // The click itself lands on the post: follow the first update row
+    // that leaves /en and confirm the destination renders.
+    const postHref = links.find((href) => href.startsWith("/blog/"));
+    expect(postHref, "an en home update row links the Japanese post").toBeTruthy();
+    const target = await page.request.get(postHref as string);
+    expect(target.status()).toBeLessThan(400);
+  });
+
+  test("en home: posts carry the Japanese-only chip and ja links stay inside the site", async ({
+    page,
+  }) => {
+    await page.goto("/en");
+    // No /en/blog/<slug> deep links are ever generated.
+    const enBlogDeepLinks = await page
+      .getByRole("main")
+      .locator('a[href^="/en/blog/"]')
+      .evaluateAll((elements) =>
+        elements.map((element) => (element as HTMLAnchorElement).getAttribute("href")),
+      );
+    for (const href of enBlogDeepLinks) {
+      expect(href, "no /en/blog/<slug> deep link from the en home").toBe("/en/blog/");
+    }
+    // The ja-only rows say so (Issue #23 contract).
+    await expect(page.getByRole("main").getByText("Japanese only").first()).toBeVisible();
+  });
 });
 
 /**

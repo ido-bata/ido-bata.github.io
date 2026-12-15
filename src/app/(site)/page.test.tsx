@@ -23,6 +23,36 @@ describe("Home page", () => {
     expect(activity?.textContent).toContain(IDOBATA_TIME.name);
   });
 
+  it("keeps DOM order = the mobile priority: hero → 制作ツール → 参加 → 今のサーバー", () => {
+    // Third-pass audit finding 4: no CSS `order` reordering — the tab
+    // and reading order on mobile must equal the visual order, and on
+    // desktop the panel is placed beside the hero by grid placement.
+    render(<Home />);
+
+    const main = screen.getByRole("main");
+    const topChild = (element: HTMLElement): HTMLElement => {
+      let node = element;
+      while (node.parentElement && node.parentElement !== main) {
+        node = node.parentElement;
+      }
+      return node;
+    };
+
+    const nodes = [
+      screen.getByRole("heading", { level: 1, name: "いど端" }),
+      screen.getByRole("heading", { level: 2, name: "制作ツール" }),
+      screen.getByRole("heading", { level: 2, name: "参加" }),
+      screen.getByRole("heading", { level: 2, name: "今のサーバー" }),
+    ].map((heading) => topChild(heading));
+
+    for (let i = 1; i < nodes.length; i += 1) {
+      expect(
+        nodes[i - 1].compareDocumentPosition(nodes[i]) & Node.DOCUMENT_POSITION_FOLLOWING,
+        `top-level block ${i - 1} must precede ${i} in DOM order`,
+      ).toBeTruthy();
+    }
+  });
+
   it("shows a merged chronological update list in the panel", () => {
     render(<Home />);
 

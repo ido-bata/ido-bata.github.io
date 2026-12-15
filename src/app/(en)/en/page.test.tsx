@@ -22,10 +22,10 @@ describe("English top page", () => {
     expect(screen.getByRole("heading", { level: 2, name: "Now" })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 2, name: "Projects" })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 2, name: "Join" })).toBeTruthy();
-    // Activity lives inside the panel as a linked row (no own group label).
+    // Activity lives inside the panel as a linked row to the /en page.
     const activity = screen
       .getAllByRole("link")
-      .find((element) => element.getAttribute("href") === IDOBATA_TIME.path);
+      .find((element) => element.getAttribute("href") === "/en/activities/idobata-time");
     expect(activity?.textContent).toContain(IDOBATA_TIME.name);
   });
 
@@ -41,7 +41,7 @@ describe("English top page", () => {
       ...getPublishedPosts().map((post) => ({
         date: post.date,
         title: post.title,
-        href: `/en/blog/${post.slug}`,
+        href: `/blog/${post.slug}`,
       })),
     ]
       .sort((a, b) => (a.date < b.date ? 1 : -1))
@@ -52,7 +52,7 @@ describe("English top page", () => {
       .filter(
         (element) =>
           element.getAttribute("href") === "/en/news" ||
-          element.getAttribute("href")?.startsWith("/en/blog/"),
+          element.getAttribute("href")?.startsWith("/blog/"),
       );
     expect(panelRows).toHaveLength(3);
     for (const item of expected) {
@@ -61,6 +61,38 @@ describe("English top page", () => {
         `${item.title} must be in the merged chronological list`,
       ).toBeTruthy();
     }
+  });
+
+  it("links Japanese-only posts to the Japanese article with the contract chip (audit finding 1)", () => {
+    render(<EnglishTopPage />);
+
+    // Posts have no English editions — never a /en/blog/<slug> deep link.
+    for (const href of screen.getAllByRole("link").map((element) => element.getAttribute("href"))) {
+      if (href?.startsWith("/en/blog/")) {
+        expect(href, "only the /en/blog list, never a deep link").toBe("/en/blog/");
+      }
+    }
+    for (const post of getPublishedPosts()
+      .filter((post) =>
+        [
+          ...getNewsSortedByDateDesc().map((item) => item.date),
+          ...getPublishedPosts().map((item) => item.date),
+        ]
+          .sort((a, b) => (a < b ? 1 : -1))
+          .slice(0, 3)
+          .includes(post.date),
+      )
+      .slice(0, 3)) {
+      const row = screen
+        .getAllByRole("link")
+        .find((element) => element.getAttribute("href") === `/blog/${post.slug}`);
+      expect(row?.textContent).toContain("Japanese only");
+    }
+    // The activity links the existing /en page, not the bare ja path.
+    const activity = screen
+      .getAllByRole("link")
+      .find((element) => element.getAttribute("href")?.startsWith("/en/activities"));
+    expect(activity).toBeTruthy();
   });
 
   it("lists the representative tools (short functional label) and links the full list", () => {
@@ -83,7 +115,7 @@ describe("English top page", () => {
 
     const activityLink = screen
       .getAllByRole("link")
-      .find((element) => element.getAttribute("href") === IDOBATA_TIME.path);
+      .find((element) => element.getAttribute("href") === "/en/activities/idobata-time");
     expect(activityLink).toBeTruthy();
     expect(activityLink?.textContent).toContain(IDOBATA_TIME.name);
   });

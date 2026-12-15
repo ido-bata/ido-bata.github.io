@@ -19,16 +19,16 @@
 | /projects                |          3,505 |         1,041 |        5,967* |        1,199 |
 | /projects/layer-note     |          2,553 |         1,705 |        3,612* |        1,785 |
 | /channels                |          6,012 |         4,383 |        9,507* |        5,715 |
-| /activities/idobata-time |          1,579 |         1,092 |        2,711* |        1,459 |
-| /blog                    |          1,731 |         1,153 |        2,298* |        1,072 |
+| /activities/idobata-time |          1,579 |           964 |        2,711* |        1,395 |
+| /blog                    |          1,731 |           961 |        2,298* |          976 |
 | /news                    |          1,849 |           900 |        2,920* |          823 |
 | /events                  |          1,442 |           900 |        2,061* |          823 |
 | /members                 |          1,985 |           900 |        2,867* |          823 |
 | /showcase                |          1,891 |           900 |        2,855* |          823 |
-| /bot                     |          1,784 |         1,149 |        2,769* |        1,262 |
-| /community/rules         |          2,889 |         2,338 |        4,229* |        2,863 |
-| /faq                     |          1,997 |         1,391 |        2,858* |        1,434 |
-| /links                   |          1,632 |         1,058 |        2,419* |        1,001 |
+| /bot                     |          1,784 |         1,021 |        2,769* |        1,198 |
+| /community/rules         |          2,889 |         2,210 |        4,229* |        2,799 |
+| /faq                     |          1,997 |         1,327 |        2,858* |        1,402 |
+| /links                   |          1,632 |           930 |        2,419* |          937 |
 | /about                   |          2,408 |         1,582 |        3,071* |        1,896 |
 | /contact                 |          2,203 |           900 |        2,853* |          823 |
 | /search                  |          1,342 |           900 |        2,139* |          823 |
@@ -39,10 +39,19 @@
 初回ビューポート画像 (80ファイル) でした。正本ビルドにおけるメトリクスは、
 ヘッダーの Discord CTA と一致していました。
 
-「after」列は第3パス候補の計測値 (`after/metrics.json` の light 値、
+「after」列は第4パス候補の計測値 (`after/metrics.json` の light 値、
 desktop 1440×900 / mobile 412×823) で、第二パス受入監査で指摘された
 古い計測値 (第一パスの 2,600 / 2,974、2,100 / 2,494 など) を置き換えたもの。
-3,000px 超の項目は存在しない。
+
+ページ高さは診断値で、長いこと自体は削る理由にならない。3,000px を超える
+route と理由 (第4パス計測):
+
+| Route               | desktop | mobile | 理由                                                          |
+| ------------------- | ------: | -----: | ------------------------------------------------------------- |
+| /channels           |   4,383 |  5,715 | チャネル一覧というデータそのもの。説明文ではなくテーブル (§3) |
+| /en/channels        |   4,496 |  5,890 | 同上 (英語版)                                                 |
+| /en/community/rules |   2,343 |  3,141 | 長文ルール。削るべき内容は無い (§3)                           |
+| /en/projects/aepic  |   2,378 |  3,098 | aepic の機能一覧を載せた詳細ページ (§6.2)                     |
 
 - **モバイル Home: 5,034px → 1,555px (−69%)。最大の間延びページが解消。**
 - **一覧ページのモバイル: /projects 5,967px → 1,199px (−80%)、/news 2,920px → 823px (−72%)。**
@@ -60,15 +69,15 @@ desktop 1440×900 / mobile 412×823) で、第二パス受入監査で指摘さ�
 
 ## タスク別クリック数 (T1–T7)
 
-| タスク                   | 入口                                                         | 状態       |
-| ------------------------ | ------------------------------------------------------------ | ---------- |
-| T1 Discord に参加        | 全ページのヘッダー CTA (desktop) / モバイルメニュー (mobile) | 1 クリック |
-| T2 参加手順・ルール      | ヘッダーメニュー → /welcome                                  | 2 クリック |
-| T3 AE ツールを探して導入 | Home の「制作ツール」→ 詳細ページ                            | 2 クリック |
-| T4 活動 / チャネル確認   | Home の「今のサーバー」活動行 → /channels                    | 1 クリック |
-| T5 更新情報を追う        | Home の「最近の更新」→ /news, /blog                          | 1 クリック |
-| T6 連絡する              | /contact (フッター 1 行 + ヘッダーメニュー)                  | 1 クリック |
-| T7 作品・メンバーを見る  | 一覧ページ (空データ時は申請導線を提示)                      | 1 クリック |
+| タスク                   | 入口                                                                                                              | 状態       |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------- | ---------- |
+| T1 Discord に参加        | 全ページのヘッダー CTA (desktop) / モバイルメニュー (mobile)                                                      | 1 クリック |
+| T2 参加手順・ルール      | ヘッダーメニュー → /welcome                                                                                       | 2 クリック |
+| T3 AE ツールを探して導入 | Home の「制作ツール」→ 詳細ページ                                                                                 | 2 クリック |
+| T4 活動 / チャネル確認   | Home の「今のサーバー」活動行 → /channels                                                                         | 1 クリック |
+| T5 更新情報を追う        | Home の「最近の更新」→ /news, /blog                                                                               | 1 クリック |
+| T6 連絡する              | /contact (フッター 1 行 + ヘッダーメニュー)                                                                       | 1 クリック |
+| T7 作品・メンバーを見る  | ヘッダー「もっと見る」(mobile はメニュー) → /showcase・/members。一覧は空データ時、申請導線を 1 単位で提示 (§6.3) | 2 クリック |
 
 ## 証跡の所在
 
@@ -77,14 +86,16 @@ desktop 1440×900 / mobile 412×823) で、第二パス受入監査で指摘さ�
   `screenshots/redesign-0-7-0/after/` (light。dark は主要 route の first、
   全 route の完全セットはローカル成果物: `.screenshots-full/`)
 - 数値: `before/metrics.json` / `after/metrics.json` (route × viewport × theme ごと)
-- **画像 ↔ build の対応: `after/evidence-manifest.json`** — 対象画像ごとの
-  git blob SHA と撮影元 build を記録する。第二パス受入監査で、5 枚の after
-  画像が第一パス (`bf5df582`) と同一 blob のまま残っている不整合を指摘され、
-  第3パス候補の単一 build から代表テンプレート分を同一 env で再取得した
-  (Home / Projects / 代表詳細 ty-plus・ae-a8n / Contact / Members / about・channels
-  の full、および en ミラー)。未再取得の route (ページコード不変) は第二パス
-  build (`063ee510`) の画像のまま manifest に区別して記録する。第3パス
-  build の SHA: `3f5fa603b1aa4d78107a1d21a31a1702b7e0a937`。
+- **画像 ↔ build の対応: `after/evidence-manifest.json`** — 全 after 画像を
+  3 つの provenance に分けて記録する。(1) 第4パス候補 build (第3パス監査の
+  finding 1・4 修正 + stale blob 89 枚の再取得。撮影器は HTTP status / main /
+  footer の成立を検証)、(2) 第3パス build (対象 route の src と共有 chrome が
+  以降不変のため有効)、(3) 第二パス build `063ee510` (同様に不変確認済み。
+  「最新候補の撮影」とは表示しない)。除外: 英語ブログ個別記事
+  (`/en/blog/<slug>`) は存在しない route のため、404 キャプチャを証跡から削除。
+  第二パス監査で指摘された 5 枚の stale blob と、第3パス監査で指摘された
+  `en-blog` first (`bf5df582` blob `d645b6fa`) は全て置き換え済み
+  (working tree の blob 比較で 0 件を確認)。
 - 完全セットの再生成: `bunx playwright test tests/e2e/screenshots.spec.ts`
   (`SCREENSHOT_DIR` + `SCREENSHOT_ROUTES` env)。before は v0.6.0 正本の
   worktree からビルド (`git worktree add` `4e1110b`)。
@@ -118,6 +129,38 @@ desktop 1440×900 / mobile 412×823) で、第二パス受入監査で指摘さ�
 - **About / Channels**: ページコードは変更せず、古かった full 画像と
   metrics を第3パス build から再取得して重複解消を実画像で確認した。
   /showcase も同様に受入監査へ対応 (別コミット、下記)。
+
+## 第四パス (第3パス受入監査への対応)
+
+第3パス受入監査
+([issue #173 コメント](https://github.com/ido-bata/ido-bata.github.io/issues/173#issuecomment-7718574554))
+の 4 finding への対応:
+
+1. **英語 Home の宛先解決** (機能回帰): blog 記事は日本語のみのため、
+   en Home の更新行は日本語記事 `/blog/<slug>` へリンクし、行内に
+   Issue #23 契約の「Japanese only」chip を添える。存在しない
+   `/en/blog/<slug>` への deep link は生成しない。活動行は既存の
+   `/en/activities/idobata-time` へ。検証は URL 文字列の再生成ではなく、
+   候補成果物上の実リンク列挙 + 全遷移先の HTTP status 検証とクリック到達
+   (`tests/e2e/home.spec.ts`)。
+2. **証跡の判定**: 第一パス (`bf5df582`) と同一 blob だった 89 枚
+   (共有 Header/CSS 変更を含む second pass より前の blob) を候補 build から
+   再取得し、working tree blob 比較で 0 件を確認。撮影器
+   (`tests/e2e/screenshots.spec.ts`) は HTTP status < 400 と main/footer の
+   成立を検証し、404 を route 証跡に分類しない。存在しない en ブログ個別記事の
+   404 キャプチャ (2 枚) は証跡から除外。manifest は 第4パス候補 / 第3パス /
+   第二パス再利用の 3 provenance + 除外を記録し、本文の「単一 build」記述と
+   矛盾しない。
+3. **数値・仕様の正本**: 「3,000px 超の項目は存在しない」を撤回し、
+   例外 (/channels, /en/channels, /en/community/rules, /en/projects/aepic)
+   と理由を表で記録。第三パス以降の確定判断は仕様
+   (`site-redesign-0-7-0.md` §3/§5/§6.1/§6.3/§6.4/§6.5) に追記・上書きした
+   (results のみを実装仕様にしない)。
+4. **モバイル順序の操作契約**: Home (ja/en) は CSS `order` を廃止し、
+   DOM 順 = mobile の視覚順・Tab 順・読み上げ順 (hero → 制作ツール →
+   参加 → 今のサーバー) に統一。desktop は panel を明示 grid 行で
+   hero の隣に配置する (placement のみ、DOM 順不変)。mobile での
+   キーボード順を実 Tab 遷移で検証 (`tests/e2e/home.spec.ts`)。
 
 ## 仕様からの逸脱と判断 (受入監査後に修正)
 

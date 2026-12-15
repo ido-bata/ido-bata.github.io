@@ -27,13 +27,16 @@ export const metadata: Metadata = {
 };
 
 /**
- * Home (spec §5 second pass).
+ * Home (spec §5 third pass).
  *
- * One grid, viewport-adaptive order:
- * - mobile: identity → representative tools → join → 今のサーバー
- *   (the panel is the last block — updates are not the entry task);
- * - desktop (`md`): hero + 今のサーバー panel side by side, then the
- *   tools and join rows below.
+ * DOM order = the mobile priority (hero → 制作ツール → 参加 → 今の
+ * サーバー): on mobile the visual order, the tab order and the reading
+ * order are the same, and the updates panel never pushes the primary
+ * paths out of the first view. On desktop the panel is placed beside
+ * the hero with an explicit grid row — a placement change only, so DOM
+ * and tab order stay stable across viewports. There the panel is the
+ * supplementary "now" context: the tab flow is hero → tools → join,
+ * then the panel.
  */
 export default function Home() {
   // news + blog merged, then sorted by date — one chronological list.
@@ -54,9 +57,7 @@ export default function Home() {
 
   return (
     <main id="main" className={cx(container({ size: "content" }), grid({ cols: 12, gap: 8 }))}>
-      <div
-        className={css({ gridColumn: { base: "1", md: "1 / span 7" }, order: { base: 1, md: 1 } })}
-      >
+      <div className={css({ gridColumn: { base: "1", md: "1 / span 7" } })}>
         <HomeHero
           id="hero-heading"
           label="samuido の実利サーバー"
@@ -67,26 +68,7 @@ export default function Home() {
         />
       </div>
 
-      <div
-        className={css({
-          gridColumn: { base: "1", md: "8 / span 5" },
-          order: { base: 4, md: 2 },
-        })}
-      >
-        <HomeNowPanel
-          id="now-heading"
-          heading="今のサーバー"
-          latestLabel="最近の更新"
-          activity={{
-            label: IDOBATA_TIME.name,
-            note: `毎日 ${IDOBATA_TIME.time}`,
-            href: IDOBATA_TIME.path,
-          }}
-          latest={latest}
-        />
-      </div>
-
-      <div className={css({ gridColumn: "1 / -1", order: { base: 2, md: 3 } })}>
+      <div className={css({ gridColumn: { base: "1", md: "1 / -1" } })}>
         <HomeProjects
           heading="制作ツール"
           entries={PROJECTS.filter((project) => project.category === "tool").map((project) => ({
@@ -99,7 +81,7 @@ export default function Home() {
         />
       </div>
 
-      <div className={css({ gridColumn: "1 / -1", order: { base: 3, md: 4 } })}>
+      <div className={css({ gridColumn: { base: "1", md: "1 / -1" } })}>
         <HomeJoin
           heading="参加"
           links={[
@@ -110,6 +92,20 @@ export default function Home() {
               href: "/community/rules",
             },
           ]}
+        />
+      </div>
+
+      <div className={css({ gridColumn: { base: "1", md: "8 / span 5" }, gridRow: { md: "1" } })}>
+        <HomeNowPanel
+          id="now-heading"
+          heading="今のサーバー"
+          latestLabel="最近の更新"
+          activity={{
+            label: IDOBATA_TIME.name,
+            note: `毎日 ${IDOBATA_TIME.time}`,
+            href: IDOBATA_TIME.path,
+          }}
+          latest={latest}
         />
       </div>
     </main>

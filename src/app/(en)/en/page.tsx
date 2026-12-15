@@ -21,10 +21,15 @@ export const metadata: Metadata = {
 };
 
 /**
- * English top page (mirrors the Japanese one, spec §5 second pass):
- * one grid, viewport-adaptive order — mobile puts the "now" panel last,
- * desktop (`md`) places it beside the hero. News titles and posts are
- * written in Japanese; the destinations carry the language note.
+ * English top page (mirrors the Japanese one, spec §5 third pass).
+ *
+ * DOM order = the mobile priority (hero → Projects → Join → Now), with
+ * the panel placed beside the hero on desktop via an explicit grid row.
+ *
+ * Destination language policy (Issue #23 contract, same as the /en/blog
+ * list): posts have no English editions — each post row links to the
+ * Japanese article and carries the "Japanese only" chip. News and the
+ * activity link to their existing /en pages.
  */
 export default function EnglishTopPage() {
   // news + blog merged, then sorted by date — one chronological list.
@@ -37,7 +42,10 @@ export default function EnglishTopPage() {
     ...getPublishedPosts().map((post) => ({
       date: post.date,
       title: post.title,
-      href: `/en/blog/${post.slug}`,
+      // Posts are Japanese-only (Issue #23): link the Japanese article,
+      // never a non-existent /en/blog/<slug>.
+      href: `/blog/${post.slug}`,
+      tag: "Japanese only",
     })),
   ]
     .sort((a, b) => (a.date < b.date ? 1 : -1))
@@ -45,9 +53,7 @@ export default function EnglishTopPage() {
 
   return (
     <main id="main" className={cx(container({ size: "content" }), grid({ cols: 12, gap: 8 }))}>
-      <div
-        className={css({ gridColumn: { base: "1", md: "1 / span 7" }, order: { base: 1, md: 1 } })}
-      >
+      <div className={css({ gridColumn: { base: "1", md: "1 / span 7" } })}>
         <HomeHero
           id="en-hero-heading"
           label="A practical Discord community by samuido"
@@ -58,26 +64,7 @@ export default function EnglishTopPage() {
         />
       </div>
 
-      <div
-        className={css({
-          gridColumn: { base: "1", md: "8 / span 5" },
-          order: { base: 4, md: 2 },
-        })}
-      >
-        <HomeNowPanel
-          id="en-now-heading"
-          heading="Now"
-          latestLabel="Updates"
-          activity={{
-            label: IDOBATA_TIME.name,
-            note: `daily ${IDOBATA_TIME.time} JST`,
-            href: IDOBATA_TIME.path,
-          }}
-          latest={latest}
-        />
-      </div>
-
-      <div className={css({ gridColumn: "1 / -1", order: { base: 2, md: 3 } })}>
+      <div className={css({ gridColumn: { base: "1", md: "1 / -1" } })}>
         <HomeProjects
           heading="Projects"
           entries={PROJECTS.filter((project) => project.category === "tool").map((project) => ({
@@ -90,7 +77,7 @@ export default function EnglishTopPage() {
         />
       </div>
 
-      <div className={css({ gridColumn: "1 / -1", order: { base: 3, md: 4 } })}>
+      <div className={css({ gridColumn: { base: "1", md: "1 / -1" } })}>
         <HomeJoin
           heading="Join"
           links={[
@@ -105,6 +92,20 @@ export default function EnglishTopPage() {
               href: "/en/community/rules",
             },
           ]}
+        />
+      </div>
+
+      <div className={css({ gridColumn: { base: "1", md: "8 / span 5" }, gridRow: { md: "1" } })}>
+        <HomeNowPanel
+          id="en-now-heading"
+          heading="Now"
+          latestLabel="Updates"
+          activity={{
+            label: IDOBATA_TIME.name,
+            note: `daily ${IDOBATA_TIME.time} JST`,
+            href: "/en/activities/idobata-time",
+          }}
+          latest={latest}
         />
       </div>
     </main>

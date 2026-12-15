@@ -12,7 +12,7 @@
  * prefers-color-scheme; the site also persists an explicit choice in
  * localStorage, which is left untouched).
  */
-import { test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
@@ -41,8 +41,24 @@ for (const route of ROUTES) {
           mkdirSync(dir, { recursive: true });
 
           await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
-          await page.goto(route, { waitUntil: "networkidle" });
+          const response = await page.goto(route, { waitUntil: "networkidle" });
           await page.waitForTimeout(400);
+
+          // A capture is only evidence of a working page if the route
+          // actually rendered: HTTP success + main and footer present
+          // (issue #173 third-pass audit finding 2). An intentional 404
+          // must never be filed as route evidence — it is a defect.
+          const status = response?.status() ?? 0;
+          const presence = await page.evaluate(() => ({
+            hasMain: Boolean(document.querySelector("main")),
+            hasFooter: Boolean(document.querySelector("footer")),
+          }));
+          expect(
+            status,
+            `${route} [${vpName}/${themeName}] must respond with HTTP < 400 to be route evidence`,
+          ).toBeLessThan(400);
+          expect(presence.hasMain, `${route} must render a main landmark`).toBe(true);
+          expect(presence.hasFooter, `${route} must render the shared footer`).toBe(true);
 
           await page.screenshot({
             path: path.join(dir, `${slug}.full.jpg`),
