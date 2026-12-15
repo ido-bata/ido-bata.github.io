@@ -99,7 +99,8 @@
         "mobile/light/search.full.jpg": "9616918e539af1a9c2b31bd924899f9635be48b7",
         "mobile/light/welcome.full.jpg": "642f7a825ed68c76882d6c95dd1e3e59e13f1e2a"
       },
-      "note": "第4パス修正 (finding 1: en Home の宛先解決 / finding 4: DOM 順序=モバイル優先順) を含む候補 build。撮影器 (tests/e2e/screenshots.spec.ts) は HTTP status < 400 と main/footer の成立を検証し、404 を route 証跡に混入させない。src commit は manifest 自身を含む commit のため、manifest 直前の feat commit (= この images セットの撮影元 src) を candidates の親で参照。"
+      "note": "第4パス修正 (finding 1: en Home の宛先解決 / finding 4: DOM 順序=モバイル優先順) を含む候補 build。撮影器 (tests/e2e/screenshots.spec.ts) は HTTP status < 400 と main/footer の成立を検証し、404 を route 証跡に混入させない",
+      "srcCommit": "9472483ce46a93a4dc70971d801ebec0d788c905 (= この images セットの撮影元 src。manifest 自身は撮影後に docs commit で追記)"
     },
     "excluded": {
       "note": "en-blog-2026-12-12 (英語ブログ個別記事) は /en ツリーに存在しない route (posts は日本語のみ、en Home は日本語記事へリンクするよう修正済み)。404 キャプチャは route 証跡から除外・削除した (finding 1 / finding 2)。",
