@@ -319,38 +319,6 @@
     "route": "/en/activities/idobata-time",
     "viewportHeight": 823
   },
-  "en-blog-2026-12-12-v0-5-0-release.desktop.dark": {
-    "footerHeight": 0,
-    "footerLinks": 0,
-    "mainHeight": 0,
-    "pageHeight": 900,
-    "route": "/en/blog/2026-12-12-v0-5-0-release",
-    "viewportHeight": 900
-  },
-  "en-blog-2026-12-12-v0-5-0-release.desktop.light": {
-    "footerHeight": 0,
-    "footerLinks": 0,
-    "mainHeight": 0,
-    "pageHeight": 900,
-    "route": "/en/blog/2026-12-12-v0-5-0-release",
-    "viewportHeight": 900
-  },
-  "en-blog-2026-12-12-v0-5-0-release.mobile.dark": {
-    "footerHeight": 0,
-    "footerLinks": 0,
-    "mainHeight": 0,
-    "pageHeight": 823,
-    "route": "/en/blog/2026-12-12-v0-5-0-release",
-    "viewportHeight": 823
-  },
-  "en-blog-2026-12-12-v0-5-0-release.mobile.light": {
-    "footerHeight": 0,
-    "footerLinks": 0,
-    "mainHeight": 0,
-    "pageHeight": 823,
-    "route": "/en/blog/2026-12-12-v0-5-0-release",
-    "viewportHeight": 823
-  },
   "en-blog.desktop.dark": {
     "footerHeight": 146,
     "footerLinks": 7,

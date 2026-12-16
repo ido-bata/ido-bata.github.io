@@ -109,6 +109,41 @@
         "docs/spec/screenshots/redesign-0-7-0/after/mobile/light/en-blog-2026-12-12-v0-5-0-release.first.jpg"
       ]
     },
+    "fourthPassRenderIdentical": {
+      "contact_ja_en": {
+        "files": [
+          "desktop/light/contact.first.jpg",
+          "desktop/light/contact.full.jpg",
+          "desktop/dark/contact.first.jpg",
+          "mobile/light/contact.first.jpg",
+          "mobile/light/contact.full.jpg",
+          "mobile/dark/contact.first.jpg",
+          "desktop/light/en-contact.first.jpg",
+          "desktop/light/en-contact.full.jpg",
+          "mobile/light/en-contact.first.jpg",
+          "mobile/light/en-contact.full.jpg",
+          "desktop/dark/en-contact.first.jpg",
+          "mobile/dark/en-contact.first.jpg"
+        ],
+        "renderingEvidence": "src diff 4ebd2da..9472483 contact/page.tsx = import 行のみ。",
+        "sourceDelta": "使用していない import の削除のみ (DOM/CSS 不変)。"
+      },
+      "home_ja_en": {
+        "files": [
+          "desktop/light/home.first.jpg",
+          "desktop/light/home.full.jpg",
+          "desktop/dark/home.first.jpg",
+          "mobile/light/home.first.jpg",
+          "mobile/light/home.full.jpg",
+          "mobile/dark/home.first.jpg",
+          "mobile/dark/en.first.jpg",
+          "mobile/light/en.first.jpg"
+        ],
+        "renderingEvidence": "cmp after/<vp>/<theme>/<file> .screenshots-full/fourth-pass/... → identical",
+        "sourceDelta": "DOM 順序 = mobile 優先順への変更と desktop の明示 grid 行配置 (CSS order 廃止)。視覚出力は不変 — コミット済みファイルと第4パス候補 build の撮影がバイト一致 (cmp 検証)。"
+      },
+      "note": "第4パス (9472483) でソースに差分があるが、差分は描画に影響せず、第3パス画像と第4パス候補 build の描画が バイト一致することを cmp で確認済み (画像の再貼り替えは不要)。"
+    },
     "secondPassBuild": {
       "buildCommit": "063ee510d24af7c6d581276292033637f0d88bdd",
       "images": {
@@ -229,14 +264,6 @@
     },
     "thirdPassBuild": {
       "images": {
-        "desktop/dark/contact.first.jpg": {
-          "blob": "8ef197c99c9c28995f0d1def4372cfd214ca38aa",
-          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
-        },
-        "desktop/dark/en-contact.first.jpg": {
-          "blob": "89e7759808392d87dc508df56e6c5c386611f7bd",
-          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
-        },
         "desktop/dark/en-members.first.jpg": {
           "blob": "cb87d002247f685ba9c17c730912bd9b9a35c0c7",
           "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
@@ -248,10 +275,6 @@
         "desktop/dark/en-showcase.first.jpg": {
           "blob": "66221a3573cc63a192ff6fca71fc9ee808fc62ea",
           "capturedAt": "third-pass run 2 (src == 4ebd2da、以降この route のコード不変)"
-        },
-        "desktop/dark/home.first.jpg": {
-          "blob": "ffe770c721e27a64d0bbe494f73e9244e1abfd4a",
-          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
         },
         "desktop/dark/members.first.jpg": {
           "blob": "2978cd728de932f957da658a40f0ed7504abc5bc",
@@ -281,22 +304,6 @@
           "blob": "6f56e3a2e1bde09b72b41c5fc2773962f4029229",
           "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
         },
-        "desktop/light/contact.first.jpg": {
-          "blob": "16913b976b66cfa74d0d66fc0b87834b2e3f21b5",
-          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
-        },
-        "desktop/light/contact.full.jpg": {
-          "blob": "750b5101283d2bbc63bb318969953a0863e1675e",
-          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
-        },
-        "desktop/light/en-contact.first.jpg": {
-          "blob": "ec4ee87d3cb32841d5a63e090319209d9fbf4e08",
-          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
-        },
-        "desktop/light/en-contact.full.jpg": {
-          "blob": "5b310b5ad0d52ae1805b486177c11a85e17cf1be",
-          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
-        },
         "desktop/light/en-members.first.jpg": {
           "blob": "7e13e002e1202f2a9f00c07ece95ce499aebbe3c",
           "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
@@ -320,14 +327,6 @@
         "desktop/light/en-showcase.full.jpg": {
           "blob": "2adfeeb26212aa370203f52f6f04fb4aaae419f0",
           "capturedAt": "third-pass run 2 (src == 4ebd2da、以降この route のコード不変)"
-        },
-        "desktop/light/home.first.jpg": {
-          "blob": "16230b353ac9029fd244a1f5a499dbd9a84471f2",
-          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
-        },
-        "desktop/light/home.full.jpg": {
-          "blob": "c4a6f595332508ed9f161bf8ad1c8440318ecfbe",
-          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
         },
         "desktop/light/members.first.jpg": {
           "blob": "224666e1f46382369398c4a386da4fe4ad8613e3",
@@ -369,14 +368,6 @@
           "blob": "b082259e59498bd6cd2a7d5d460e33e6b2845bd4",
           "capturedAt": "third-pass run 2 (src == 4ebd2da、以降この route のコード不変)"
         },
-        "mobile/dark/contact.first.jpg": {
-          "blob": "33cebd5a556a50e6a6fc0f5cb4f3e8305d78fd11",
-          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
-        },
-        "mobile/dark/en-contact.first.jpg": {
-          "blob": "fd9b922c210096f74bcfc20c5af6ae8b0a1a4b62",
-          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
-        },
         "mobile/dark/en-members.first.jpg": {
           "blob": "bd1868f9c638c01f437426f0c3eecf269b8acff3",
           "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
@@ -388,14 +379,6 @@
         "mobile/dark/en-showcase.first.jpg": {
           "blob": "26aef02fd70dc2cd7f0c5f4a39b37650e2d22da0",
           "capturedAt": "third-pass run 2 (src == 4ebd2da、以降この route のコード不変)"
-        },
-        "mobile/dark/en.first.jpg": {
-          "blob": "0f1cfce43aa537631989095c3b113b9943c943eb",
-          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
-        },
-        "mobile/dark/home.first.jpg": {
-          "blob": "822fc8c32776774a7d8adf70d83628e78fc3e8f8",
-          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
         },
         "mobile/dark/members.first.jpg": {
           "blob": "23c741c88c04cecb331bd01113531418ffa316ce",
@@ -425,22 +408,6 @@
           "blob": "7e80e13acfd7d8ffe581b874d6a394c7f981681d",
           "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
         },
-        "mobile/light/contact.first.jpg": {
-          "blob": "a746cc63a975f4037b3803dda722895f46166326",
-          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
-        },
-        "mobile/light/contact.full.jpg": {
-          "blob": "1430e5302fed0c8c495af874f428c5586b6c6fb0",
-          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
-        },
-        "mobile/light/en-contact.first.jpg": {
-          "blob": "b792136ecadbddcf6c3e3e246c8e26ebe5d33bb5",
-          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
-        },
-        "mobile/light/en-contact.full.jpg": {
-          "blob": "b1fae5b39abcda91317c58377e96cb00f5fa1e96",
-          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
-        },
         "mobile/light/en-members.first.jpg": {
           "blob": "91fc7cdfcef605a766b56c30171ba586bd248c57",
           "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
@@ -464,18 +431,6 @@
         "mobile/light/en-showcase.full.jpg": {
           "blob": "3ac4faaa73f7fe91765966a57d48ca21ecbe91a4",
           "capturedAt": "third-pass run 2 (src == 4ebd2da、以降この route のコード不変)"
-        },
-        "mobile/light/en.first.jpg": {
-          "blob": "a14f73f981d21fb6e76a9856aab6c66f6be20dee",
-          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
-        },
-        "mobile/light/home.first.jpg": {
-          "blob": "f2d7f383ab5e42825b75362d3279d1edd106b980",
-          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
-        },
-        "mobile/light/home.full.jpg": {
-          "blob": "1a2fd883ea6cb67f6fb2078c35e5f04878ab71fb",
-          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
         },
         "mobile/light/members.first.jpg": {
           "blob": "8e7562799813dc4f4bcdd4e55120fb22efbd2494",
@@ -518,7 +473,8 @@
           "capturedAt": "third-pass run 2 (src == 4ebd2da、以降この route のコード不変)"
         }
       },
-      "note": "第3パスで撮影した候補画像。対象 route の src と共有 chrome は 063ee510..HEAD で不変 (git diff で確認) のため、第4パス候補と同一の描画結果。これらを「第4パスの新規撮影」とは表示しない。"
+      "note": "第3パスで撮影した候補画像。第4パスで route 固有コード・共有 chrome とも差分のない route のみを再利用として記録する (git diff 063ee510..9472483 で確認)。第4パスにソース差分がある route の画像は fourthPassRenderIdentical へ移した。",
+      "sourceDeltas": "対象 route の第4パス以降の差分: なし。"
     }
   }
 }

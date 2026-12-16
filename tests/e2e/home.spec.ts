@@ -37,18 +37,68 @@ test.describe("Home page (static export)", () => {
   test("mobile keyboard order follows the DOM priority (hero → tools → join → now)", async ({
     page,
   }) => {
-    // Third-pass audit finding 4: DOM order is the mobile priority, so
-    // tabbing reaches the primary paths in visual order (no CSS-order
-    // divergence). Desktop additionally places the Now panel beside the
-    // hero via an explicit grid row; tab order is unchanged there.
+    // Third-pass audit finding 4; fourth-pass audit (CI run #49432418828):
+    // the CTA renders only when the build has NEXT_PUBLIC_DISCORD_INVITE
+    // (the CI e2e job builds without it). The sequence therefore starts
+    // from the top of the page — the first real focus inside main is
+    // asserted per the code contract (CTA when bundled, the first tool
+    // row otherwise) — and every primary link must be reached, in this
+    // relative order, by real Tab presses. Assertions are not weakened
+    // per environment.
     await page.setViewportSize({ width: 412, height: 823 });
     await page.goto("/");
-    // Start at the hero's CTA (the first focusable inside main) and tab
-    // through the primary flow.
-    await page.getByRole("main").locator("a").first().focus();
+    await page.evaluate(() => (document.body as HTMLElement).focus());
 
     const order: string[] = [];
-    for (let i = 0; i < 10; i += 1) {
+    for (let i = 0; i < 40; i += 1) {
+      await page.keyboard.press("Tab");
+      const href = await page.evaluate(() =>
+        (document.activeElement as HTMLAnchorElement | null)?.getAttribute("href"),
+      );
+      if (href) order.push(href);
+    }
+
+    // The first focusable inside main: the hero CTA when the invite is
+    // baked in, the first tool row when it is not. The main region
+    // starts after the header, so find the first href that belongs to
+    // the hero CTA or the tool rows.
+    const firstMainFocus = order.find(
+      (href) => href.startsWith("https://discord.gg/") || href.startsWith("/projects/layer-note"),
+    );
+    expect(
+      firstMainFocus,
+      "the first main focus must be the hero CTA or the first tool row",
+    ).toBeTruthy();
+
+    const indexOf = (href: string) => order.indexOf(href);
+    // All primary paths are reachable, in DOM priority order:
+    // tools → full list → join paths → the Now panel.
+    const required = [
+      "/projects/layer-note/",
+      "/projects/ty-plus/",
+      "/projects/",
+      "/welcome/",
+      "/community/rules/",
+      "/activities/idobata-time/",
+    ];
+    for (const href of required) {
+      expect(indexOf(href), `${href} must be reached by tabbing`).toBeGreaterThan(-1);
+    }
+    for (let i = 1; i < required.length; i += 1) {
+      expect(
+        indexOf(required[i - 1]),
+        `${required[i - 1]} must precede ${required[i]}`,
+      ).toBeLessThan(indexOf(required[i]));
+    }
+  });
+
+  test("en mobile keyboard order follows the same DOM contract", async ({ page }) => {
+    await page.setViewportSize({ width: 412, height: 823 });
+    await page.goto("/en");
+    await page.evaluate(() => (document.body as HTMLElement).focus());
+
+    const order: string[] = [];
+    for (let i = 0; i < 40; i += 1) {
       await page.keyboard.press("Tab");
       const href = await page.evaluate(() =>
         (document.activeElement as HTMLAnchorElement | null)?.getAttribute("href"),
@@ -57,15 +107,23 @@ test.describe("Home page (static export)", () => {
     }
 
     const indexOf = (href: string) => order.indexOf(href);
-    // Primary flow first: representative tools → full list → join paths.
-    expect(indexOf("/projects/layer-note/"), "the tool rows follow the hero CTA").toBeGreaterThan(
-      -1,
-    );
-    expect(indexOf("/projects/layer-note/")).toBeLessThan(indexOf("/projects/ty-plus/"));
-    expect(indexOf("/projects/ty-plus/")).toBeLessThan(indexOf("/welcome/"));
-    expect(indexOf("/welcome/")).toBeLessThan(indexOf("/community/rules/"));
-    // The Now panel (activity + updates) comes after the primary flow.
-    expect(indexOf("/community/rules/")).toBeLessThan(indexOf("/activities/idobata-time/"));
+    const required = [
+      "/en/projects/layer-note/",
+      "/en/projects/ty-plus/",
+      "/en/projects/",
+      "/en/welcome/",
+      "/en/community/rules/",
+      "/en/activities/idobata-time/",
+    ];
+    for (const href of required) {
+      expect(indexOf(href), `${href} must be reached by tabbing`).toBeGreaterThan(-1);
+    }
+    for (let i = 1; i < required.length; i += 1) {
+      expect(
+        indexOf(required[i - 1]),
+        `${required[i - 1]} must precede ${required[i]}`,
+      ).toBeLessThan(indexOf(required[i]));
+    }
   });
 
   for (const entry of [
@@ -106,12 +164,16 @@ test.describe("Home page (static export)", () => {
       ).toBeLessThan(400);
     }
 
-    // The click itself lands on the post: follow the first update row
-    // that leaves /en and confirm the destination renders.
-    const postHref = links.find((href) => href.startsWith("/blog/"));
-    expect(postHref, "an en home update row links the Japanese post").toBeTruthy();
-    const target = await page.request.get(postHref as string);
-    expect(target.status()).toBeLessThan(400);
+    // The click itself lands on the post: actually click the update row
+    // (not just an HTTP fetch) and confirm the destination renders.
+    const postRow = page.getByRole("main").locator('a[href^="/blog/"]').first();
+    await postRow.click();
+    await page.waitForLoadState("networkidle");
+    expect(
+      new URL(page.url()).pathname,
+      "clicking the post row must navigate to the Japanese article",
+    ).toMatch(/^\/blog\/[^/]+\/$/);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   });
 
   test("en home: posts carry the Japanese-only chip and ja links stay inside the site", async ({

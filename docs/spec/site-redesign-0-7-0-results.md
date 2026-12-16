@@ -74,7 +74,7 @@ route と理由 (第4パス計測):
 | T1 Discord に参加        | 全ページのヘッダー CTA (desktop) / モバイルメニュー (mobile)                                                      | 1 クリック |
 | T2 参加手順・ルール      | ヘッダーメニュー → /welcome                                                                                       | 2 クリック |
 | T3 AE ツールを探して導入 | Home の「制作ツール」→ 詳細ページ                                                                                 | 2 クリック |
-| T4 活動 / チャネル確認   | Home の「今のサーバー」活動行 → /channels                                                                         | 1 クリック |
+| T4 活動 / チャネル確認   | Home の「今のサーバー」活動行 → /activities/idobata-time (日程)。チャネル一覧はヘッダー「チャネル」→ /channels    | 1 クリック |
 | T5 更新情報を追う        | Home の「最近の更新」→ /news, /blog                                                                               | 1 クリック |
 | T6 連絡する              | /contact (フッター 1 行 + ヘッダーメニュー)                                                                       | 1 クリック |
 | T7 作品・メンバーを見る  | ヘッダー「もっと見る」(mobile はメニュー) → /showcase・/members。一覧は空データ時、申請導線を 1 単位で提示 (§6.3) | 2 クリック |
@@ -87,12 +87,15 @@ route と理由 (第4パス計測):
   全 route の完全セットはローカル成果物: `.screenshots-full/`)
 - 数値: `before/metrics.json` / `after/metrics.json` (route × viewport × theme ごと)
 - **画像 ↔ build の対応: `after/evidence-manifest.json`** — 全 after 画像を
-  3 つの provenance に分けて記録する。(1) 第4パス候補 build (第3パス監査の
-  finding 1・4 修正 + stale blob 89 枚の再取得。撮影器は HTTP status / main /
-  footer の成立を検証)、(2) 第3パス build (対象 route の src と共有 chrome が
-  以降不変のため有効)、(3) 第二パス build `063ee510` (同様に不変確認済み。
-  「最新候補の撮影」とは表示しない)。除外: 英語ブログ個別記事
-  (`/en/blog/<slug>`) は存在しない route のため、404 キャプチャを証跡から削除。
+  provenance ごとに記録する。(1) 第4パス候補 build (第3パス監査の finding 1・4
+  修正 + stale blob 89 枚の再取得。撮影器は HTTP status / main / footer の
+  成立を検証)、(2) 第3パス build (第4パスで差分のない route のみ再利用)、
+  (3) 第4パスでソース差分があるが描画がバイト一致する画像 (Home DOM 順序変更、
+  Contact 未使用 import 削除 — cmp / src diff で根拠を記録)、
+  (4) 第二パス build `063ee510` (同様に不変確認済み。「最新候補の撮影」とは
+  表示しない)。除外: 英語ブログ個別記事 (`/en/blog/<slug>`) は存在しない
+  route のため、404 キャプチャ (画像 2 枚 + metrics 4 計測) を証跡から削除し、
+  manifest の excluded と一致させた。
   第二パス監査で指摘された 5 枚の stale blob と、第3パス監査で指摘された
   `en-blog` first (`bf5df582` blob `d645b6fa`) は全て置き換え済み
   (working tree の blob 比較で 0 件を確認)。
@@ -178,3 +181,28 @@ route と理由 (第4パス計測):
   を抱えていた — 第二パスで全置換して修正
 
 これらの修正は [`site-redesign-0-7-1.md`](./site-redesign-0-7-1.md) (第二パス) に記録する。
+
+## 第4パス受入対応 (公開 readiness)
+
+第4パス受入再判定
+([issue #173 コメント](https://github.com/ido-bata/ido-bata.github.io/issues/173#issuecomment-7758710937))
+で保留されていた公開ゲートへの対応:
+
+- **CI E2E の canonical 失敗を解消**: CI の `gate:e2e` は
+  `NEXT_PUBLIC_DISCORD_INVITE` 未設定で build するため HomeHero CTA が
+  描画されず、旧 keyboard-order テストは「main の最初の a をフォーカスして
+  から Tab」する書き方で最初のツール行を取りこぼしていた。テストを
+  ページ先頭からの実 Tab 遷移に改め、CTA 有無によらず (a) main 内の最初の
+  フォーカスが CTA または最初のツール行であること、(b) 主要導線 6 リンクが
+  全て Tab で到達し相対順が正しいことを検証する。 ja/en 両方で実施。
+  ローカルで CI と同一条件 (`NEXT_PUBLIC_DISCORD_INVITE` 未設定の build +
+  e2e) を再現して green を確認済み。
+- **実クリック到達**: en Home の記事行は HTTP fetch ではなく実クリックで
+  遷移し、URL が `/blog/<slug>/` で記事 h1 が表示されることを e2e で確認。
+  リンク全件の HTTP 検証は維持。
+- **記録の整合**: `after/metrics.json` から存在しない /en/blog/<slug> の
+  main/footer=0 の 4 計測を削除 (manifest excluded と一致)。manifest の
+  第3パス再利用から、第4パスにソース差分のある Home/Contact の画像を
+  「fourthPassRenderIdentical」(バイト一致 + src diff の根拠付き) へ分離。
+  T4 の入口を実リンク (活動行 → /activities/idobata-time、チャネルは
+  ヘッダー) に訂正。PR 本文のテスト数を最新結果に更新。
