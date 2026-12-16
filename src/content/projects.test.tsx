@@ -234,24 +234,31 @@ describe("Projects page (/projects)", () => {
     }
   });
 
-  it("announces the project count on the page", () => {
+  it("removes the page-information rail (spec §6.1)", () => {
     render(<ProjectsPage />);
-    expect(screen.getByText(String(PROJECTS.length))).toBeTruthy();
+    // 件数・カテゴリ数・並び順の自己記述ブロックは全廃 — 件数は一覧そのものが示す。
+    expect(screen.queryByLabelText("ページ情報")).toBeNull();
   });
 });
 
 describe("Project detail page", () => {
   it.each(PROJECTS.map((project) => [project.slug, project] as const))(
-    "renders the full detail page for %s",
+    "renders the §6.2 detail template for %s",
     (_, project) => {
       render(<ProjectDetailPage project={project} />);
 
       expect(screen.getByRole("heading", { level: 1, name: project.name })).toBeTruthy();
-      expect(screen.getByRole("heading", { level: 2, name: "できること" })).toBeTruthy();
-      expect(screen.getByRole("heading", { level: 2, name: "対象者と利用例" })).toBeTruthy();
+      expect(screen.getByRole("heading", { level: 2, name: "概要" })).toBeTruthy();
+      expect(screen.getByRole("heading", { level: 2, name: "使い方・導入" })).toBeTruthy();
+      expect(screen.getByRole("heading", { level: 2, name: "現状と制約" })).toBeTruthy();
       if (project.category === "dev-platform") {
         expect(screen.getByRole("heading", { level: 2, name: "AE開発基盤の関係" })).toBeTruthy();
       }
+
+      // Second pass: the meta line is gone. The audience appears once,
+      // as a 対象: line at the top of the 概要 section.
+      expect(screen.getByText(`対象: ${project.audience.join("、")}`)).toBeTruthy();
+      expect(screen.queryByText("ステータス")).toBeNull();
 
       for (const link of project.links) {
         const anchors = screen.getAllByRole("link", { name: link.label });
@@ -265,6 +272,17 @@ describe("Project detail page", () => {
         ).toBe(true);
       }
 
+      // No factual detail field may be dropped by the redesign — only
+      // the panel chrome around them.
+      for (const feature of project.features) {
+        expect(screen.getByText(feature)).toBeTruthy();
+      }
+      for (const useCase of project.useCases ?? []) {
+        expect(screen.getByText(useCase)).toBeTruthy();
+      }
+      for (const item of project.environment ?? []) {
+        expect(screen.getByText(item)).toBeTruthy();
+      }
       expect(screen.getByText(project.status)).toBeTruthy();
       if (project.distribution) {
         expect(screen.getByText(project.distribution)).toBeTruthy();

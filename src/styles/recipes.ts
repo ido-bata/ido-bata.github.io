@@ -44,7 +44,7 @@ export const button = cva({
   variants: {
     variant: {
       solid: {
-        bg: "accent.DEFAULT",
+        bg: "accent",
         color: "accent.fg",
         // solid CTA の hover は accent の暗い側 (`accent.700`) に落とす。
         // `bg.muted` を使うと light theme で薄 neutral 上に白文字となり
@@ -55,13 +55,13 @@ export const button = cva({
       },
       outline: {
         bg: "bg.canvas",
-        color: "fg.DEFAULT",
+        color: "fg",
         borderColor: "border",
         _hover: { bg: "bg.subtle" },
       },
       ghost: {
         bg: "transparent",
-        color: "fg.DEFAULT",
+        color: "fg",
         _hover: { bg: "bg.subtle" },
       },
     },
@@ -84,7 +84,7 @@ export const button = cva({
 export const surface = cva({
   base: {
     bg: "bg.canvas",
-    color: "fg.DEFAULT",
+    color: "fg",
     borderRadius: "lg",
     border: "1px solid",
     borderColor: "border",
@@ -173,7 +173,7 @@ export const section = cva({
       flow: {
         alignItems: "flex-start",
         gap: { base: "6", md: "8" },
-        py: { base: "14", md: "24" },
+        py: { base: "10", md: "16" },
       },
       prose: {
         alignItems: "flex-start",

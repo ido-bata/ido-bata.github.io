@@ -10,13 +10,12 @@ import { japanesePageAlternates } from "@/lib/i18n";
 /**
  * /community/rules - サーバルール / ガイドライン
  *
- * Composes the shared layout recipes (`container content` / `grid` /
- * `section` / `stack`) so the page-edge alignment matches the home
- * page. Page-opening band is a left-aligned 12-col split (left rail:
- * eyebrow → h1 → lede; right rail: page metadata surface) instead of
- * a centred hero. Reading rhythm stays comfortable because the inner
- * prose is capped via the `<RuleSectionView>` card width inside the
- * long-form sub-flow.
+ * Composes the shared layout recipes (`container content` / `section` /
+ * `stack`) so the page-edge alignment matches the home page. Page-opening
+ * band is a simple flow band (eyebrow → h1 → lede) — the「ページ情報」
+ * metadata rail was removed in the v0.7.0 redesign (spec §2 / issue #173).
+ * Reading rhythm stays comfortable because the inner prose is capped via
+ * the `<RuleSectionView>` card width inside the long-form sub-flow.
  *
  * The Section / ChannelCard renderers are shared with the English twin
  * (`src/app/(en)/en/community/rules/page.tsx`) via
@@ -56,84 +55,44 @@ export default function CommunityRulesPage() {
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: "サーバルール" }]} />
 
       <header className={cx(section({ variant: "flow" }))}>
-        <div className={cx(grid({ cols: 12, gap: 6 }))}>
-          <div className={cx(stack({ gap: 4 }), css({ gridColumn: { base: "1", md: "span 7" } }))}>
-            <p
-              className={css({
-                fontSize: "xs",
-                fontWeight: "medium",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "fg.muted",
-              })}
-            >
-              Community
-            </p>
-            <h1
-              className={css({
-                fontSize: { base: "3xl", md: "4xl" },
-                fontWeight: "bold",
-                lineHeight: "tight",
-                letterSpacing: "-0.02em",
-                color: "fg.DEFAULT",
-              })}
-            >
-              サーバルール / ガイドライン
-            </h1>
-            <p
-              className={css({
-                fontSize: "md",
-                color: "fg.muted",
-                lineHeight: "relaxed",
-                maxW: "48ch",
-              })}
-            >
-              サーバーを制作や開発に使い続けるための、基本的なふるまいと運用をまとめています。
-            </p>
-          </div>
-
-          <aside
-            aria-label="ページ情報"
-            className={cx(
-              stack({ gap: 3 }),
-              css({
-                gridColumn: { base: "1", md: "span 5" },
-                bg: "bg.subtle",
-                borderRadius: "lg",
-                padding: { base: "5", md: "6" },
-                alignSelf: "stretch",
-              }),
-            )}
+        <div
+          className={cx(
+            stack({ gap: 4 }),
+            css({ gridColumn: { base: "1", md: "span 7" }, maxW: "64ch" }),
+          )}
+        >
+          <p
+            className={css({
+              fontSize: "xs",
+              fontWeight: "medium",
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              color: "fg.muted",
+            })}
           >
-            <p
-              className={css({
-                fontSize: "xs",
-                fontWeight: "medium",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "fg.subtle",
-              })}
-            >
-              ページ情報
-            </p>
-            <dl
-              className={css({
-                display: "grid",
-                gridTemplateColumns: "auto 1fr",
-                columnGap: "4",
-                rowGap: "3",
-                margin: 0,
-                fontSize: "sm",
-              })}
-            >
-              <dt className={css({ color: "fg.muted" })}>最終更新</dt>
-              <dd className={css({ color: "fg.DEFAULT", fontFamily: "mono", margin: 0 })}>
-                {rules.lastUpdated}
-              </dd>
-              <dt className={css({ color: "fg.muted" })}>関連</dt>
-              <dd className={css({ color: "fg.DEFAULT", margin: 0 })}>行動規範 / プライバシー</dd>
-            </dl>
-          </aside>
+            Community
+          </p>
+          <h1
+            className={css({
+              fontSize: { base: "3xl", md: "4xl" },
+              fontWeight: "bold",
+              lineHeight: "tight",
+              letterSpacing: "-0.02em",
+              color: "fg",
+            })}
+          >
+            サーバルール / ガイドライン
+          </h1>
+          <p
+            className={css({
+              fontSize: "md",
+              color: "fg.muted",
+              lineHeight: "relaxed",
+              maxW: "48ch",
+            })}
+          >
+            サーバーを制作や開発に使い続けるための、基本的なふるまいと運用をまとめています。
+          </p>
         </div>
       </header>
 
@@ -167,7 +126,7 @@ export default function CommunityRulesPage() {
                   className={css({
                     fontSize: { base: "xl", md: "2xl" },
                     fontWeight: "semibold",
-                    color: "fg.DEFAULT",
+                    color: "fg",
                     lineHeight: "tight",
                     letterSpacing: "-0.01em",
                   })}

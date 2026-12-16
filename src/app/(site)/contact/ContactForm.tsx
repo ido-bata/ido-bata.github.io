@@ -35,8 +35,8 @@ const errorColor = { base: "#dc2626", _darkTheme: "#f87171" } as const;
  * Posts to the build-time-configured external form endpoint
  * (`NEXT_PUBLIC_CONTACT_FORM_ENDPOINT`, Formspree-compatible). The
  * component itself never decides the endpoint — it receives it as a
- * prop from the server page. When the prop is absent the page renders
- * `ContactFormFallback` instead, so this component only ever runs in
+ * prop from the server page. When the prop is absent the page renders the
+ * channel cards only — no form section, so this component only ever runs in
  * endpoint mode.
  *
  * All visitor-facing copy arrives via the `copy` prop (Japanese
@@ -157,7 +157,7 @@ export function ContactForm({
           <div key={field.id} className={cx(stack({ gap: 1 }))}>
             <label
               htmlFor={field.id}
-              className={css({ fontSize: "sm", fontWeight: "medium", color: "fg.DEFAULT" })}
+              className={css({ fontSize: "sm", fontWeight: "medium", color: "fg" })}
             >
               {copy.fieldLabels[field.name]}
             </label>
@@ -176,7 +176,7 @@ export function ContactForm({
                   width: "100%",
                   padding: "3",
                   fontSize: "md",
-                  color: "fg.DEFAULT",
+                  color: "fg",
                   bg: "bg.canvas",
                   border: "1px solid",
                   borderColor: hasError ? errorColor : "border",
@@ -200,7 +200,7 @@ export function ContactForm({
                   height: "10",
                   paddingX: "3",
                   fontSize: "md",
-                  color: "fg.DEFAULT",
+                  color: "fg",
                   bg: "bg.canvas",
                   border: "1px solid",
                   borderColor: hasError ? errorColor : "border",
@@ -253,7 +253,7 @@ export function ContactForm({
           fontSize: "sm",
           fontWeight: "medium",
           borderRadius: "full",
-          bg: "accent.DEFAULT",
+          bg: "accent",
           color: "accent.fg",
           cursor: status === "submitting" ? "wait" : "pointer",
         })}
@@ -265,10 +265,10 @@ export function ContactForm({
         <a
           href={CONTACT_FORM_PRIVACY_HREF}
           className={css({
-            color: "fg.DEFAULT",
+            color: "fg",
             textDecoration: "underline",
             textDecorationColor: "border",
-            _hover: { color: "accent.DEFAULT" },
+            _hover: { color: "accent" },
           })}
         >
           {copy.privacyLabel}

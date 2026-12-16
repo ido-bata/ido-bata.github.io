@@ -215,7 +215,7 @@ export function SearchClient({
           height: "12",
           paddingX: "5",
           fontSize: "md",
-          color: "fg.DEFAULT",
+          color: "fg",
           bg: "bg.canvas",
           border: "1px solid",
           borderColor: "border",
@@ -223,7 +223,7 @@ export function SearchClient({
           _placeholder: { color: "fg.subtle" },
           _focusVisible: {
             outline: "2px solid",
-            outlineColor: "accent.DEFAULT",
+            outlineColor: "accent",
             outlineOffset: "1px",
           },
         })}
@@ -259,7 +259,7 @@ export function SearchClient({
                   display: "block",
                   fontSize: "md",
                   fontWeight: "medium",
-                  color: "fg.DEFAULT",
+                  color: "fg",
                   textDecoration: "none",
                   _hover: { textDecoration: "underline" },
                 })}

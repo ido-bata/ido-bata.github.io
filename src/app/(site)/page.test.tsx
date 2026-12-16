@@ -1,56 +1,154 @@
-import { describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import { cleanup, render, screen } from "@testing-library/react";
 import Home from "./page";
-import { FEATURED_PROJECTS } from "@/content/projects";
+import { IDOBATA_TIME } from "@/content/activities";
+import { PROJECTS } from "@/content/projects";
+import { getNewsSortedByDateDesc } from "@/content/news";
+import { getPublishedPosts } from "@/content/posts";
 
 describe("Home page", () => {
-  it("renders site navigation before newcomer guidance", () => {
+  afterEach(cleanup);
+
+  it("renders the second-pass structure: hero + 今のサーバー panel → 制作ツール → 参加", () => {
     render(<Home />);
 
-    expect(screen.getByRole("heading", { level: 1, name: /いど端/ })).toBeTruthy();
-    expect(screen.getByRole("heading", { level: 2, name: "使えるもの" })).toBeTruthy();
-    // The featured row is curation-driven (HOMEPAGE_FEATURED_PROJECT_SLUGS),
-    // so assert that exactly the curated projects appear — not a fixed
-    // pair of names.
-    for (const project of FEATURED_PROJECTS) {
+    expect(screen.getByRole("heading", { level: 1, name: "いど端" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "今のサーバー" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "制作ツール" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "参加" })).toBeTruthy();
+    // 活動 lives inside the panel as a linked row (no own group label).
+    const activity = screen
+      .getAllByRole("link")
+      .find((element) => element.getAttribute("href") === IDOBATA_TIME.path);
+    expect(activity?.textContent).toContain(IDOBATA_TIME.name);
+  });
+
+  it("keeps DOM order = the mobile priority: hero → 制作ツール → 参加 → 今のサーバー", () => {
+    // Third-pass audit finding 4: no CSS `order` reordering — the tab
+    // and reading order on mobile must equal the visual order, and on
+    // desktop the panel is placed beside the hero by grid placement.
+    render(<Home />);
+
+    const main = screen.getByRole("main");
+    const topChild = (element: HTMLElement): HTMLElement => {
+      let node = element;
+      while (node.parentElement && node.parentElement !== main) {
+        node = node.parentElement;
+      }
+      return node;
+    };
+
+    const nodes = [
+      screen.getByRole("heading", { level: 1, name: "いど端" }),
+      screen.getByRole("heading", { level: 2, name: "制作ツール" }),
+      screen.getByRole("heading", { level: 2, name: "参加" }),
+      screen.getByRole("heading", { level: 2, name: "今のサーバー" }),
+    ].map((heading) => topChild(heading));
+
+    for (let i = 1; i < nodes.length; i += 1) {
       expect(
-        screen.getByRole("link", { name: new RegExp(project.name) }).getAttribute("href"),
-      ).toBe(`/projects/${project.slug}`);
+        nodes[i - 1].compareDocumentPosition(nodes[i]) & Node.DOCUMENT_POSITION_FOLLOWING,
+        `top-level block ${i - 1} must precede ${i} in DOM order`,
+      ).toBeTruthy();
     }
-    expect(screen.getAllByRole("link", { name: /いど端 底力 タイム/ }).length).toBeGreaterThan(0);
-    expect(
-      screen.getByRole("link", { name: "すべてのプロジェクトを見る" }).getAttribute("href"),
-    ).toBe("/projects");
-    // CommunityVisual now also renders "samuido" as a chat author,
-    // so the administrator name appears twice on the page — once in
-    // the activity mockup, once in the People & source card. Check
-    // presence rather than uniqueness.
-    expect(screen.getAllByText("samuido").length).toBeGreaterThan(0);
-    expect(screen.getByRole("link", { name: /GitHubリポジトリ/ })).toBeTruthy();
+  });
 
-    expect(screen.getByRole("heading", { level: 2, name: "チャネルから探す" })).toBeTruthy();
+  it("shows a merged chronological update list in the panel", () => {
+    render(<Home />);
 
-    // The "Reference" section uses h3 for each reference card
-    // (News / Welcome / Guide) — they sit one level below the
-    // page-opening section h2s, so they read as siblings of the
-    // wider section band rather than parallel sections.
-    expect(screen.getByRole("heading", { level: 3, name: /最新の動き/ })).toBeTruthy();
-    expect(screen.getByRole("heading", { level: 3, name: /ルール・ガイドライン/ })).toBeTruthy();
+    // news + blog merged, newest first, three entries.
+    const expected = [
+      ...getNewsSortedByDateDesc().map((item) => ({
+        date: item.date,
+        title: item.title,
+        href: "/news",
+      })),
+      ...getPublishedPosts().map((post) => ({
+        date: post.date,
+        title: post.title,
+        href: `/blog/${post.slug}`,
+      })),
+    ]
+      .sort((a, b) => (a.date < b.date ? 1 : -1))
+      .slice(0, 3);
 
-    const labels = ["初めての方へ", "すべてのチャネルを見る"];
-    for (const label of labels) {
-      const matches = screen.getAllByRole("link", { name: new RegExp(label) });
-      expect(matches.length).toBeGreaterThanOrEqual(1);
+    const panelRows = screen
+      .getAllByRole("link")
+      .filter(
+        (element) =>
+          element.getAttribute("href") === "/news" ||
+          element.getAttribute("href")?.startsWith("/blog/"),
+      );
+    expect(panelRows).toHaveLength(3);
+    for (const item of expected) {
+      expect(
+        panelRows.find((element) => element.textContent?.includes(item.title)),
+        `${item.title} must be in the merged chronological list`,
+      ).toBeTruthy();
     }
+  });
+
+  it("lists the representative tools (short functional label) and links the full list", () => {
+    render(<Home />);
+
+    const tools = PROJECTS.filter((project) => project.category === "tool");
+    for (const project of tools) {
+      const link = screen
+        .getAllByRole("link")
+        .find((element) => element.getAttribute("href") === `/projects/${project.slug}`);
+      expect(link, `${project.slug} must be linked from the list`).toBeTruthy();
+      expect(link?.textContent).toContain(project.name);
+      expect(link?.textContent).toContain(project.listLabel);
+      // The home page shows the short label, never the long summary.
+      expect(link?.textContent).not.toContain(project.summary);
+    }
+    // Server infrastructure is not a tool on the home page.
+    for (const project of PROJECTS.filter((p) => p.category === "community")) {
+      expect(
+        screen
+          .getAllByRole("link")
+          .some((element) => element.getAttribute("href") === `/projects/${project.slug}`),
+      ).toBe(false);
+    }
+    // …and the way into the full list is one link.
+    expect(screen.getByRole("link", { name: "すべてのプロジェクト" })).toBeTruthy();
+  });
+
+  it("keeps the recurring activity as one line linked to its page", () => {
+    render(<Home />);
+
+    const link = screen
+      .getAllByRole("link")
+      .find((element) => element.getAttribute("href") === IDOBATA_TIME.path);
+    expect(link).toBeTruthy();
+    expect(link?.textContent).toContain(IDOBATA_TIME.name);
+    expect(link?.textContent).toContain(IDOBATA_TIME.time);
+  });
+
+  it("renders the newcomer guide and rules links in the 参加 section", () => {
+    render(<Home />);
+
+    expect(screen.getByRole("link", { name: "初めての方へ" }).getAttribute("href")).toBe(
+      "/welcome",
+    );
+    expect(screen.getByRole("link", { name: "ルール・ガイドライン" }).getAttribute("href")).toBe(
+      "/community/rules",
+    );
+  });
+
+  it("does not render a Discord preview or the channel category chips", () => {
+    render(<Home />);
+
+    // The Discord chat mockup is gone — its sample message must not remain.
+    expect(screen.queryByText(/VSCodeのUXデザイン/)).toBeNull();
+    // The 12 same-destination category chips are gone.
+    expect(screen.queryByText("チャネルカテゴリ")).toBeNull();
   });
 
   it("hides the Discord CTA when NEXT_PUBLIC_DISCORD_INVITE is unset", () => {
     render(<Home />);
-    // env is not set in the unit-test environment, so no Discord CTA
-    // pointing at an external invite URL should appear inside <main>.
-    const ctaButtons = screen.queryAllByRole("link", {
-      name: /Discord サーバに参加/,
-    });
-    expect(ctaButtons).toHaveLength(0);
+
+    const cta = screen.queryAllByRole("link", { name: /Discord サーバに参加/ });
+    expect(cta).toHaveLength(0);
   });
 });

@@ -76,7 +76,7 @@ export function EventCard({
         <Link
           href={`/events/${event.slug}`}
           className={css({
-            color: "fg.DEFAULT",
+            color: "fg",
             textDecoration: "none",
             _hover: { textDecoration: "underline", textUnderlineOffset: "2px" },
           })}

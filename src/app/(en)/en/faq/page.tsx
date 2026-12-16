@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { css, cx } from "@/styled-system/css";
-import { container, grid, section, stack } from "@/styles/recipes";
+import { container, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { DiscordJoinButton } from "@/components/DiscordJoinButton";
@@ -31,89 +31,46 @@ export default function FaqPageEn() {
       <Breadcrumb items={[{ href: "/en/", label: "Home" }, { label: "FAQ" }]} />
 
       <section aria-labelledby="faq-heading" className={cx(section({ variant: "flow" }))}>
-        <div className={cx(grid({ cols: 12, gap: 6 }))}>
-          <div className={cx(stack({ gap: 4 }), css({ gridColumn: { base: "1", md: "span 7" } }))}>
-            <p
-              className={css({
-                fontSize: "xs",
-                fontWeight: "medium",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "fg.muted",
-              })}
-            >
-              FAQ
-            </p>
-            <h1
-              id="faq-heading"
-              className={css({
-                fontSize: { base: "3xl", md: "4xl" },
-                fontWeight: "bold",
-                lineHeight: "tight",
-                letterSpacing: "-0.02em",
-                color: "fg.DEFAULT",
-              })}
-            >
-              Frequently asked questions
-            </h1>
-            <p
-              className={css({
-                fontSize: "md",
-                color: "fg.muted",
-                lineHeight: "relaxed",
-                maxW: "48ch",
-              })}
-            >
-              Questions and answers that come up often, from the operations side and from members
-              alike — how the community is run, the server rules, how to join, and more. New Q&amp;A
-              entries are added once they have been settled in the day-to-day running of the server.
-            </p>
-          </div>
-
-          <aside
-            aria-label="Page information"
-            className={cx(
-              stack({ gap: 3 }),
-              css({
-                gridColumn: { base: "1", md: "span 5" },
-                bg: "bg.subtle",
-                borderRadius: "lg",
-                padding: { base: "5", md: "6" },
-                border: "1px solid",
-                borderColor: "border.subtle",
-                alignSelf: "stretch",
-              }),
-            )}
+        <div
+          className={cx(
+            stack({ gap: 4 }),
+            css({ gridColumn: { base: "1", md: "span 7" }, maxW: "64ch" }),
+          )}
+        >
+          <p
+            className={css({
+              fontSize: "xs",
+              fontWeight: "medium",
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              color: "fg.muted",
+            })}
           >
-            <p
-              className={css({
-                fontSize: "xs",
-                fontWeight: "medium",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "fg.subtle",
-              })}
-            >
-              Page information
-            </p>
-            <dl
-              className={css({
-                display: "grid",
-                gridTemplateColumns: "auto 1fr",
-                columnGap: "4",
-                rowGap: "3",
-                margin: 0,
-                fontSize: "sm",
-              })}
-            >
-              <dt className={css({ color: "fg.muted" })}>Entries</dt>
-              <dd className={css({ color: "fg.DEFAULT", margin: 0 })}>{FAQ_ITEMS_EN.length}</dd>
-              <dt className={css({ color: "fg.muted" })}>Order</dt>
-              <dd className={css({ color: "fg.DEFAULT", margin: 0 })}>
-                Questions before joining first
-              </dd>
-            </dl>
-          </aside>
+            FAQ
+          </p>
+          <h1
+            id="faq-heading"
+            className={css({
+              fontSize: { base: "3xl", md: "4xl" },
+              fontWeight: "bold",
+              lineHeight: "tight",
+              letterSpacing: "-0.02em",
+              color: "fg",
+            })}
+          >
+            Frequently asked questions
+          </h1>
+          <p
+            className={css({
+              fontSize: "md",
+              color: "fg.muted",
+              lineHeight: "relaxed",
+              maxW: "48ch",
+            })}
+          >
+            Questions and answers that come up often, from the operations side and from members
+            alike — how the community is run, the server rules, how to join, and more.
+          </p>
         </div>
       </section>
 

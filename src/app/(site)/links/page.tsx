@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { css, cx } from "@/styled-system/css";
-import { container, grid, section, stack } from "@/styles/recipes";
+import { container, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { EXTERNAL_LINKS } from "@/content/links";
@@ -14,14 +14,17 @@ export const metadata: Metadata = {
 };
 
 /**
- * /links — external platform links.
+ * /links — compatibility page for external platform links.
+ *
+ * The canonical content (運営 / 理念 / サイト情報) now lives on /about;
+ * this page stays as the compact list of the same links (URL 維持,
+ * spec §3): one row per link with a one-line purpose. The former
+ * 「ページ情報」 rail is removed per spec §6.1.
  *
  * `EXTERNAL_LINKS` contains only accounts / sites whose existence is
  * verified (see `src/content/links.ts` for the verification notes and
  * fetch date). Icons are Material Icons ligatures via the
  * project-wide `MaterialIcon` component.
- *
- * Refs: issue #48.
  */
 export default function LinksPage() {
   return (
@@ -29,82 +32,40 @@ export default function LinksPage() {
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: "リンク集" }]} />
 
       <section aria-labelledby="links-heading" className={cx(section({ variant: "flow" }))}>
-        <div className={cx(grid({ cols: 12, gap: 6 }))}>
-          <div className={cx(stack({ gap: 4 }), css({ gridColumn: { base: "1", md: "span 7" } }))}>
-            <p
-              className={css({
-                fontSize: "xs",
-                fontWeight: "medium",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "fg.muted",
-              })}
-            >
-              Links
-            </p>
-            <h1
-              id="links-heading"
-              className={css({
-                fontSize: { base: "3xl", md: "4xl" },
-                fontWeight: "bold",
-                lineHeight: "tight",
-                letterSpacing: "-0.02em",
-                color: "fg.DEFAULT",
-              })}
-            >
-              リンク集
-            </h1>
-            <p
-              className={css({
-                fontSize: "md",
-                color: "fg.muted",
-                lineHeight: "relaxed",
-                maxW: "48ch",
-              })}
-            >
-              いど端に関係する外部サービス・アカウントへのリンクです。実在を確認できたものだけを掲載しています。
-            </p>
-          </div>
-
-          <aside
-            aria-label="ページ情報"
-            className={cx(
-              stack({ gap: 3 }),
-              css({
-                gridColumn: { base: "1", md: "span 5" },
-                bg: "bg.subtle",
-                borderRadius: "lg",
-                padding: { base: "5", md: "6" },
-              }),
-            )}
+        <div className={cx(stack({ gap: 4 }))}>
+          <p
+            className={css({
+              fontSize: "xs",
+              fontWeight: "medium",
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              color: "fg.muted",
+            })}
           >
-            <p
-              className={css({
-                fontSize: "xs",
-                fontWeight: "medium",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "fg.subtle",
-              })}
-            >
-              ページ情報
-            </p>
-            <dl
-              className={css({
-                display: "grid",
-                gridTemplateColumns: "auto 1fr",
-                columnGap: "4",
-                rowGap: "3",
-                margin: 0,
-                fontSize: "sm",
-              })}
-            >
-              <dt className={css({ color: "fg.muted" })}>掲載数</dt>
-              <dd className={css({ color: "fg.DEFAULT", margin: 0 })}>{EXTERNAL_LINKS.length}</dd>
-              <dt className={css({ color: "fg.muted" })}>掲載方針</dt>
-              <dd className={css({ color: "fg.DEFAULT", margin: 0 })}>実在確認済みのみ</dd>
-            </dl>
-          </aside>
+            Links
+          </p>
+          <h1
+            id="links-heading"
+            className={css({
+              fontSize: { base: "3xl", md: "4xl" },
+              fontWeight: "bold",
+              lineHeight: "tight",
+              letterSpacing: "-0.02em",
+              color: "fg",
+            })}
+          >
+            リンク集
+          </h1>
+          <p
+            className={css({
+              fontSize: "md",
+              color: "fg.muted",
+              lineHeight: "relaxed",
+              maxW: "48ch",
+            })}
+          >
+            いど端に関係する外部サービス・アカウントへのリンクです。
+          </p>
         </div>
       </section>
 
@@ -134,7 +95,7 @@ export default function LinksPage() {
                   display: "flex",
                   alignItems: "flex-start",
                   gap: "4",
-                  paddingY: "5",
+                  paddingY: "4",
                   borderBottom: "1px solid",
                   borderColor: "border.hairline",
                   _last: { borderBottom: "none" },
@@ -147,11 +108,11 @@ export default function LinksPage() {
                     className={css({
                       fontSize: "md",
                       fontWeight: "medium",
-                      color: "fg.DEFAULT",
+                      color: "fg",
                       textDecoration: "underline",
                       textDecorationColor: "border",
                       textUnderlineOffset: "3px",
-                      _hover: { color: "accent.DEFAULT" },
+                      _hover: { color: "accent" },
                     })}
                   >
                     {link.name}

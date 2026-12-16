@@ -1,0 +1,1634 @@
+{
+  "about.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1372,
+    "pageHeight": 1582,
+    "route": "/about",
+    "viewportHeight": 900
+  },
+  "about.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1372,
+    "pageHeight": 1582,
+    "route": "/about",
+    "viewportHeight": 900
+  },
+  "about.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1649,
+    "pageHeight": 1896,
+    "route": "/about",
+    "viewportHeight": 823
+  },
+  "about.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1649,
+    "pageHeight": 1896,
+    "route": "/about",
+    "viewportHeight": 823
+  },
+  "activities-idobata-time.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 754,
+    "pageHeight": 964,
+    "route": "/activities/idobata-time",
+    "viewportHeight": 900
+  },
+  "activities-idobata-time.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 754,
+    "pageHeight": 964,
+    "route": "/activities/idobata-time",
+    "viewportHeight": 900
+  },
+  "activities-idobata-time.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1148,
+    "pageHeight": 1395,
+    "route": "/activities/idobata-time",
+    "viewportHeight": 823
+  },
+  "activities-idobata-time.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1148,
+    "pageHeight": 1395,
+    "route": "/activities/idobata-time",
+    "viewportHeight": 823
+  },
+  "blog-2026-12-12-v0-5-0-release.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 799,
+    "pageHeight": 1009,
+    "route": "/blog/2026-12-12-v0-5-0-release",
+    "viewportHeight": 900
+  },
+  "blog-2026-12-12-v0-5-0-release.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 799,
+    "pageHeight": 1009,
+    "route": "/blog/2026-12-12-v0-5-0-release",
+    "viewportHeight": 900
+  },
+  "blog-2026-12-12-v0-5-0-release.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1009,
+    "pageHeight": 1256,
+    "route": "/blog/2026-12-12-v0-5-0-release",
+    "viewportHeight": 823
+  },
+  "blog-2026-12-12-v0-5-0-release.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1009,
+    "pageHeight": 1256,
+    "route": "/blog/2026-12-12-v0-5-0-release",
+    "viewportHeight": 823
+  },
+  "blog.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 751,
+    "pageHeight": 961,
+    "route": "/blog",
+    "viewportHeight": 900
+  },
+  "blog.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 751,
+    "pageHeight": 961,
+    "route": "/blog",
+    "viewportHeight": 900
+  },
+  "blog.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 729,
+    "pageHeight": 976,
+    "route": "/blog",
+    "viewportHeight": 823
+  },
+  "blog.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 729,
+    "pageHeight": 976,
+    "route": "/blog",
+    "viewportHeight": 823
+  },
+  "bot.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 811,
+    "pageHeight": 1021,
+    "route": "/bot",
+    "viewportHeight": 900
+  },
+  "bot.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 811,
+    "pageHeight": 1021,
+    "route": "/bot",
+    "viewportHeight": 900
+  },
+  "bot.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 951,
+    "pageHeight": 1198,
+    "route": "/bot",
+    "viewportHeight": 823
+  },
+  "bot.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 951,
+    "pageHeight": 1198,
+    "route": "/bot",
+    "viewportHeight": 823
+  },
+  "channels.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 4173,
+    "pageHeight": 4383,
+    "route": "/channels",
+    "viewportHeight": 900
+  },
+  "channels.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 4173,
+    "pageHeight": 4383,
+    "route": "/channels",
+    "viewportHeight": 900
+  },
+  "channels.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 5468,
+    "pageHeight": 5715,
+    "route": "/channels",
+    "viewportHeight": 823
+  },
+  "channels.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 5468,
+    "pageHeight": 5715,
+    "route": "/channels",
+    "viewportHeight": 823
+  },
+  "community-rules.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 2000,
+    "pageHeight": 2210,
+    "route": "/community/rules",
+    "viewportHeight": 900
+  },
+  "community-rules.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 2000,
+    "pageHeight": 2210,
+    "route": "/community/rules",
+    "viewportHeight": 900
+  },
+  "community-rules.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 2552,
+    "pageHeight": 2799,
+    "route": "/community/rules",
+    "viewportHeight": 823
+  },
+  "community-rules.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 2552,
+    "pageHeight": 2799,
+    "route": "/community/rules",
+    "viewportHeight": 823
+  },
+  "contact.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 690,
+    "pageHeight": 900,
+    "route": "/contact",
+    "viewportHeight": 900
+  },
+  "contact.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 690,
+    "pageHeight": 900,
+    "route": "/contact",
+    "viewportHeight": 900
+  },
+  "contact.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 576,
+    "pageHeight": 823,
+    "route": "/contact",
+    "viewportHeight": 823
+  },
+  "contact.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 576,
+    "pageHeight": 823,
+    "route": "/contact",
+    "viewportHeight": 823
+  },
+  "en-about.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1505,
+    "pageHeight": 1715,
+    "route": "/en/about",
+    "viewportHeight": 900
+  },
+  "en-about.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1505,
+    "pageHeight": 1715,
+    "route": "/en/about",
+    "viewportHeight": 900
+  },
+  "en-about.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1733,
+    "pageHeight": 1980,
+    "route": "/en/about",
+    "viewportHeight": 823
+  },
+  "en-about.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1733,
+    "pageHeight": 1980,
+    "route": "/en/about",
+    "viewportHeight": 823
+  },
+  "en-activities-idobata-time.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 754,
+    "pageHeight": 964,
+    "route": "/en/activities/idobata-time",
+    "viewportHeight": 900
+  },
+  "en-activities-idobata-time.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 754,
+    "pageHeight": 964,
+    "route": "/en/activities/idobata-time",
+    "viewportHeight": 900
+  },
+  "en-activities-idobata-time.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1176,
+    "pageHeight": 1423,
+    "route": "/en/activities/idobata-time",
+    "viewportHeight": 823
+  },
+  "en-activities-idobata-time.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1176,
+    "pageHeight": 1423,
+    "route": "/en/activities/idobata-time",
+    "viewportHeight": 823
+  },
+  "en-blog.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 779,
+    "pageHeight": 989,
+    "route": "/en/blog",
+    "viewportHeight": 900
+  },
+  "en-blog.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 779,
+    "pageHeight": 989,
+    "route": "/en/blog",
+    "viewportHeight": 900
+  },
+  "en-blog.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 757,
+    "pageHeight": 1004,
+    "route": "/en/blog",
+    "viewportHeight": 823
+  },
+  "en-blog.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 757,
+    "pageHeight": 1004,
+    "route": "/en/blog",
+    "viewportHeight": 823
+  },
+  "en-bot.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 875,
+    "pageHeight": 1085,
+    "route": "/en/bot",
+    "viewportHeight": 900
+  },
+  "en-bot.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 875,
+    "pageHeight": 1085,
+    "route": "/en/bot",
+    "viewportHeight": 900
+  },
+  "en-bot.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1043,
+    "pageHeight": 1290,
+    "route": "/en/bot",
+    "viewportHeight": 823
+  },
+  "en-bot.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1043,
+    "pageHeight": 1290,
+    "route": "/en/bot",
+    "viewportHeight": 823
+  },
+  "en-channels.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 4286,
+    "pageHeight": 4496,
+    "route": "/en/channels",
+    "viewportHeight": 900
+  },
+  "en-channels.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 4286,
+    "pageHeight": 4496,
+    "route": "/en/channels",
+    "viewportHeight": 900
+  },
+  "en-channels.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 5643,
+    "pageHeight": 5890,
+    "route": "/en/channels",
+    "viewportHeight": 823
+  },
+  "en-channels.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 5643,
+    "pageHeight": 5890,
+    "route": "/en/channels",
+    "viewportHeight": 823
+  },
+  "en-community-rules.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 2133,
+    "pageHeight": 2343,
+    "route": "/en/community/rules",
+    "viewportHeight": 900
+  },
+  "en-community-rules.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 2133,
+    "pageHeight": 2343,
+    "route": "/en/community/rules",
+    "viewportHeight": 900
+  },
+  "en-community-rules.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 2894,
+    "pageHeight": 3141,
+    "route": "/en/community/rules",
+    "viewportHeight": 823
+  },
+  "en-community-rules.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 2894,
+    "pageHeight": 3141,
+    "route": "/en/community/rules",
+    "viewportHeight": 823
+  },
+  "en-contact.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 690,
+    "pageHeight": 900,
+    "route": "/en/contact",
+    "viewportHeight": 900
+  },
+  "en-contact.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 690,
+    "pageHeight": 900,
+    "route": "/en/contact",
+    "viewportHeight": 900
+  },
+  "en-contact.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 576,
+    "pageHeight": 823,
+    "route": "/en/contact",
+    "viewportHeight": 823
+  },
+  "en-contact.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 576,
+    "pageHeight": 823,
+    "route": "/en/contact",
+    "viewportHeight": 823
+  },
+  "en-events.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 690,
+    "pageHeight": 900,
+    "route": "/en/events",
+    "viewportHeight": 900
+  },
+  "en-events.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 690,
+    "pageHeight": 900,
+    "route": "/en/events",
+    "viewportHeight": 900
+  },
+  "en-events.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 576,
+    "pageHeight": 823,
+    "route": "/en/events",
+    "viewportHeight": 823
+  },
+  "en-events.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 576,
+    "pageHeight": 823,
+    "route": "/en/events",
+    "viewportHeight": 823
+  },
+  "en-faq.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1173,
+    "pageHeight": 1383,
+    "route": "/en/faq",
+    "viewportHeight": 900
+  },
+  "en-faq.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1173,
+    "pageHeight": 1383,
+    "route": "/en/faq",
+    "viewportHeight": 900
+  },
+  "en-faq.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1212,
+    "pageHeight": 1459,
+    "route": "/en/faq",
+    "viewportHeight": 823
+  },
+  "en-faq.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1212,
+    "pageHeight": 1459,
+    "route": "/en/faq",
+    "viewportHeight": 823
+  },
+  "en-links.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 720,
+    "pageHeight": 930,
+    "route": "/en/links",
+    "viewportHeight": 900
+  },
+  "en-links.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 720,
+    "pageHeight": 930,
+    "route": "/en/links",
+    "viewportHeight": 900
+  },
+  "en-links.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 690,
+    "pageHeight": 937,
+    "route": "/en/links",
+    "viewportHeight": 823
+  },
+  "en-links.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 690,
+    "pageHeight": 937,
+    "route": "/en/links",
+    "viewportHeight": 823
+  },
+  "en-members.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 690,
+    "pageHeight": 900,
+    "route": "/en/members",
+    "viewportHeight": 900
+  },
+  "en-members.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 690,
+    "pageHeight": 900,
+    "route": "/en/members",
+    "viewportHeight": 900
+  },
+  "en-members.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 576,
+    "pageHeight": 823,
+    "route": "/en/members",
+    "viewportHeight": 823
+  },
+  "en-members.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 576,
+    "pageHeight": 823,
+    "route": "/en/members",
+    "viewportHeight": 823
+  },
+  "en-news.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 740,
+    "pageHeight": 950,
+    "route": "/en/news",
+    "viewportHeight": 900
+  },
+  "en-news.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 740,
+    "pageHeight": 950,
+    "route": "/en/news",
+    "viewportHeight": 900
+  },
+  "en-news.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 644,
+    "pageHeight": 891,
+    "route": "/en/news",
+    "viewportHeight": 823
+  },
+  "en-news.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 644,
+    "pageHeight": 891,
+    "route": "/en/news",
+    "viewportHeight": 823
+  },
+  "en-projects-ae-a8n.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 2015,
+    "pageHeight": 2225,
+    "route": "/en/projects/ae-a8n",
+    "viewportHeight": 900
+  },
+  "en-projects-ae-a8n.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 2015,
+    "pageHeight": 2225,
+    "route": "/en/projects/ae-a8n",
+    "viewportHeight": 900
+  },
+  "en-projects-ae-a8n.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 2400,
+    "pageHeight": 2647,
+    "route": "/en/projects/ae-a8n",
+    "viewportHeight": 823
+  },
+  "en-projects-ae-a8n.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 2400,
+    "pageHeight": 2647,
+    "route": "/en/projects/ae-a8n",
+    "viewportHeight": 823
+  },
+  "en-projects-ae-devtools.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1982,
+    "pageHeight": 2192,
+    "route": "/en/projects/ae-devtools",
+    "viewportHeight": 900
+  },
+  "en-projects-ae-devtools.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1982,
+    "pageHeight": 2192,
+    "route": "/en/projects/ae-devtools",
+    "viewportHeight": 900
+  },
+  "en-projects-ae-devtools.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 2461,
+    "pageHeight": 2708,
+    "route": "/en/projects/ae-devtools",
+    "viewportHeight": 823
+  },
+  "en-projects-ae-devtools.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 2461,
+    "pageHeight": 2708,
+    "route": "/en/projects/ae-devtools",
+    "viewportHeight": 823
+  },
+  "en-projects-ae-test.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 2047,
+    "pageHeight": 2257,
+    "route": "/en/projects/ae-test",
+    "viewportHeight": 900
+  },
+  "en-projects-ae-test.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 2047,
+    "pageHeight": 2257,
+    "route": "/en/projects/ae-test",
+    "viewportHeight": 900
+  },
+  "en-projects-ae-test.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 2379,
+    "pageHeight": 2626,
+    "route": "/en/projects/ae-test",
+    "viewportHeight": 823
+  },
+  "en-projects-ae-test.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 2379,
+    "pageHeight": 2626,
+    "route": "/en/projects/ae-test",
+    "viewportHeight": 823
+  },
+  "en-projects-aepic.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 2168,
+    "pageHeight": 2378,
+    "route": "/en/projects/aepic",
+    "viewportHeight": 900
+  },
+  "en-projects-aepic.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 2168,
+    "pageHeight": 2378,
+    "route": "/en/projects/aepic",
+    "viewportHeight": 900
+  },
+  "en-projects-aepic.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 2851,
+    "pageHeight": 3098,
+    "route": "/en/projects/aepic",
+    "viewportHeight": 823
+  },
+  "en-projects-aepic.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 2851,
+    "pageHeight": 3098,
+    "route": "/en/projects/aepic",
+    "viewportHeight": 823
+  },
+  "en-projects-layer-note.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1519,
+    "pageHeight": 1729,
+    "route": "/en/projects/layer-note",
+    "viewportHeight": 900
+  },
+  "en-projects-layer-note.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1519,
+    "pageHeight": 1729,
+    "route": "/en/projects/layer-note",
+    "viewportHeight": 900
+  },
+  "en-projects-layer-note.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1622,
+    "pageHeight": 1869,
+    "route": "/en/projects/layer-note",
+    "viewportHeight": 823
+  },
+  "en-projects-layer-note.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1622,
+    "pageHeight": 1869,
+    "route": "/en/projects/layer-note",
+    "viewportHeight": 823
+  },
+  "en-projects-server-bot.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1558,
+    "pageHeight": 1768,
+    "route": "/en/projects/server-bot",
+    "viewportHeight": 900
+  },
+  "en-projects-server-bot.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1558,
+    "pageHeight": 1768,
+    "route": "/en/projects/server-bot",
+    "viewportHeight": 900
+  },
+  "en-projects-server-bot.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1649,
+    "pageHeight": 1896,
+    "route": "/en/projects/server-bot",
+    "viewportHeight": 823
+  },
+  "en-projects-server-bot.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1649,
+    "pageHeight": 1896,
+    "route": "/en/projects/server-bot",
+    "viewportHeight": 823
+  },
+  "en-projects-ty-plus.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 2152,
+    "pageHeight": 2362,
+    "route": "/en/projects/ty-plus",
+    "viewportHeight": 900
+  },
+  "en-projects-ty-plus.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 2152,
+    "pageHeight": 2362,
+    "route": "/en/projects/ty-plus",
+    "viewportHeight": 900
+  },
+  "en-projects-ty-plus.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 2091,
+    "pageHeight": 2338,
+    "route": "/en/projects/ty-plus",
+    "viewportHeight": 823
+  },
+  "en-projects-ty-plus.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 2091,
+    "pageHeight": 2338,
+    "route": "/en/projects/ty-plus",
+    "viewportHeight": 823
+  },
+  "en-projects-website.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1590,
+    "pageHeight": 1800,
+    "route": "/en/projects/website",
+    "viewportHeight": 900
+  },
+  "en-projects-website.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1590,
+    "pageHeight": 1800,
+    "route": "/en/projects/website",
+    "viewportHeight": 900
+  },
+  "en-projects-website.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1559,
+    "pageHeight": 1806,
+    "route": "/en/projects/website",
+    "viewportHeight": 823
+  },
+  "en-projects-website.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1559,
+    "pageHeight": 1806,
+    "route": "/en/projects/website",
+    "viewportHeight": 823
+  },
+  "en-projects.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 836,
+    "pageHeight": 1046,
+    "route": "/en/projects",
+    "viewportHeight": 900
+  },
+  "en-projects.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 836,
+    "pageHeight": 1046,
+    "route": "/en/projects",
+    "viewportHeight": 900
+  },
+  "en-projects.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 882,
+    "pageHeight": 1129,
+    "route": "/en/projects",
+    "viewportHeight": 823
+  },
+  "en-projects.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 882,
+    "pageHeight": 1129,
+    "route": "/en/projects",
+    "viewportHeight": 823
+  },
+  "en-search.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 690,
+    "pageHeight": 900,
+    "route": "/en/search",
+    "viewportHeight": 900
+  },
+  "en-search.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 690,
+    "pageHeight": 900,
+    "route": "/en/search",
+    "viewportHeight": 900
+  },
+  "en-search.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 576,
+    "pageHeight": 823,
+    "route": "/en/search",
+    "viewportHeight": 823
+  },
+  "en-search.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 576,
+    "pageHeight": 823,
+    "route": "/en/search",
+    "viewportHeight": 823
+  },
+  "en-showcase.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 690,
+    "pageHeight": 900,
+    "route": "/en/showcase",
+    "viewportHeight": 900
+  },
+  "en-showcase.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 690,
+    "pageHeight": 900,
+    "route": "/en/showcase",
+    "viewportHeight": 900
+  },
+  "en-showcase.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 603,
+    "pageHeight": 850,
+    "route": "/en/showcase",
+    "viewportHeight": 823
+  },
+  "en-showcase.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 603,
+    "pageHeight": 850,
+    "route": "/en/showcase",
+    "viewportHeight": 823
+  },
+  "en-welcome.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1571,
+    "pageHeight": 1781,
+    "route": "/en/welcome",
+    "viewportHeight": 900
+  },
+  "en-welcome.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1571,
+    "pageHeight": 1781,
+    "route": "/en/welcome",
+    "viewportHeight": 900
+  },
+  "en-welcome.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1519,
+    "pageHeight": 1766,
+    "route": "/en/welcome",
+    "viewportHeight": 823
+  },
+  "en-welcome.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1519,
+    "pageHeight": 1766,
+    "route": "/en/welcome",
+    "viewportHeight": 823
+  },
+  "en.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1157,
+    "pageHeight": 1367,
+    "route": "/en",
+    "viewportHeight": 900
+  },
+  "en.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1157,
+    "pageHeight": 1367,
+    "route": "/en",
+    "viewportHeight": 900
+  },
+  "en.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1301,
+    "pageHeight": 1548,
+    "route": "/en",
+    "viewportHeight": 823
+  },
+  "en.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1301,
+    "pageHeight": 1548,
+    "route": "/en",
+    "viewportHeight": 823
+  },
+  "events.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 690,
+    "pageHeight": 900,
+    "route": "/events",
+    "viewportHeight": 900
+  },
+  "events.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 690,
+    "pageHeight": 900,
+    "route": "/events",
+    "viewportHeight": 900
+  },
+  "events.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 576,
+    "pageHeight": 823,
+    "route": "/events",
+    "viewportHeight": 823
+  },
+  "events.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 576,
+    "pageHeight": 823,
+    "route": "/events",
+    "viewportHeight": 823
+  },
+  "faq.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1117,
+    "pageHeight": 1327,
+    "route": "/faq",
+    "viewportHeight": 900
+  },
+  "faq.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1117,
+    "pageHeight": 1327,
+    "route": "/faq",
+    "viewportHeight": 900
+  },
+  "faq.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1155,
+    "pageHeight": 1402,
+    "route": "/faq",
+    "viewportHeight": 823
+  },
+  "faq.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1155,
+    "pageHeight": 1402,
+    "route": "/faq",
+    "viewportHeight": 823
+  },
+  "home.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1126,
+    "pageHeight": 1336,
+    "route": "/",
+    "viewportHeight": 900
+  },
+  "home.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1126,
+    "pageHeight": 1336,
+    "route": "/",
+    "viewportHeight": 900
+  },
+  "home.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1308,
+    "pageHeight": 1555,
+    "route": "/",
+    "viewportHeight": 823
+  },
+  "home.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1308,
+    "pageHeight": 1555,
+    "route": "/",
+    "viewportHeight": 823
+  },
+  "links.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 720,
+    "pageHeight": 930,
+    "route": "/links",
+    "viewportHeight": 900
+  },
+  "links.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 720,
+    "pageHeight": 930,
+    "route": "/links",
+    "viewportHeight": 900
+  },
+  "links.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 690,
+    "pageHeight": 937,
+    "route": "/links",
+    "viewportHeight": 823
+  },
+  "links.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 690,
+    "pageHeight": 937,
+    "route": "/links",
+    "viewportHeight": 823
+  },
+  "members.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 690,
+    "pageHeight": 900,
+    "route": "/members",
+    "viewportHeight": 900
+  },
+  "members.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 690,
+    "pageHeight": 900,
+    "route": "/members",
+    "viewportHeight": 900
+  },
+  "members.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 576,
+    "pageHeight": 823,
+    "route": "/members",
+    "viewportHeight": 823
+  },
+  "members.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 576,
+    "pageHeight": 823,
+    "route": "/members",
+    "viewportHeight": 823
+  },
+  "news.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 690,
+    "pageHeight": 900,
+    "route": "/news",
+    "viewportHeight": 900
+  },
+  "news.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 690,
+    "pageHeight": 900,
+    "route": "/news",
+    "viewportHeight": 900
+  },
+  "news.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 576,
+    "pageHeight": 823,
+    "route": "/news",
+    "viewportHeight": 823
+  },
+  "news.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 576,
+    "pageHeight": 823,
+    "route": "/news",
+    "viewportHeight": 823
+  },
+  "projects-ae-a8n.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 2022,
+    "pageHeight": 2232,
+    "route": "/projects/ae-a8n",
+    "viewportHeight": 900
+  },
+  "projects-ae-a8n.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 2022,
+    "pageHeight": 2232,
+    "route": "/projects/ae-a8n",
+    "viewportHeight": 900
+  },
+  "projects-ae-a8n.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 2350,
+    "pageHeight": 2597,
+    "route": "/projects/ae-a8n",
+    "viewportHeight": 823
+  },
+  "projects-ae-a8n.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 2350,
+    "pageHeight": 2597,
+    "route": "/projects/ae-a8n",
+    "viewportHeight": 823
+  },
+  "projects-ae-devtools.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1926,
+    "pageHeight": 2136,
+    "route": "/projects/ae-devtools",
+    "viewportHeight": 900
+  },
+  "projects-ae-devtools.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1926,
+    "pageHeight": 2136,
+    "route": "/projects/ae-devtools",
+    "viewportHeight": 900
+  },
+  "projects-ae-devtools.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 2378,
+    "pageHeight": 2625,
+    "route": "/projects/ae-devtools",
+    "viewportHeight": 823
+  },
+  "projects-ae-devtools.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 2378,
+    "pageHeight": 2625,
+    "route": "/projects/ae-devtools",
+    "viewportHeight": 823
+  },
+  "projects-ae-test.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 2022,
+    "pageHeight": 2232,
+    "route": "/projects/ae-test",
+    "viewportHeight": 900
+  },
+  "projects-ae-test.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 2022,
+    "pageHeight": 2232,
+    "route": "/projects/ae-test",
+    "viewportHeight": 900
+  },
+  "projects-ae-test.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 2245,
+    "pageHeight": 2492,
+    "route": "/projects/ae-test",
+    "viewportHeight": 823
+  },
+  "projects-ae-test.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 2245,
+    "pageHeight": 2492,
+    "route": "/projects/ae-test",
+    "viewportHeight": 823
+  },
+  "projects-aepic.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 2143,
+    "pageHeight": 2353,
+    "route": "/projects/aepic",
+    "viewportHeight": 900
+  },
+  "projects-aepic.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 2143,
+    "pageHeight": 2353,
+    "route": "/projects/aepic",
+    "viewportHeight": 900
+  },
+  "projects-aepic.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 2724,
+    "pageHeight": 2971,
+    "route": "/projects/aepic",
+    "viewportHeight": 823
+  },
+  "projects-aepic.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 2724,
+    "pageHeight": 2971,
+    "route": "/projects/aepic",
+    "viewportHeight": 823
+  },
+  "projects-layer-note.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1495,
+    "pageHeight": 1705,
+    "route": "/projects/layer-note",
+    "viewportHeight": 900
+  },
+  "projects-layer-note.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1495,
+    "pageHeight": 1705,
+    "route": "/projects/layer-note",
+    "viewportHeight": 900
+  },
+  "projects-layer-note.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1538,
+    "pageHeight": 1785,
+    "route": "/projects/layer-note",
+    "viewportHeight": 823
+  },
+  "projects-layer-note.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1538,
+    "pageHeight": 1785,
+    "route": "/projects/layer-note",
+    "viewportHeight": 823
+  },
+  "projects-server-bot.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1526,
+    "pageHeight": 1736,
+    "route": "/projects/server-bot",
+    "viewportHeight": 900
+  },
+  "projects-server-bot.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1526,
+    "pageHeight": 1736,
+    "route": "/projects/server-bot",
+    "viewportHeight": 900
+  },
+  "projects-server-bot.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1646,
+    "pageHeight": 1893,
+    "route": "/projects/server-bot",
+    "viewportHeight": 823
+  },
+  "projects-server-bot.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1646,
+    "pageHeight": 1893,
+    "route": "/projects/server-bot",
+    "viewportHeight": 823
+  },
+  "projects-ty-plus.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 2177,
+    "pageHeight": 2387,
+    "route": "/projects/ty-plus",
+    "viewportHeight": 900
+  },
+  "projects-ty-plus.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 2177,
+    "pageHeight": 2387,
+    "route": "/projects/ty-plus",
+    "viewportHeight": 900
+  },
+  "projects-ty-plus.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1982,
+    "pageHeight": 2229,
+    "route": "/projects/ty-plus",
+    "viewportHeight": 823
+  },
+  "projects-ty-plus.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1982,
+    "pageHeight": 2229,
+    "route": "/projects/ty-plus",
+    "viewportHeight": 823
+  },
+  "projects-website.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1590,
+    "pageHeight": 1800,
+    "route": "/projects/website",
+    "viewportHeight": 900
+  },
+  "projects-website.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1590,
+    "pageHeight": 1800,
+    "route": "/projects/website",
+    "viewportHeight": 900
+  },
+  "projects-website.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1584,
+    "pageHeight": 1831,
+    "route": "/projects/website",
+    "viewportHeight": 823
+  },
+  "projects-website.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1584,
+    "pageHeight": 1831,
+    "route": "/projects/website",
+    "viewportHeight": 823
+  },
+  "projects.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 831,
+    "pageHeight": 1041,
+    "route": "/projects",
+    "viewportHeight": 900
+  },
+  "projects.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 831,
+    "pageHeight": 1041,
+    "route": "/projects",
+    "viewportHeight": 900
+  },
+  "projects.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 952,
+    "pageHeight": 1199,
+    "route": "/projects",
+    "viewportHeight": 823
+  },
+  "projects.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 952,
+    "pageHeight": 1199,
+    "route": "/projects",
+    "viewportHeight": 823
+  },
+  "search.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 690,
+    "pageHeight": 900,
+    "route": "/search",
+    "viewportHeight": 900
+  },
+  "search.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 690,
+    "pageHeight": 900,
+    "route": "/search",
+    "viewportHeight": 900
+  },
+  "search.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 576,
+    "pageHeight": 823,
+    "route": "/search",
+    "viewportHeight": 823
+  },
+  "search.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 576,
+    "pageHeight": 823,
+    "route": "/search",
+    "viewportHeight": 823
+  },
+  "showcase.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 690,
+    "pageHeight": 900,
+    "route": "/showcase",
+    "viewportHeight": 900
+  },
+  "showcase.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 690,
+    "pageHeight": 900,
+    "route": "/showcase",
+    "viewportHeight": 900
+  },
+  "showcase.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 576,
+    "pageHeight": 823,
+    "route": "/showcase",
+    "viewportHeight": 823
+  },
+  "showcase.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 576,
+    "pageHeight": 823,
+    "route": "/showcase",
+    "viewportHeight": 823
+  },
+  "welcome.desktop.dark": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1487,
+    "pageHeight": 1697,
+    "route": "/welcome",
+    "viewportHeight": 900
+  },
+  "welcome.desktop.light": {
+    "footerHeight": 146,
+    "footerLinks": 7,
+    "mainHeight": 1487,
+    "pageHeight": 1697,
+    "route": "/welcome",
+    "viewportHeight": 900
+  },
+  "welcome.mobile.dark": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1435,
+    "pageHeight": 1682,
+    "route": "/welcome",
+    "viewportHeight": 823
+  },
+  "welcome.mobile.light": {
+    "footerHeight": 183,
+    "footerLinks": 7,
+    "mainHeight": 1435,
+    "pageHeight": 1682,
+    "route": "/welcome",
+    "viewportHeight": 823
+  }
+}

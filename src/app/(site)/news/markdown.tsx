@@ -47,7 +47,7 @@ const listStyle = css({
 });
 
 const linkStyle = css({
-  color: "accent.DEFAULT",
+  color: "accent",
   textDecoration: "underline",
   textUnderlineOffset: "2px",
   _hover: { textDecoration: "none" },

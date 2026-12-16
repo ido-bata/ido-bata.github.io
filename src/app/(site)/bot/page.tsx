@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { css, cx } from "@/styled-system/css";
-import { container, grid, section, stack } from "@/styles/recipes";
+import { container, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { BOTS } from "@/content/bots";
@@ -11,15 +11,9 @@ export const metadata: Metadata = {
 };
 
 /**
- * /bot — Discord bot guide.
- *
- * `BOTS` lists only bots whose features are verified against a primary
- * source (the bot repository README — see `src/content/bots.ts` for
- * the fetch date). No invite URL is shown because the upstream
- * repository does not document one; the page links to the repository
- * instead.
- *
- * Refs: issue #47.
+ * /bot — Discord bot guide (spec §6.1 one-viewport: name + what it does +
+ * how to use). The former page-information rail and the recommended-use
+ * section are removed; the feature list is the concrete "how to use".
  */
 export default function BotPage() {
   return (
@@ -27,82 +21,40 @@ export default function BotPage() {
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: "Bot" }]} />
 
       <section aria-labelledby="bot-heading" className={cx(section({ variant: "flow" }))}>
-        <div className={cx(grid({ cols: 12, gap: 6 }))}>
-          <div className={cx(stack({ gap: 4 }), css({ gridColumn: { base: "1", md: "span 7" } }))}>
-            <p
-              className={css({
-                fontSize: "xs",
-                fontWeight: "medium",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "fg.muted",
-              })}
-            >
-              Bots
-            </p>
-            <h1
-              id="bot-heading"
-              className={css({
-                fontSize: { base: "3xl", md: "4xl" },
-                fontWeight: "bold",
-                lineHeight: "tight",
-                letterSpacing: "-0.02em",
-                color: "fg.DEFAULT",
-              })}
-            >
-              Bot
-            </h1>
-            <p
-              className={css({
-                fontSize: "md",
-                color: "fg.muted",
-                lineHeight: "relaxed",
-                maxW: "48ch",
-              })}
-            >
-              いど端のDiscordサーバで活動しているBotを紹介します。掲載内容は各Botのリポジトリに基づいています。
-            </p>
-          </div>
-
-          <aside
-            aria-label="ページ情報"
-            className={cx(
-              stack({ gap: 3 }),
-              css({
-                gridColumn: { base: "1", md: "span 5" },
-                bg: "bg.subtle",
-                borderRadius: "lg",
-                padding: { base: "5", md: "6" },
-              }),
-            )}
+        <div className={cx(stack({ gap: 4 }))}>
+          <p
+            className={css({
+              fontSize: "xs",
+              fontWeight: "medium",
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              color: "fg.muted",
+            })}
           >
-            <p
-              className={css({
-                fontSize: "xs",
-                fontWeight: "medium",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "fg.subtle",
-              })}
-            >
-              ページ情報
-            </p>
-            <dl
-              className={css({
-                display: "grid",
-                gridTemplateColumns: "auto 1fr",
-                columnGap: "4",
-                rowGap: "3",
-                margin: 0,
-                fontSize: "sm",
-              })}
-            >
-              <dt className={css({ color: "fg.muted" })}>掲載数</dt>
-              <dd className={css({ color: "fg.DEFAULT", margin: 0 })}>{BOTS.length}</dd>
-              <dt className={css({ color: "fg.muted" })}>出典</dt>
-              <dd className={css({ color: "fg.DEFAULT", margin: 0 })}>各Botのリポジトリ</dd>
-            </dl>
-          </aside>
+            Bots
+          </p>
+          <h1
+            id="bot-heading"
+            className={css({
+              fontSize: { base: "3xl", md: "4xl" },
+              fontWeight: "bold",
+              lineHeight: "tight",
+              letterSpacing: "-0.02em",
+              color: "fg",
+            })}
+          >
+            Bot
+          </h1>
+          <p
+            className={css({
+              fontSize: "md",
+              color: "fg.muted",
+              lineHeight: "relaxed",
+              maxW: "48ch",
+            })}
+          >
+            いど端のDiscordサーバで活動しているBotの紹介と使い方。掲載内容は各Botのリポジトリに基づいています。
+          </p>
         </div>
       </section>
 
@@ -127,12 +79,12 @@ export default function BotPage() {
                 css({
                   bg: "bg.subtle",
                   borderRadius: "lg",
-                  padding: { base: "5", md: "6" },
+                  padding: { base: "4", md: "5" },
                 }),
               )}
             >
               <div className={cx(stack({ gap: 1 }))}>
-                <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg.DEFAULT" })}>
+                <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg" })}>
                   {bot.name}
                 </h2>
                 <p
@@ -175,28 +127,6 @@ export default function BotPage() {
                 ))}
               </ul>
 
-              <h3
-                className={css({
-                  fontSize: "sm",
-                  fontWeight: "medium",
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
-                  color: "fg.subtle",
-                })}
-              >
-                こんな使い方に向いています
-              </h3>
-              <p
-                className={css({
-                  fontSize: "md",
-                  color: "fg.muted",
-                  lineHeight: "relaxed",
-                  margin: 0,
-                })}
-              >
-                {bot.recommendedUse}
-              </p>
-
               <div
                 className={cx(css({ display: "flex", flexWrap: "wrap", gap: "3", marginTop: "2" }))}
               >
@@ -212,7 +142,7 @@ export default function BotPage() {
                     fontWeight: "medium",
                     borderRadius: "full",
                     bg: "bg.canvas",
-                    color: "fg.DEFAULT",
+                    color: "fg",
                     border: "1px solid",
                     borderColor: "border",
                     textDecoration: "none",

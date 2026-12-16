@@ -1,0 +1,480 @@
+{
+  "provenance": {
+    "candidateBuild": {
+      "branch": "release-0-7-0",
+      "capture": "bunx playwright test tests/e2e/screenshots.spec.ts (SCREENSHOT_DIR=.screenshots-full/fourth-pass)",
+      "env": {
+        "NEXT_PUBLIC_CONTACT_FORM_ENDPOINT": "unset (= production default)",
+        "NEXT_PUBLIC_DISCORD_INVITE": "set (= .env.example)"
+      },
+      "images": {
+        "desktop/dark/en.first.jpg": "edd81c9638f460146c46abf28c7ceb1bc9d34350",
+        "desktop/light/activities-idobata-time.first.jpg": "b7b18a0bfa61d06157851f606ecfff357302ab41",
+        "desktop/light/activities-idobata-time.full.jpg": "82f25474ad44552c380c5b4a923a40cbe8019b47",
+        "desktop/light/blog-2026-12-12-v0-5-0-release.first.jpg": "efb4757899633f336a625891428a9a9e9196a5dc",
+        "desktop/light/blog.first.jpg": "a673f806cc307891d5cae4bbd53a40038ee5ed81",
+        "desktop/light/blog.full.jpg": "4fd81d6c91ebfa32390646b560b1253bb52d9af0",
+        "desktop/light/bot.first.jpg": "23e6e16b3cb0f8812cb8cbba205c73ad48fc3729",
+        "desktop/light/bot.full.jpg": "0cb0825160740b0466531605cec71d3718d701f4",
+        "desktop/light/community-rules.first.jpg": "dc7210ba11c3bbab9cfebc56ece62a7b44f5d885",
+        "desktop/light/community-rules.full.jpg": "570d13fd927dfbca33f0e8122257aaeda20a2594",
+        "desktop/light/en-activities-idobata-time.first.jpg": "2f64e088d0b12c1148c1e3d2a44d434ac009a263",
+        "desktop/light/en-blog.first.jpg": "026b4601c065cc5e768ce6028d3f072aa39c5a47",
+        "desktop/light/en-bot.first.jpg": "b0febcc526ee1f2fa6dd98bb0a7ee8216506d13b",
+        "desktop/light/en-community-rules.first.jpg": "30d411d5ca3b9e5281468f644e214d90a6c392dd",
+        "desktop/light/en-events.first.jpg": "0108b07524257832bc97b8600cdb97441f87f313",
+        "desktop/light/en-faq.first.jpg": "c95cc4019c60042b922da0518c5162402d0895ea",
+        "desktop/light/en-links.first.jpg": "652e5a7025192095b46de5c1cdb81ea38e157c11",
+        "desktop/light/en-news.first.jpg": "a0267b78005703748d801c43faba157f3b79b3f7",
+        "desktop/light/en-projects-ae-a8n.first.jpg": "eb902b3f58c20039f44ff5f78a80a0ce8cd49a22",
+        "desktop/light/en-projects-ae-devtools.first.jpg": "d9c28d27aaa7ccf1f417f3f058544a845a8855d1",
+        "desktop/light/en-projects-ae-test.first.jpg": "494086726ffa01b7b45b8d93ef1aca7dc8d17b61",
+        "desktop/light/en-projects-aepic.first.jpg": "d65d3590b9c3c8d0aeac9c1d549169cd4ecf77f1",
+        "desktop/light/en-projects-layer-note.first.jpg": "784b6d6f134c4891fdc1a9d951f14d0f0661d3c8",
+        "desktop/light/en-projects-server-bot.first.jpg": "4f8dbbf7e402d7b787d587372d298aa678bfd169",
+        "desktop/light/en-projects-ty-plus.first.jpg": "e1ec98df29fb69c87dc3e0d7fd6396e47bda0ee9",
+        "desktop/light/en-projects-website.first.jpg": "d7dba0b2fd72831dd92a17135c667494e7f10021",
+        "desktop/light/en-search.first.jpg": "6fe487c037ef264cabf095c7f0284ffc8876da72",
+        "desktop/light/en-welcome.first.jpg": "aeb20981e50a5e58fa51da067f38cad9c3ad8db9",
+        "desktop/light/en.first.jpg": "03483c17537fd0829af685fd414ce1e3715c28ea",
+        "desktop/light/en.full.jpg": "b345955c4d64736bd2a024f718c170de656519c0",
+        "desktop/light/events.first.jpg": "24236edce98484a04c5e4c2cc0339c347249081d",
+        "desktop/light/events.full.jpg": "72763f7921ebff1044bb20ee76f9cbb440795814",
+        "desktop/light/faq.first.jpg": "2fc1b8e567564dd76c2e23c614a61b472bab9f92",
+        "desktop/light/faq.full.jpg": "312432be19c014b4c6b638ba72420502b8b2cb2a",
+        "desktop/light/links.first.jpg": "91f91cb910003f505bcb3f63c2540f0f15d7e015",
+        "desktop/light/links.full.jpg": "93988249080168753467730e1b0d7a539baf0e0f",
+        "desktop/light/news.full.jpg": "d26c8c5e2e746804c132f5b13417e86dde93671a",
+        "desktop/light/projects-ae-devtools.first.jpg": "cfd51f6609d78023035b881dffc6b7e4eb5a37d3",
+        "desktop/light/projects-ae-test.first.jpg": "cb20f46f8fb7b7658be6a14d018cc885d780a9df",
+        "desktop/light/projects-aepic.first.jpg": "642e4bd4327a032f4aaa4bb828d8ac253eae9988",
+        "desktop/light/projects-server-bot.first.jpg": "b0f0eecb2d37f7278421788b29c2b1c7e892447f",
+        "desktop/light/projects-website.first.jpg": "c01198a526e778e8c2ba3590f385c910d181fc35",
+        "desktop/light/search.first.jpg": "dfc6ceead0d257c19ed930611ffbae8af503f9ba",
+        "desktop/light/search.full.jpg": "04fe6fe51aa0997204cb6bfc4197506f3a3d5c7f",
+        "desktop/light/welcome.full.jpg": "06fe7c1cbad3a2c6227282dd59637aa74c9c981f",
+        "evidence-manifest.json": "341b31a73b176cd464d3ef12938c95ae6010724f",
+        "metrics.json": "7ba84435f55de0db0af8f33795b5881d453eb6d0",
+        "mobile/light/activities-idobata-time.first.jpg": "a9dd29302870d0a9693b3fa2736bab9ca0d52878",
+        "mobile/light/activities-idobata-time.full.jpg": "a5456870d62e2449b7b8e4de614ad3cd60d5961b",
+        "mobile/light/blog-2026-12-12-v0-5-0-release.first.jpg": "666726e844f623d461bb87ea42a4e947216f5ca4",
+        "mobile/light/blog.first.jpg": "bf8ca932e09174a72310a8c529cafacc60c9c782",
+        "mobile/light/blog.full.jpg": "eb14300892c8ab8079eae0334b4877bf8a0e55eb",
+        "mobile/light/bot.first.jpg": "7e8af93acc0d0f2761e10b6d351f1983477f0a24",
+        "mobile/light/bot.full.jpg": "52001cc54f046b46494d44a88fd3cdff951ab2c5",
+        "mobile/light/community-rules.first.jpg": "e9bd555389239018a8cd06784250e78a89fce00b",
+        "mobile/light/community-rules.full.jpg": "ad6c95a579d0d4f30df203bfee1d74d739883e47",
+        "mobile/light/en-activities-idobata-time.first.jpg": "e49949a2651bd088737dd14721d14359bee9d0af",
+        "mobile/light/en-blog.first.jpg": "40ac3405bdc83ef7640e700005efc2eabbe0266c",
+        "mobile/light/en-bot.first.jpg": "89228a531b4c24b5f27f47225c57055c26467e0c",
+        "mobile/light/en-community-rules.first.jpg": "cbdcde9a798df1b3f15e109a2ab485eec6d7f727",
+        "mobile/light/en-events.first.jpg": "1ed9f37ceece217fa99b43b5c51da04961fd6b49",
+        "mobile/light/en-faq.first.jpg": "60c509631c9e15adb903a792bca1ec2ec4a33c71",
+        "mobile/light/en-links.first.jpg": "73585ad814a17e642716658755e7bd93476d7ea8",
+        "mobile/light/en-news.first.jpg": "dbec1f07c96e84f72c73fda0301a0d782fb27e4d",
+        "mobile/light/en-projects-ae-a8n.first.jpg": "1c148f951724e62eace4100096a82ef5f228e1ea",
+        "mobile/light/en-projects-ae-devtools.first.jpg": "cd2961c5f7c4dcfff9f4b76f7c6557bce0138cd9",
+        "mobile/light/en-projects-ae-test.first.jpg": "e50e166ab3701685403ff08bc85c8ee8491d2b03",
+        "mobile/light/en-projects-aepic.first.jpg": "d6c85d3ca0077fd827cbdf31cd44588065374adf",
+        "mobile/light/en-projects-layer-note.first.jpg": "b9cc1feef59a7bf0b24a7515251888d2a31dd9aa",
+        "mobile/light/en-projects-server-bot.first.jpg": "4696b33181eb66ba9f1c52f85d33d2f138bf144c",
+        "mobile/light/en-projects-ty-plus.first.jpg": "66804a919215abf67d75e3a5ba8dba53fdb1ae1b",
+        "mobile/light/en-projects-website.first.jpg": "ed5f74a006b3fc9e6cc11153fa29d9006df716f3",
+        "mobile/light/en-search.first.jpg": "c7b3f46d1f922e4122bab5a7ac21b4f88ce390ff",
+        "mobile/light/en-welcome.first.jpg": "44b86754a23490accd457f3a93e89f3b839e9cbc",
+        "mobile/light/en.full.jpg": "33a0a0b2a52ffdf7de376ed53a7422e5d95547a7",
+        "mobile/light/events.first.jpg": "a68209aeff03be2241a1cef196fc03143dba9efd",
+        "mobile/light/events.full.jpg": "b51e85e751e0d7852807ef24f135c61376ad4c3b",
+        "mobile/light/faq.first.jpg": "604091a71ec02551e7229aafc7f25aadba643130",
+        "mobile/light/faq.full.jpg": "097ef275c7e2c07e09d8a56d9e7088ebbdab4472",
+        "mobile/light/links.first.jpg": "8a3cf4e2008718635be13fa34cfc9ba17d896f23",
+        "mobile/light/links.full.jpg": "77f3bd6e5e5acfd552493ba9ad756b2ee200cf1b",
+        "mobile/light/news.full.jpg": "04a609ad6daf6652d09ad26a1028f33c0271d5d1",
+        "mobile/light/projects-ae-devtools.first.jpg": "9d978b57ad2e685a70999f87549c5e575671c636",
+        "mobile/light/projects-ae-test.first.jpg": "fcc5abfb91b436e96ee2c4ae1ad61fc0b771a4e6",
+        "mobile/light/projects-aepic.first.jpg": "95b205ff8220b5644b534aecaff06e95fe631116",
+        "mobile/light/projects-server-bot.first.jpg": "4f18702db2a169d22dcca46675818389042de91a",
+        "mobile/light/projects-website.first.jpg": "0b37cc490ff017762c4e03c44541a3019df1197f",
+        "mobile/light/search.first.jpg": "469873e0004263449f288954f22f7787c2d62414",
+        "mobile/light/search.full.jpg": "9616918e539af1a9c2b31bd924899f9635be48b7",
+        "mobile/light/welcome.full.jpg": "642f7a825ed68c76882d6c95dd1e3e59e13f1e2a"
+      },
+      "note": "第4パス修正 (finding 1: en Home の宛先解決 / finding 4: DOM 順序=モバイル優先順) を含む候補 build。撮影器 (tests/e2e/screenshots.spec.ts) は HTTP status < 400 と main/footer の成立を検証し、404 を route 証跡に混入させない",
+      "srcCommit": "9472483ce46a93a4dc70971d801ebec0d788c905 (= この images セットの撮影元 src。manifest 自身は撮影後に docs commit で追記)"
+    },
+    "excluded": {
+      "note": "en-blog-2026-12-12 (英語ブログ個別記事) は /en ツリーに存在しない route (posts は日本語のみ、en Home は日本語記事へリンクするよう修正済み)。404 キャプチャは route 証跡から除外・削除した (finding 1 / finding 2)。",
+      "removed": [
+        "docs/spec/screenshots/redesign-0-7-0/after/desktop/light/en-blog-2026-12-12-v0-5-0-release.first.jpg",
+        "docs/spec/screenshots/redesign-0-7-0/after/mobile/light/en-blog-2026-12-12-v0-5-0-release.first.jpg"
+      ]
+    },
+    "fourthPassRenderIdentical": {
+      "contact_ja_en": {
+        "files": [
+          "desktop/light/contact.first.jpg",
+          "desktop/light/contact.full.jpg",
+          "desktop/dark/contact.first.jpg",
+          "mobile/light/contact.first.jpg",
+          "mobile/light/contact.full.jpg",
+          "mobile/dark/contact.first.jpg",
+          "desktop/light/en-contact.first.jpg",
+          "desktop/light/en-contact.full.jpg",
+          "mobile/light/en-contact.first.jpg",
+          "mobile/light/en-contact.full.jpg",
+          "desktop/dark/en-contact.first.jpg",
+          "mobile/dark/en-contact.first.jpg"
+        ],
+        "renderingEvidence": "src diff 4ebd2da..9472483 contact/page.tsx = import 行のみ。",
+        "sourceDelta": "使用していない import の削除のみ (DOM/CSS 不変)。"
+      },
+      "home_ja_en": {
+        "files": [
+          "desktop/light/home.first.jpg",
+          "desktop/light/home.full.jpg",
+          "desktop/dark/home.first.jpg",
+          "mobile/light/home.first.jpg",
+          "mobile/light/home.full.jpg",
+          "mobile/dark/home.first.jpg",
+          "mobile/dark/en.first.jpg",
+          "mobile/light/en.first.jpg"
+        ],
+        "renderingEvidence": "cmp after/<vp>/<theme>/<file> .screenshots-full/fourth-pass/... → identical",
+        "sourceDelta": "DOM 順序 = mobile 優先順への変更と desktop の明示 grid 行配置 (CSS order 廃止)。視覚出力は不変 — コミット済みファイルと第4パス候補 build の撮影がバイト一致 (cmp 検証)。"
+      },
+      "note": "第4パス (9472483) でソースに差分があるが、差分は描画に影響せず、第3パス画像と第4パス候補 build の描画が バイト一致することを cmp で確認済み (画像の再貼り替えは不要)。"
+    },
+    "secondPassBuild": {
+      "buildCommit": "063ee510d24af7c6d581276292033637f0d88bdd",
+      "images": {
+        "desktop/dark/about.first.jpg": {
+          "blob": "08164db27c6c13790180d381291de9fa4c276c7d",
+          "capturedAt": "063ee510"
+        },
+        "desktop/dark/channels.first.jpg": {
+          "blob": "2da933b82c2143b154565d13793fd2f3bef16316",
+          "capturedAt": "063ee510"
+        },
+        "desktop/dark/en-about.first.jpg": {
+          "blob": "c63e347764ed973fce11e51eaf379a1808fdc791",
+          "capturedAt": "063ee510"
+        },
+        "desktop/dark/en-channels.first.jpg": {
+          "blob": "3ac715851b929de0088380670508dc39cd5f742b",
+          "capturedAt": "063ee510"
+        },
+        "desktop/dark/news.first.jpg": {
+          "blob": "4af341ebc204310084449ffeb13d50f400b32ff8",
+          "capturedAt": "063ee510"
+        },
+        "desktop/dark/projects-layer-note.first.jpg": {
+          "blob": "6c7bbfcb0f0d03e984a1652be29717fb781116dd",
+          "capturedAt": "063ee510"
+        },
+        "desktop/dark/welcome.first.jpg": {
+          "blob": "19018062a81a074df3623679c411d6ec0e2c4919",
+          "capturedAt": "063ee510"
+        },
+        "desktop/light/about.first.jpg": {
+          "blob": "ebc408740ec3e89a01a598dda46ad706d91461c8",
+          "capturedAt": "063ee510"
+        },
+        "desktop/light/channels.first.jpg": {
+          "blob": "8f18ccc410be3af6c7ada6bf39c26263c58ab846",
+          "capturedAt": "063ee510"
+        },
+        "desktop/light/en-about.first.jpg": {
+          "blob": "ecce6dc60051498a694e93a236995eb3e997e90b",
+          "capturedAt": "063ee510"
+        },
+        "desktop/light/en-channels.first.jpg": {
+          "blob": "aeac4fc43e58a7373be5f576274f91d5f4de1466",
+          "capturedAt": "063ee510"
+        },
+        "desktop/light/news.first.jpg": {
+          "blob": "40bac10aa07c7699b4fb8d2cd66391e5dbc62e62",
+          "capturedAt": "063ee510"
+        },
+        "desktop/light/projects-layer-note.first.jpg": {
+          "blob": "85b8db9832f0a5d63ab937d64ab07cc9f0a88cf6",
+          "capturedAt": "063ee510"
+        },
+        "desktop/light/welcome.first.jpg": {
+          "blob": "16b993975a69220e94d1a582341c293c99ff7f4b",
+          "capturedAt": "063ee510"
+        },
+        "mobile/dark/about.first.jpg": {
+          "blob": "6847a2a0d076391512387d06e7ae6c1de9070def",
+          "capturedAt": "063ee510"
+        },
+        "mobile/dark/channels.first.jpg": {
+          "blob": "aea4e666e17d8b027ada939adad82ccbc9f4f1c6",
+          "capturedAt": "063ee510"
+        },
+        "mobile/dark/en-about.first.jpg": {
+          "blob": "b5549101e382995ffaca5ab465049bcd472b1b08",
+          "capturedAt": "063ee510"
+        },
+        "mobile/dark/en-channels.first.jpg": {
+          "blob": "1085877826f34417dad9c486c0a58d9c8e112634",
+          "capturedAt": "063ee510"
+        },
+        "mobile/dark/news.first.jpg": {
+          "blob": "4b9c195efa72cdfa29628c80de367f45ea3275e1",
+          "capturedAt": "063ee510"
+        },
+        "mobile/dark/projects-layer-note.first.jpg": {
+          "blob": "d85dccaada3cbb74900bbb142237a5c349233530",
+          "capturedAt": "063ee510"
+        },
+        "mobile/dark/welcome.first.jpg": {
+          "blob": "8f947de72805dc221758a1abaeefbc81eb73c2c8",
+          "capturedAt": "063ee510"
+        },
+        "mobile/light/about.first.jpg": {
+          "blob": "7f6f32778d07b60617bc7a38134bfce268df24bc",
+          "capturedAt": "063ee510"
+        },
+        "mobile/light/channels.first.jpg": {
+          "blob": "3b403e21a67bfbff2581cf4b99e64332d19fc2ea",
+          "capturedAt": "063ee510"
+        },
+        "mobile/light/en-about.first.jpg": {
+          "blob": "0cd4716b045aa81624ab99cdfc70e958a2d7fd4a",
+          "capturedAt": "063ee510"
+        },
+        "mobile/light/en-channels.first.jpg": {
+          "blob": "26f1fe7534af90f794f07dcc9eea77a56fc50335",
+          "capturedAt": "063ee510"
+        },
+        "mobile/light/news.first.jpg": {
+          "blob": "68c9516cc631aac5859fd45036c3f2daf1087a78",
+          "capturedAt": "063ee510"
+        },
+        "mobile/light/projects-layer-note.first.jpg": {
+          "blob": "c84af45ce3afefd9ca705326d75f5d77280b46ad",
+          "capturedAt": "063ee510"
+        },
+        "mobile/light/welcome.first.jpg": {
+          "blob": "627486e785c811bd49bb7279a06d2e330b2609aa",
+          "capturedAt": "063ee510"
+        }
+      },
+      "note": "second-pass build 063ee510 (route 固有コード・共有 chrome とも 063ee510 以降不変)"
+    },
+    "thirdPassBuild": {
+      "images": {
+        "desktop/dark/en-members.first.jpg": {
+          "blob": "cb87d002247f685ba9c17c730912bd9b9a35c0c7",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "desktop/dark/en-projects.first.jpg": {
+          "blob": "532bd29cf9a797d51b9108d3612c92ab119837e0",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "desktop/dark/en-showcase.first.jpg": {
+          "blob": "66221a3573cc63a192ff6fca71fc9ee808fc62ea",
+          "capturedAt": "third-pass run 2 (src == 4ebd2da、以降この route のコード不変)"
+        },
+        "desktop/dark/members.first.jpg": {
+          "blob": "2978cd728de932f957da658a40f0ed7504abc5bc",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "desktop/dark/projects-ae-a8n.first.jpg": {
+          "blob": "82c071225b8f6652bb5dd45f3473595eb7b4ec50",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "desktop/dark/projects-ty-plus.first.jpg": {
+          "blob": "0dc8e1d37eb3a2a06ff6d5ec0a6d287bdd2a7894",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "desktop/dark/projects.first.jpg": {
+          "blob": "5945735f7381167ecd2eceb4fe53178c169c1815",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "desktop/dark/showcase.first.jpg": {
+          "blob": "83a66cbcfbc95e9aaad6e4f8c42198ff5e83c97c",
+          "capturedAt": "third-pass run 2 (src == 4ebd2da、以降この route のコード不変)"
+        },
+        "desktop/light/about.full.jpg": {
+          "blob": "6e9bff62a5a8ea533ab42b958cf094d045aa7cfd",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "desktop/light/channels.full.jpg": {
+          "blob": "6f56e3a2e1bde09b72b41c5fc2773962f4029229",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "desktop/light/en-members.first.jpg": {
+          "blob": "7e13e002e1202f2a9f00c07ece95ce499aebbe3c",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "desktop/light/en-members.full.jpg": {
+          "blob": "aa2221164e635918a403d22a90187403b8d902bd",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "desktop/light/en-projects.first.jpg": {
+          "blob": "539d8a958063199cb7e6099d6d109e73e6330fc8",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "desktop/light/en-projects.full.jpg": {
+          "blob": "9bc44d1bf31345aa032b67cfeef780bdac82be05",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "desktop/light/en-showcase.first.jpg": {
+          "blob": "591e41748505a5f9808efdbafc3a1f96ce81cf78",
+          "capturedAt": "third-pass run 2 (src == 4ebd2da、以降この route のコード不変)"
+        },
+        "desktop/light/en-showcase.full.jpg": {
+          "blob": "2adfeeb26212aa370203f52f6f04fb4aaae419f0",
+          "capturedAt": "third-pass run 2 (src == 4ebd2da、以降この route のコード不変)"
+        },
+        "desktop/light/members.first.jpg": {
+          "blob": "224666e1f46382369398c4a386da4fe4ad8613e3",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "desktop/light/members.full.jpg": {
+          "blob": "8db16e0dd089849b69e1799c136777d73f2b9bf4",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "desktop/light/projects-ae-a8n.first.jpg": {
+          "blob": "c662317883eed30a64d2b77d2af6d4207a630984",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "desktop/light/projects-ae-a8n.full.jpg": {
+          "blob": "02923de0beb20da7f80d087eeb1622513eb2a246",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "desktop/light/projects-ty-plus.first.jpg": {
+          "blob": "822ddd3ca31659c9a75f93675745b7fe8f4d561f",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "desktop/light/projects-ty-plus.full.jpg": {
+          "blob": "4b124aaad8fc6cea8a2cf7ee6cc197db4b6a26c5",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "desktop/light/projects.first.jpg": {
+          "blob": "d08edf44a826a6de4cce3a241e56b472296571ee",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "desktop/light/projects.full.jpg": {
+          "blob": "6b2761c596d4eb7cadf26f7aacbb3d7677bcadf8",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "desktop/light/showcase.first.jpg": {
+          "blob": "4b6907285ceb2883f831c44d47c2f9b60e5799da",
+          "capturedAt": "third-pass run 2 (src == 4ebd2da、以降この route のコード不変)"
+        },
+        "desktop/light/showcase.full.jpg": {
+          "blob": "b082259e59498bd6cd2a7d5d460e33e6b2845bd4",
+          "capturedAt": "third-pass run 2 (src == 4ebd2da、以降この route のコード不変)"
+        },
+        "mobile/dark/en-members.first.jpg": {
+          "blob": "bd1868f9c638c01f437426f0c3eecf269b8acff3",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "mobile/dark/en-projects.first.jpg": {
+          "blob": "d271402daa03fdf0a91308504d1c0b084f4711dd",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "mobile/dark/en-showcase.first.jpg": {
+          "blob": "26aef02fd70dc2cd7f0c5f4a39b37650e2d22da0",
+          "capturedAt": "third-pass run 2 (src == 4ebd2da、以降この route のコード不変)"
+        },
+        "mobile/dark/members.first.jpg": {
+          "blob": "23c741c88c04cecb331bd01113531418ffa316ce",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "mobile/dark/projects-ae-a8n.first.jpg": {
+          "blob": "d1ddba2fe67998749db50eddd372949b1144658c",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "mobile/dark/projects-ty-plus.first.jpg": {
+          "blob": "354adf043c086a8e7ecbeb8b1eebbc0855343716",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "mobile/dark/projects.first.jpg": {
+          "blob": "5a914f6e86b60b13a95d34d8bdd2db59bac4eab9",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "mobile/dark/showcase.first.jpg": {
+          "blob": "b5652eadd4cf611ea6ba6c3415bd08fb712c0925",
+          "capturedAt": "third-pass run 2 (src == 4ebd2da、以降この route のコード不変)"
+        },
+        "mobile/light/about.full.jpg": {
+          "blob": "417633a39cfe8d55e429a5b05fd79625133c7a59",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "mobile/light/channels.full.jpg": {
+          "blob": "7e80e13acfd7d8ffe581b874d6a394c7f981681d",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "mobile/light/en-members.first.jpg": {
+          "blob": "91fc7cdfcef605a766b56c30171ba586bd248c57",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "mobile/light/en-members.full.jpg": {
+          "blob": "ec1bb05044ee7a7fe115660742973718fdf217c5",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "mobile/light/en-projects.first.jpg": {
+          "blob": "a41102d1b16010dfccef59155575f9eaaadd52b6",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "mobile/light/en-projects.full.jpg": {
+          "blob": "cd5bfe22b96f7f6f99065c16ae42c5c5a58802f1",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "mobile/light/en-showcase.first.jpg": {
+          "blob": "94e1ef69d3ac49eb09ecb269082e285a1150c649",
+          "capturedAt": "third-pass run 2 (src == 4ebd2da、以降この route のコード不変)"
+        },
+        "mobile/light/en-showcase.full.jpg": {
+          "blob": "3ac4faaa73f7fe91765966a57d48ca21ecbe91a4",
+          "capturedAt": "third-pass run 2 (src == 4ebd2da、以降この route のコード不変)"
+        },
+        "mobile/light/members.first.jpg": {
+          "blob": "8e7562799813dc4f4bcdd4e55120fb22efbd2494",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "mobile/light/members.full.jpg": {
+          "blob": "900c98aa7b4b11b86a8aa4b241b95a7095e163bc",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "mobile/light/projects-ae-a8n.first.jpg": {
+          "blob": "19dc0c9a7cd2c1d7b1fcb9017243ec98543fba53",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "mobile/light/projects-ae-a8n.full.jpg": {
+          "blob": "2583d793e4ba44142c82910ee203d18974412ca1",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "mobile/light/projects-ty-plus.first.jpg": {
+          "blob": "92ca6f2b5dfe2871f1e48178f4f322f75d0881b5",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "mobile/light/projects-ty-plus.full.jpg": {
+          "blob": "28bfc25c1133968de8d564a2d9b9d870dfbe93ac",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "mobile/light/projects.first.jpg": {
+          "blob": "063d5fb2673b866f3246a42ac5edceada879ae41",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "mobile/light/projects.full.jpg": {
+          "blob": "b3200a11c66f5a1057eb542bcec62a21fc44b5d0",
+          "capturedAt": "third-pass run 1 (src == 3f5fa60、以降この route のコード不変)"
+        },
+        "mobile/light/showcase.first.jpg": {
+          "blob": "ea9d22c1a93a228ac671582515d9735a60271585",
+          "capturedAt": "third-pass run 2 (src == 4ebd2da、以降この route のコード不変)"
+        },
+        "mobile/light/showcase.full.jpg": {
+          "blob": "d7b37ba961e9ac6b7f99d94e9b2228f28f12938b",
+          "capturedAt": "third-pass run 2 (src == 4ebd2da、以降この route のコード不変)"
+        }
+      },
+      "note": "第3パスで撮影した候補画像。第4パスで route 固有コード・共有 chrome とも差分のない route のみを再利用として記録する (git diff 063ee510..9472483 で確認)。第4パスにソース差分がある route の画像は fourthPassRenderIdentical へ移した。",
+      "sourceDeltas": "対象 route の第4パス以降の差分: なし。"
+    }
+  }
+}

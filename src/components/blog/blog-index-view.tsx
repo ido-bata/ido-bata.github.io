@@ -19,7 +19,7 @@ const headingStyle = css({
   fontWeight: "bold",
   lineHeight: "tight",
   letterSpacing: "-0.02em",
-  color: "fg.DEFAULT",
+  color: "fg",
 });
 
 /** Localized chrome copy of the blog index (Issue #23). */
@@ -39,10 +39,10 @@ const JA_COPY: BlogIndexCopy = {
   breadcrumb: { homeLabel: "ホーム", homeHref: "/", currentLabel: "ブログ" },
   eyebrow: "Blog",
   heading: "ブログ",
-  ledeBeforeRss:
-    "コミュニティや制作物に関する更新を、開発者の視点から書いていきます。更新の最新情報は",
+  // One sentence (spec §6.1); the RSS link stays inside it as a parenthetical.
+  ledeBeforeRss: "コミュニティや制作物に関する更新を、開発者の視点から書いていきます（",
   rssLabel: "RSSフィード",
-  ledeAfterRss: "でも受け取れます。",
+  ledeAfterRss: "でも受け取れます）。",
   emptyLabel: "まだ公開済みの記事はありません。",
 };
 
@@ -102,7 +102,7 @@ export function BlogIndexView({
             <a
               href="/feed.xml"
               className={css({
-                color: "accent.DEFAULT",
+                color: "accent",
                 textDecoration: "underline",
                 textUnderlineOffset: "2px",
               })}

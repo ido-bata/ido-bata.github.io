@@ -12,10 +12,10 @@
  * `docs/contact-form.md`).
  *
  * INERT BY DEFAULT: when the endpoint env var is not configured, the
- * pages render the fallback copy (`ContactFormCopy.fallback`) with the
- * Discord / GitHub Issues links instead of the form, and no third-party
- * call is ever made. Activating the form is a build-env change, not a
- * code change.
+ * pages render the channel cards only (Discord / GitHub Issues) and
+ * no form section at all — no third-party call is ever made
+ * (redesign spec §6.4, issue #173). Activating the form is a
+ * build-env change, not a code change.
  *
  * Spam resistance (client-side only, no backend): a honeypot field and
  * a minimum time-on-page check drop obvious bots before any request.
@@ -126,18 +126,14 @@ export type ContactFormMessages = {
   messageTooLong: string;
 };
 
-/** Copy for the no-endpoint fallback section (per language). */
-export type ContactFormFallbackCopy = {
-  /** Explanation shown instead of the form. Honest by design. */
-  note: string;
-  discordTitle: string;
-  discordDescription: string;
-  discordCta: string;
+/** CTA labels for the channel cards (per language). */
+export type ContactFormChannelCta = {
+  /** Discord join button label on the Discord card. */
+  discord: string;
+  /** Issues button label on the GitHub Issues card. */
+  issues: string;
   /** Shown when NEXT_PUBLIC_DISCORD_INVITE is also unset. */
   discordPending: string;
-  issuesTitle: string;
-  issuesDescription: string;
-  issuesCta: string;
 };
 
 /**
@@ -157,7 +153,8 @@ export type ContactFormCopy = {
   honeypotLabel: string;
   messages: ContactFormMessages;
   privacyLabel: string;
-  fallback: ContactFormFallbackCopy;
+  /** Labels for the always-rendered channel cards. */
+  channelCta: ContactFormChannelCta;
 };
 
 /** Japanese copy (source of truth for the /contact page). */
@@ -186,15 +183,9 @@ export const CONTACT_FORM: ContactFormCopy = {
     messageTooLong: "お問い合わせ内容は5000文字以内で入力してください。",
   },
   privacyLabel: "プライバシーポリシー",
-  fallback: {
-    note: "フォームからの送信は現在のデプロイでは設定されていません。お手数ですが、下記の窓口をご利用ください。",
-    discordTitle: "Discord サーバ",
-    discordDescription: "質問・相談は Discord が最も確実です。",
-    discordCta: "Discord サーバに参加",
+  channelCta: {
+    discord: "Discord サーバに参加",
+    issues: "Issues を開く",
     discordPending: "招待リンクは準備中です。",
-    issuesTitle: "GitHub Issues",
-    issuesDescription:
-      "サイトやプロジェクトの不具合・改善提案は、公開の場で Issue として共有できます。",
-    issuesCta: "Issues を開く",
   },
 };

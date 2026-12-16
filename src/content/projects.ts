@@ -104,6 +104,8 @@ export type Project = {
   category: ProjectCategory;
   statusTag: ProjectStatusTag;
   summary: string;
+  /** 一覧・ホームで使う短い機能ラベル (summary の再掲ではない)。 */
+  listLabel: string;
   /** 対象者 — who the project is for, as stated or implied by its README. */
   audience: readonly string[];
   /** 機能 — what the project does today (not what is planned). */
@@ -163,6 +165,7 @@ export const PROJECTS: readonly Project[] = [
     category: "tool",
     statusTag: "source",
     summary: "After Effectsのレイヤーにメモを残し、プロジェクトの中で管理できる拡張機能です。",
+    listLabel: "After Effectsのレイヤーにメモを残す拡張機能",
     /**
      * Facts sourced from the Ae_LayerNote repository README
      * (gh api repos/ido-bata/Ae_LayerNote/readme) and the GitHub API
@@ -221,6 +224,7 @@ export const PROJECTS: readonly Project[] = [
     statusTag: "source",
     summary:
       "いど端のDiscord運営を支えるBotです。現在は「いど端 底力 タイム」の進行を担っています。",
+    listLabel: "底力タイムの進行を支えるDiscord Bot",
     /**
      * Facts sourced from the ido-bata-server-bot repository README and
      * the GitHub API (latest release v0.2.0, published 2026-09-21),
@@ -274,6 +278,7 @@ export const PROJECTS: readonly Project[] = [
     statusTag: "distribution",
     summary:
       "After Effectsのワークスペースの中にプリセットやツールの居場所をつくる、無料・オープンソース・ローカルファーストのCEP拡張機能です。",
+    listLabel: "ワークスペースを自分用に整える拡張機能",
     /**
      * Facts sourced from the ty-plus repository README
      * (gh api repos/ido-bata/ty-plus/readme) and the GitHub API
@@ -353,6 +358,7 @@ export const PROJECTS: readonly Project[] = [
     statusTag: "distribution",
     summary:
       "After Effectsのスクリプト・拡張開発を、VSCodeとAIコーディングエージェントから扱えるようにする開発基盤です。CLIとJSX toolchainを公開しています。",
+    listLabel: "AEをコードから操作・テストする開発基盤",
     /**
      * Facts sourced from the ae-devtools repository README, the
      * packages/ae-devtools-cli/README.md, the GitHub release v0.8.0
@@ -437,6 +443,7 @@ export const PROJECTS: readonly Project[] = [
     statusTag: "distribution",
     summary:
       "Node.jsから実際のAfter Effectsを操作するライブラリです。プロジェクトを開き、エフェクトを適用し、パラメータを設定し、フレームをPNGとしてレンダリングできます。",
+    listLabel: "Node.jsからAfter Effectsを操作するライブラリ",
     /**
      * Facts sourced from the ae-a8n repository README, the GitHub
      * release v0.7.0 (published 2026-12-02) and the npm registry
@@ -513,6 +520,7 @@ export const PROJECTS: readonly Project[] = [
     slug: "ae-test",
     name: "ae-test",
     eyebrow: "Testing framework",
+    listLabel: "AEのプラグイン・スクリプトをテストするフレームワーク",
     category: "dev-platform",
     statusTag: "distribution",
     summary:
@@ -588,6 +596,7 @@ export const PROJECTS: readonly Project[] = [
     statusTag: "distribution",
     summary:
       "After EffectsのAEGPドッキングパネルプラグインをRustで作るためのフレームワークとテンプレート基盤です。v0.1.0を公開し、macOS Apple Siliconではスキャフォールドからビルド・インストール・テストまでを一連のコマンドで行えます。",
+    listLabel: "AEGPパネルプラグインをRustで作るフレームワーク",
     /**
      * Facts sourced from the aepic repository README, the GitHub
      * release v0.1.0 "macOS AEGP framework PoC" (published
@@ -676,6 +685,7 @@ export const PROJECTS: readonly Project[] = [
     statusTag: "source",
     summary:
       "いど端の公式ウェブサイトです。Next.jsの静的サイトとしてGitHub Pagesで公開していて、あなたが今見ているページもその一部です。",
+    listLabel: "このサイト自身 (Next.js静的書き出し)",
     /**
      * Facts sourced from the ido-bata.github.io repository itself
      * (this repository) and the GitHub API (latest release v0.5.0,

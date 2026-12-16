@@ -34,9 +34,12 @@ export default function BlogPageEn() {
         breadcrumb: { homeLabel: "Home", homeHref: "/en/", currentLabel: "Blog" },
         eyebrow: "Blog",
         heading: "Blog",
+        // One sentence (spec §6.1); the Japanese note and the RSS link stay
+        // inside it as parentheticals.
         ledeBeforeRss:
-          "Updates on the community and its projects, written from the developer's point of view. Posts are currently written in Japanese; the latest news also arrives via the ",
+          "Updates on the community and its projects, written from the developer's point of view (posts are currently written in Japanese; the latest news also arrives via the ",
         rssLabel: "RSS feed",
+        ledeAfterRss: ").",
         emptyLabel: "No published posts yet.",
       }}
     />

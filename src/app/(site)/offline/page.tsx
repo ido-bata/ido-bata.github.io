@@ -38,7 +38,7 @@ export default function OfflinePage() {
               fontSize: { base: "2xl", md: "3xl" },
               fontWeight: "semibold",
               lineHeight: "tight",
-              color: "fg.DEFAULT",
+              color: "fg",
             })}
           >
             オフラインです

@@ -39,7 +39,7 @@ export default function EventsPage() {
               fontWeight: "bold",
               lineHeight: "tight",
               letterSpacing: "-0.02em",
-              color: "fg.DEFAULT",
+              color: "fg",
             })}
           >
             イベント・勉強会ログ
@@ -76,19 +76,18 @@ export default function EventsPage() {
                 lineHeight: "relaxed",
               })}
             >
-              実施した勉強会・LT会の記録 (タイトル / 日付 / 概要 / 話題タグ / スライドURL・録画URL)
-              は、
+              記録の追加は{" "}
               <a
                 href="https://github.com/ido-bata/ido-bata.github.io/blob/main/src/content/events.ts"
                 className={css({
-                  color: "accent.DEFAULT",
+                  color: "accent",
                   textDecoration: "underline",
                   textUnderlineOffset: "2px",
                 })}
               >
                 src/content/events.ts
               </a>
-              のデータ契約に従って追加すると、この一覧と詳細ページに掲載されます。実在しないイベントを掲載することはありません。
+              のデータ契約に従って行います。
             </p>
           </div>
         ) : (

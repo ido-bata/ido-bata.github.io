@@ -24,7 +24,7 @@ import { CHANNELS, CHANNEL_CATEGORIES, CHANNEL_TYPE_LABELS } from "@/content/cha
 import { CONTACT_FORM_FIELDS } from "@/content/contact";
 import { PROJECTS, PROJECT_CATEGORIES, PROJECT_STATUS_TAGS } from "@/content/projects";
 import { PROJECT_COPY_EN } from "@/content/i18n/projects.en";
-import { ABOUT_SECTIONS_EN } from "@/content/i18n/community.en";
+import { ABOUT_SECTIONS_EN, assertContributionLinksComplete } from "@/content/i18n/community.en";
 import { FAQ_ITEMS_EN } from "@/content/i18n/faq.en";
 import { RULES_EN } from "@/content/i18n/rules.en";
 import { rules as RULES_JA } from "@/content/rules";
@@ -97,6 +97,10 @@ describe("en translations completeness (Issue #23)", () => {
     // The administrator is a fact — the name and handle are shared, only
     // the role / summary prose is translated.
     expect(ADMINISTRATOR.name).toBe("samuido");
+  });
+
+  it("mirrors every about-page contribution link (site-info section, spec §6.5)", () => {
+    expect(() => assertContributionLinksComplete()).not.toThrow();
   });
 
   it("translates every channel category and topic without inventing any", () => {

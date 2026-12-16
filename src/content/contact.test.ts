@@ -58,9 +58,12 @@ describe("contact form configuration", () => {
     }
   });
 
-  it("provides honest fallback copy for the no-endpoint mode", () => {
-    // The fallback must never pretend a submission went anywhere.
-    expect(CONTACT_FORM.fallback.note).toContain("設定されていません");
+  it("labels the always-rendered channel cards", () => {
+    // The channel cards are the single source on /contact (spec §6.4):
+    // their CTAs must carry explicit labels in every state.
+    expect(CONTACT_FORM.channelCta.discord).not.toBe("");
+    expect(CONTACT_FORM.channelCta.issues).not.toBe("");
+    expect(CONTACT_FORM.channelCta.discordPending).not.toBe("");
   });
 
   it("links the published privacy policy", () => {

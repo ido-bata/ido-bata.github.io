@@ -11,6 +11,12 @@ export const metadata: Metadata = {
   description: "毎日21時から開いている、いど端の作業時間。",
 };
 
+/**
+ * /activities/idobata-time — T4 の入口 (redesign spec §3, issue #173).
+ *
+ * スケジュール (毎日の時刻・会場・進行) をページ先頭に置き、説明は
+ * 一文 + 参加方法の一文 + Bot への導線に収める。
+ */
 export default function IdobataTimePage() {
   return (
     <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
@@ -18,24 +24,13 @@ export default function IdobataTimePage() {
       <section aria-labelledby="activity-heading" className={cx(section({ variant: "flow" }))}>
         <div className={cx(grid({ cols: 12, gap: 6 }))}>
           <div className={cx(stack({ gap: 4 }), css({ gridColumn: { base: "1", md: "span 7" } }))}>
-            <p
-              className={css({
-                fontSize: "xs",
-                fontWeight: "medium",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "fg.muted",
-              })}
-            >
-              Daily work session
-            </p>
             <h1
               id="activity-heading"
               className={css({
                 fontSize: { base: "3xl", md: "4xl" },
                 fontWeight: "bold",
                 lineHeight: "tight",
-                color: "fg.DEFAULT",
+                color: "fg",
               })}
             >
               {IDOBATA_TIME.name}
@@ -50,12 +45,10 @@ export default function IdobataTimePage() {
             >
               {IDOBATA_TIME.summary}
             </p>
-            <Button asChild variant="outline" size="lg">
-              <Link href={IDOBATA_TIME.botPath}>Botの仕組みを見る</Link>
-            </Button>
           </div>
+          {/* スケジュール本体 — ページ先頭に置く (spec §3 /activities)。 */}
           <aside
-            aria-label="参加情報"
+            aria-label="スケジュール"
             className={cx(
               stack({ gap: 4 }),
               css({
@@ -68,18 +61,11 @@ export default function IdobataTimePage() {
               }),
             )}
           >
-            <p className={css({ fontWeight: "semibold", color: "fg.DEFAULT" })}>
-              毎日 {IDOBATA_TIME.time}
-            </p>
+            <p className={css({ fontWeight: "semibold", color: "fg" })}>毎日 {IDOBATA_TIME.time}</p>
             <div>
               <p className={css({ fontSize: "xs", color: "fg.muted", marginBottom: "1" })}>会場</p>
-              <p className={css({ color: "fg.DEFAULT", fontFamily: "mono" })}>
-                {IDOBATA_TIME.channel}
-              </p>
+              <p className={css({ color: "fg", fontFamily: "mono" })}>{IDOBATA_TIME.channel}</p>
             </div>
-            <p className={css({ fontSize: "sm", lineHeight: "relaxed", color: "fg.muted" })}>
-              {IDOBATA_TIME.participation}
-            </p>
           </aside>
         </div>
       </section>
@@ -89,7 +75,7 @@ export default function IdobataTimePage() {
       >
         <h2
           id="schedule-heading"
-          className={css({ fontSize: "2xl", fontWeight: "bold", color: "fg.DEFAULT" })}
+          className={css({ fontSize: "2xl", fontWeight: "bold", color: "fg" })}
         >
           進行
         </h2>
@@ -117,15 +103,26 @@ export default function IdobataTimePage() {
                 }),
               )}
             >
-              <span className={css({ fontWeight: "semibold", color: "fg.DEFAULT" })}>
-                {phase.label}
-              </span>
+              <span className={css({ fontWeight: "semibold", color: "fg" })}>{phase.label}</span>
               <span className={css({ fontSize: "sm", color: "fg.muted", fontFamily: "mono" })}>
                 {phase.time}
               </span>
             </li>
           ))}
         </ol>
+        <p
+          className={css({
+            fontSize: "sm",
+            lineHeight: "relaxed",
+            color: "fg.muted",
+            maxW: "52ch",
+          })}
+        >
+          {IDOBATA_TIME.participation}
+        </p>
+        <Button asChild variant="outline" size="lg">
+          <Link href={IDOBATA_TIME.botPath}>Botの仕組みを見る</Link>
+        </Button>
       </section>
     </main>
   );

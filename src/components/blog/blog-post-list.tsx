@@ -120,9 +120,9 @@ export function BlogPostList({
               <Link
                 href={`/blog/${post.slug}/`}
                 className={css({
-                  color: "fg.DEFAULT",
+                  color: "fg",
                   textDecoration: "none",
-                  _hover: { color: "accent.DEFAULT" },
+                  _hover: { color: "accent" },
                 })}
               >
                 {post.title}

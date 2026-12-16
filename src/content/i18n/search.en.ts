@@ -16,10 +16,6 @@ export const SEARCH_PAGE_EN = {
   description: "Search the pages of the ido-bata community site.",
   breadcrumb: "Search",
   lede: "Search across the public pages of this site (projects, channels, rules, news, and more). The search runs entirely in your browser; nothing you type is sent anywhere.",
-  pageInfo: {
-    heading: "Page information",
-    note: "The search index is generated at build time from the site's static export. New pages become searchable from the next release.",
-  },
   formAriaLabel: "Search form",
 } as const;
 

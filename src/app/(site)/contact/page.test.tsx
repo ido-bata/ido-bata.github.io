@@ -3,10 +3,11 @@ import { cleanup, render, screen } from "@testing-library/react";
 import ContactPage from "./page";
 
 /**
- * Page-level contract for the default (no-endpoint) build, issue #43:
- * the test environment has no NEXT_PUBLIC_CONTACT_FORM_ENDPOINT, so
- * the page must render the honest fallback (channels, no form) and
- * never ship a form that could call a third party.
+ * Page-level contract for the default (no-endpoint) build, issue #43 +
+ * redesign spec §6.4 (issue #173): the test environment has no
+ * NEXT_PUBLIC_CONTACT_FORM_ENDPOINT, so the page must render the channel
+ * cards as the single source and no form section (and no fallback card
+ * list repeating the same links).
  */
 describe("Contact page", () => {
   afterEach(() => {
@@ -14,17 +15,21 @@ describe("Contact page", () => {
     vi.unstubAllGlobals();
   });
 
-  it("renders the no-endpoint fallback and no form when the endpoint env var is unset", () => {
+  it("renders the channel cards only — no form, no duplicated fallback", () => {
     expect(process.env.NEXT_PUBLIC_CONTACT_FORM_ENDPOINT).toBeUndefined();
 
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
     render(<ContactPage />);
 
-    expect(screen.getByRole("heading", { level: 2, name: "お問い合わせフォーム" })).toBeTruthy();
+    // No form section in no-endpoint mode.
+    expect(screen.queryByRole("heading", { name: "お問い合わせフォーム" })).toBeNull();
     expect(document.querySelector("form")).toBeNull();
-    // The channel card and the fallback section both link to Issues.
-    expect(screen.getAllByRole("link", { name: "Issues を開く" }).length).toBeGreaterThanOrEqual(1);
+    // The two link rows are the single source of the channels.
+    expect(screen.getAllByRole("link", { name: "Issues を開く" })).toHaveLength(1);
+    // The Discord CTA renders only when the invite env var is set
+    // (unset in the test environment — the row is skipped).
+    expect(screen.queryByRole("link", { name: /Discord サーバに参加/ })).toBeNull();
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });

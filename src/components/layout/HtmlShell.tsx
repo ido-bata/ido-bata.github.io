@@ -127,7 +127,7 @@ const skipLinkStyle = css({
   paddingInline: "4",
   paddingBlock: "2",
   borderRadius: "md",
-  bg: "accent.DEFAULT",
+  bg: "accent",
   color: "accent.fg",
   fontSize: "sm",
   fontWeight: "semibold",
@@ -136,7 +136,7 @@ const skipLinkStyle = css({
   _focusVisible: {
     transform: "translateY(0)",
     outline: "2px solid",
-    outlineColor: "accent.DEFAULT",
+    outlineColor: "accent",
     outlineOffset: "2px",
   },
 });

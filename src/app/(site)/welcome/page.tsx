@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { css, cx } from "@/styled-system/css";
-import { cluster, container, grid, section, stack } from "@/styles/recipes";
+import { container, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { DiscordJoinButton } from "@/components/DiscordJoinButton";
 import { DISCORD_INVITE } from "@/lib/env";
@@ -19,15 +19,15 @@ const ledeParagraph = css({
 });
 
 /**
- * /welcome — a short entry point for people who have not joined yet.
+ * /welcome — 参加手順を中心にしたエントリポイント
+ * (redesign spec §3 /welcome, issue #173).
  *
  * Layout:
  *   - breadcrumb strip
- *   - left-aligned page-opening band: h1 + lede + Discord CTA
- *   - right rail showing where to start in the server
- *   - "関連するページ" rail to /channels / /community/rules / /about / /faq
- *
- * Refs: Issue #103
+ *   - opening: h1 + 一文 + Discord CTA (ページ内 CTA はここ 1 個のみ —
+ *     ヘッダーにも参加ボタンがあるため二重にしない)
+ *   - 参加の手順: CTA → ロール → チャンネル、を START_GUIDE で番号付きに
+ *   - 関連するページ: 1 行リンク (カード化しない — spec §7)
  */
 export default function WelcomePage() {
   return (
@@ -35,100 +35,100 @@ export default function WelcomePage() {
       <Breadcrumb items={[{ href: "/", label: "ホーム" }, { label: "初めての方へ" }]} />
 
       <section aria-labelledby="welcome-heading" className={cx(section({ variant: "flow" }))}>
-        <div className={cx(grid({ cols: 12, gap: 6 }))}>
-          <div className={cx(stack({ gap: 5 }), css({ gridColumn: { base: "1", md: "span 7" } }))}>
-            <p
-              className={css({
-                fontSize: "xs",
-                fontWeight: "medium",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "fg.muted",
-              })}
-            >
-              Welcome
-            </p>
-            <h1
-              id="welcome-heading"
-              className={css({
-                fontSize: { base: "3xl", md: "4xl" },
-                fontWeight: "bold",
-                lineHeight: "tight",
-                letterSpacing: "-0.02em",
-                color: "fg.DEFAULT",
-              })}
-            >
-              いど端に参加する
-            </h1>
-            <div className={cx(stack({ gap: 4 }), css({ maxW: "52ch" }))}>
-              <p className={ledeParagraph}>
-                いど端は、クリエイターやエンジニアが制作・開発を進めるための Discord
-                サーバーです。専門分野の話、制作途中の共有、作業の記録などに使われています。
-              </p>
-              <p className={ledeParagraph}>
-                参加後は、興味のある分野や使っているツールのロールを選び、必要なチャンネルから使ってください。
-              </p>
-            </div>
-            {DISCORD_INVITE ? (
-              <div className={cx(cluster({ gap: 3 }))}>
-                <DiscordJoinButton href={DISCORD_INVITE} size="lg" />
-              </div>
-            ) : null}
+        <p
+          className={css({
+            fontSize: "xs",
+            fontWeight: "medium",
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
+            color: "fg.muted",
+          })}
+        >
+          Welcome
+        </p>
+        <h1
+          id="welcome-heading"
+          className={css({
+            fontSize: { base: "3xl", md: "4xl" },
+            fontWeight: "bold",
+            lineHeight: "tight",
+            letterSpacing: "-0.02em",
+            color: "fg",
+          })}
+        >
+          いど端に参加する
+        </h1>
+        <p className={cx(ledeParagraph, css({ maxW: "52ch" }))}>
+          いど端は、クリエイターやエンジニアが制作・開発を進めるための Discord サーバーです。
+        </p>
+        {DISCORD_INVITE ? (
+          <div className={css({ display: "flex", gap: "3", flexWrap: "wrap" })}>
+            <DiscordJoinButton href={DISCORD_INVITE} size="lg" />
           </div>
+        ) : null}
+      </section>
 
-          <aside
-            aria-labelledby="getting-started-heading"
-            className={cx(
-              stack({ gap: 4 }),
-              css({
-                gridColumn: { base: "1", md: "span 5" },
-                bg: "bg.subtle",
-                borderRadius: "lg",
-                padding: { base: "5", md: "6" },
-                border: "1px solid",
-                borderColor: "border.subtle",
-                alignSelf: "stretch",
-              }),
-            )}
-          >
-            <h2
-              id="getting-started-heading"
+      <section aria-labelledby="welcome-steps-heading" className={cx(section({ variant: "flow" }))}>
+        <h2
+          id="welcome-steps-heading"
+          className={css({
+            fontSize: { base: "xl", md: "2xl" },
+            fontWeight: "semibold",
+            color: "fg",
+            letterSpacing: "-0.01em",
+          })}
+        >
+          参加の手順
+        </h2>
+        <p
+          className={css({
+            fontSize: "md",
+            color: "fg.muted",
+            lineHeight: "relaxed",
+            maxW: "52ch",
+          })}
+        >
+          参加後は、興味のある分野や使っているツールのロールを選び、必要なチャンネルから使ってください。
+        </p>
+        <ol
+          className={cx(
+            stack({ gap: 3 }),
+            css({ listStyle: "none", margin: 0, padding: 0, maxW: "64ch" }),
+          )}
+        >
+          {START_GUIDE.map((item, index) => (
+            <li
+              key={item.category}
               className={css({
-                fontSize: "lg",
-                fontWeight: "semibold",
-                color: "fg.DEFAULT",
+                display: "flex",
+                gap: "3",
+                alignItems: "baseline",
+                borderTop: "1px solid",
+                borderColor: "border.hairline",
+                paddingTop: "3",
               })}
             >
-              参加したら
-            </h2>
-            <ul
-              className={cx(stack({ gap: 3 }), css({ listStyle: "none", margin: 0, padding: 0 }))}
-            >
-              {START_GUIDE.map((item) => (
-                <li
-                  key={item.category}
+              <span
+                aria-hidden="true"
+                className={css({ fontSize: "sm", fontFamily: "mono", color: "fg.subtle" })}
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span className={css({ fontSize: "md", lineHeight: "relaxed", color: "fg" })}>
+                <span
                   className={css({
-                    fontSize: "sm",
-                    lineHeight: "relaxed",
-                    color: "fg.muted",
+                    fontWeight: "semibold",
+                    display: "block",
+                    mb: "1",
                   })}
                 >
-                  <span
-                    className={css({
-                      fontWeight: "semibold",
-                      color: "fg.DEFAULT",
-                      display: "block",
-                      mb: "1",
-                    })}
-                  >
-                    {item.category}
-                  </span>
-                  {item.body}
-                </li>
-              ))}
-            </ul>
-          </aside>
-        </div>
+                  {item.category}
+                </span>
+                <span className={css({ fontSize: "sm", color: "fg.muted" })}>{item.body}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section
@@ -140,7 +140,7 @@ export default function WelcomePage() {
           className={css({
             fontSize: { base: "xl", md: "2xl" },
             fontWeight: "semibold",
-            color: "fg.DEFAULT",
+            color: "fg",
             letterSpacing: "-0.01em",
           })}
         >
@@ -148,34 +148,30 @@ export default function WelcomePage() {
         </h2>
         <ul
           className={cx(
-            grid({ cols: 2, gap: 4 }),
-            css({ listStyle: "none", margin: 0, padding: 0 }),
+            stack({ gap: 1 }),
+            css({ listStyle: "none", margin: 0, padding: 0, maxW: "64ch" }),
           )}
         >
           {RELATED_LINKS.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
-                className={cx(
-                  stack({ gap: 2 }),
-                  css({
-                    p: "5",
-                    borderRadius: "lg",
-                    border: "1px solid",
-                    borderColor: "border",
-                    bg: "bg.canvas",
-                    color: "fg.DEFAULT",
-                    height: "100%",
-                    textDecoration: "none",
-                    _hover: { bg: "bg.subtle", borderColor: "border.strong" },
-                    _focusVisible: {
-                      outlineWidth: "2px",
-                      outlineStyle: "solid",
-                      outlineColor: "accent",
-                      outlineOffset: "2px",
-                    },
-                  }),
-                )}
+                className={css({
+                  display: "flex",
+                  flexDirection: { base: "column", md: "row" },
+                  gap: { base: "1", md: "4" },
+                  alignItems: { md: "baseline" },
+                  paddingY: "2.5",
+                  color: "fg",
+                  textDecoration: "none",
+                  _hover: { color: "accent" },
+                  _focusVisible: {
+                    outlineWidth: "2px",
+                    outlineStyle: "solid",
+                    outlineColor: "accent",
+                    outlineOffset: "2px",
+                  },
+                })}
               >
                 <span className={css({ fontSize: "md", fontWeight: "semibold" })}>
                   {link.label}
@@ -183,7 +179,6 @@ export default function WelcomePage() {
                 <span
                   className={css({
                     fontSize: "sm",
-                    fontWeight: "normal",
                     color: "fg.muted",
                     lineHeight: "relaxed",
                   })}

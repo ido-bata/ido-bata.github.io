@@ -73,13 +73,13 @@ describe("English tree pages (route existence, Issue #23)", () => {
   it("renders the en blog list and states that posts are Japanese", () => {
     render(<BlogPageEn />);
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Blog");
-    expect(screen.getByText(/Posts are currently written in Japanese/)).toBeTruthy();
+    expect(screen.getByText(/written in Japanese/i)).toBeTruthy();
   });
 
   it("renders the en contact page", () => {
     render(<ContactPageEn />);
-    expect(screen.getAllByText("Discord server").length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText("GitHub Issues").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("Join the Discord server").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("Open Issues").length).toBeGreaterThanOrEqual(1);
   });
 
   it("renders the en channels page with translated categories and verbatim names", () => {
@@ -113,14 +113,11 @@ describe("newly covered en pages (Issue #23)", () => {
   it("renders the en welcome page with the start guide", () => {
     render(<WelcomePageEn />);
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Joining ido-bata");
-    expect(screen.getByText("Once you have joined")).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "How to join" })).toBeTruthy();
     // Categories use the same English labels as the en channels page.
     expect(screen.getAllByText("Topics")[0]).toBeTruthy();
-    // Related links point at the en twins.
-    const channelLink = screen
-      .getAllByRole("link")
-      .find((anchor) => anchor.getAttribute("href") === "/en/channels");
-    expect(channelLink).toBeTruthy();
+    // Related pages are one-line links, not cards.
+    expect(screen.getByText("Channel list")).toBeTruthy();
   });
 
   it("renders the en idobata-time page with the shared schedule", () => {
@@ -143,7 +140,10 @@ describe("newly covered en pages (Issue #23)", () => {
     render(<ShowcasePageEn />);
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Showcase");
     expect(screen.getByText(/No works with the author's permission/)).toBeTruthy();
-    expect(screen.getByText("What a submission needs")).toBeTruthy();
+    // One submission block: the Issue-form link (plus Discord when invited).
+    expect(
+      screen.getAllByRole("link", { name: /work listing request/i }).length,
+    ).toBeGreaterThanOrEqual(1);
   });
 
   it("renders the en bot page with the translated bot copy", () => {

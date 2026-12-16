@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { css, cx } from "@/styled-system/css";
-import { container, grid, section, stack } from "@/styles/recipes";
+import { container, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { BOTS } from "@/content/bots";
@@ -16,11 +16,9 @@ export const metadata: Metadata = {
 /**
  * English twin of the Japanese `/bot` page (Issue #23).
  *
- * Layout mirrors `src/app/(site)/bot/page.tsx`. `BOTS` lists only bots
- * whose features are verified against the bot's own repository — the en
- * page translates that verified copy (`BOT_COPY_EN`) and never invents
- * a bot, a feature or an invite URL. Bot names are proper nouns and
- * stay verbatim.
+ * One viewport (spec §6.1): each bot is name + what it does + feature
+ * list + repository link. The former page-information rail and the
+ * recommended-use section are removed.
  */
 export default function BotPageEn() {
   return (
@@ -28,84 +26,40 @@ export default function BotPageEn() {
       <Breadcrumb items={[{ href: "/en/", label: "Home" }, { label: BOT_PAGE_EN.breadcrumb }]} />
 
       <section aria-labelledby="bot-heading" className={cx(section({ variant: "flow" }))}>
-        <div className={cx(grid({ cols: 12, gap: 6 }))}>
-          <div className={cx(stack({ gap: 4 }), css({ gridColumn: { base: "1", md: "span 7" } }))}>
-            <p
-              className={css({
-                fontSize: "xs",
-                fontWeight: "medium",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "fg.muted",
-              })}
-            >
-              Bots
-            </p>
-            <h1
-              id="bot-heading"
-              className={css({
-                fontSize: { base: "3xl", md: "4xl" },
-                fontWeight: "bold",
-                lineHeight: "tight",
-                letterSpacing: "-0.02em",
-                color: "fg.DEFAULT",
-              })}
-            >
-              {BOT_PAGE_EN.title}
-            </h1>
-            <p
-              className={css({
-                fontSize: "md",
-                color: "fg.muted",
-                lineHeight: "relaxed",
-                maxW: "48ch",
-              })}
-            >
-              {BOT_PAGE_EN.lede}
-            </p>
-          </div>
-
-          <aside
-            aria-label="Page information"
-            className={cx(
-              stack({ gap: 3 }),
-              css({
-                gridColumn: { base: "1", md: "span 5" },
-                bg: "bg.subtle",
-                borderRadius: "lg",
-                padding: { base: "5", md: "6" },
-              }),
-            )}
+        <div className={cx(stack({ gap: 4 }))}>
+          <p
+            className={css({
+              fontSize: "xs",
+              fontWeight: "medium",
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              color: "fg.muted",
+            })}
           >
-            <p
-              className={css({
-                fontSize: "xs",
-                fontWeight: "medium",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "fg.subtle",
-              })}
-            >
-              {BOT_PAGE_EN.pageInfo.heading}
-            </p>
-            <dl
-              className={css({
-                display: "grid",
-                gridTemplateColumns: "auto 1fr",
-                columnGap: "4",
-                rowGap: "3",
-                margin: 0,
-                fontSize: "sm",
-              })}
-            >
-              <dt className={css({ color: "fg.muted" })}>{BOT_PAGE_EN.pageInfo.listedCount}</dt>
-              <dd className={css({ color: "fg.DEFAULT", margin: 0 })}>{BOTS.length}</dd>
-              <dt className={css({ color: "fg.muted" })}>{BOT_PAGE_EN.pageInfo.source}</dt>
-              <dd className={css({ color: "fg.DEFAULT", margin: 0 })}>
-                {BOT_PAGE_EN.pageInfo.sourceValue}
-              </dd>
-            </dl>
-          </aside>
+            Bots
+          </p>
+          <h1
+            id="bot-heading"
+            className={css({
+              fontSize: { base: "3xl", md: "4xl" },
+              fontWeight: "bold",
+              lineHeight: "tight",
+              letterSpacing: "-0.02em",
+              color: "fg",
+            })}
+          >
+            {BOT_PAGE_EN.title}
+          </h1>
+          <p
+            className={css({
+              fontSize: "md",
+              color: "fg.muted",
+              lineHeight: "relaxed",
+              maxW: "48ch",
+            })}
+          >
+            {BOT_PAGE_EN.lede}
+          </p>
         </div>
       </section>
 
@@ -132,25 +86,23 @@ export default function BotPageEn() {
                   css({
                     bg: "bg.subtle",
                     borderRadius: "lg",
-                    padding: { base: "5", md: "6" },
+                    padding: { base: "4", md: "5" },
                   }),
                 )}
               >
-                <div className={cx(stack({ gap: 1 }))}>
-                  <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg.DEFAULT" })}>
-                    {bot.name}
-                  </h2>
-                  <p
-                    className={css({
-                      fontSize: "md",
-                      color: "fg.muted",
-                      lineHeight: "relaxed",
-                      margin: 0,
-                    })}
-                  >
-                    {copy.description}
-                  </p>
-                </div>
+                <h2 className={css({ fontSize: "lg", fontWeight: "bold", color: "fg" })}>
+                  {bot.name}
+                </h2>
+                <p
+                  className={css({
+                    fontSize: "md",
+                    color: "fg.muted",
+                    lineHeight: "relaxed",
+                    margin: 0,
+                  })}
+                >
+                  {copy.description}
+                </p>
 
                 <h3
                   className={css({
@@ -180,28 +132,6 @@ export default function BotPageEn() {
                   ))}
                 </ul>
 
-                <h3
-                  className={css({
-                    fontSize: "sm",
-                    fontWeight: "medium",
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
-                    color: "fg.subtle",
-                  })}
-                >
-                  {BOT_PAGE_EN.recommendedUseHeading}
-                </h3>
-                <p
-                  className={css({
-                    fontSize: "md",
-                    color: "fg.muted",
-                    lineHeight: "relaxed",
-                    margin: 0,
-                  })}
-                >
-                  {copy.recommendedUse}
-                </p>
-
                 <div
                   className={cx(
                     css({ display: "flex", flexWrap: "wrap", gap: "3", marginTop: "2" }),
@@ -219,7 +149,7 @@ export default function BotPageEn() {
                       fontWeight: "medium",
                       borderRadius: "full",
                       bg: "bg.canvas",
-                      color: "fg.DEFAULT",
+                      color: "fg",
                       border: "1px solid",
                       borderColor: "border",
                       textDecoration: "none",

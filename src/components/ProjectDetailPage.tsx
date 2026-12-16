@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { css, cx } from "@/styled-system/css";
-import { cluster, container, grid, section, stack } from "@/styles/recipes";
+import { cluster, container, section, stack } from "@/styles/recipes";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,11 +19,11 @@ import {
 import { hasEnglishPage, toEnglishPath, type Locale } from "@/lib/i18n";
 
 /**
- * Small side-heading used by the fact panels below. Mirrors the
- * "ステータス" heading style the page already used, so every panel
- * reads with the same label voice.
+ * Sub-labels inside the 使い方・導入 body section (導入・配布 / 利用例 /
+ * 対応環境). Mirrors the small uppercase heading voice the page already
+ * used, without reintroducing card chrome around them (spec §7).
  */
-const panelHeading = css({
+const groupHeading = css({
   fontSize: "xs",
   fontWeight: "medium",
   letterSpacing: "0.08em",
@@ -31,57 +31,83 @@ const panelHeading = css({
   color: "fg.muted",
 });
 
-const panelList = css({
+/** h2 for each body block (概要 / 使い方・導入 / 現状と制約 / …). */
+const bodyHeading = css({
+  fontSize: "2xl",
+  fontWeight: "bold",
+  color: "fg",
+});
+
+/**
+ * Plain reading list for the body sections. Spec §7: lists are lines —
+ * no bordered cards, no grid of panels; hierarchy comes from the
+ * headings and whitespace alone.
+ */
+const bodyList = css({
   margin: 0,
-  padding: 0,
-  listStyle: "none",
+  paddingInlineStart: "5",
   display: "flex",
   flexDirection: "column",
   gap: "2",
   fontSize: "sm",
   lineHeight: "relaxed",
-  color: "fg.DEFAULT",
+  color: "fg",
+  listStyleType: "disc",
 });
 
-/** Panel / section headings, per locale (the only page-specific chrome). */
+/** Body copy paragraph (distribution / status prose). */
+const bodyText = css({
+  margin: 0,
+  fontSize: "sm",
+  lineHeight: "relaxed",
+  color: "fg",
+});
+
+/**
+ * Section headings + meta-line wording per locale (the only
+ * page-specific chrome). Spec §6.2: category, distribution state and
+ * audience collapse into ONE meta line under the title, so there are
+ * no separate category / status / audience labels anymore.
+ */
 const DETAIL_LABELS: Record<
   Locale,
   {
-    status: string;
-    distribution: string;
-    category: string;
-    features: string;
-    audienceUseCases: string;
-    audience: string;
+    home: string;
+    overview: string;
+    usage: string;
+    install: string;
     useCases: string;
     environment: string;
+    constraints: string;
     relationship: string;
-    home: string;
+    /** Meta-line prefix + joiner for the audience segment ("対象: …"). */
+    audiencePrefix: string;
+    audienceJoiner: string;
   }
 > = {
   ja: {
-    status: "ステータス",
-    distribution: "導入・配布",
-    category: "カテゴリ",
-    features: "できること",
-    audienceUseCases: "対象者と利用例",
-    audience: "対象者",
+    home: "ホーム",
+    overview: "概要",
+    usage: "使い方・導入",
+    install: "導入・配布",
     useCases: "利用例",
     environment: "対応環境",
+    constraints: "現状と制約",
     relationship: "AE開発基盤の関係",
-    home: "ホーム",
+    audiencePrefix: "対象: ",
+    audienceJoiner: "、",
   },
   en: {
-    status: "Status",
-    distribution: "Install / distribution",
-    category: "Category",
-    features: "What it does",
-    audienceUseCases: "Who it is for and how it is used",
-    audience: "For",
+    home: "Home",
+    overview: "Overview",
+    usage: "Usage & installation",
+    install: "Install / distribution",
     useCases: "Use cases",
     environment: "Supported environments",
+    constraints: "Current status & constraints",
     relationship: "How the AE development platform fits together",
-    home: "Home",
+    audiencePrefix: "For: ",
+    audienceJoiner: ", ",
   },
 };
 
@@ -140,309 +166,203 @@ export function ProjectDetailPage({
 }) {
   const {
     project: view,
-    statusLabel,
-    categoryLabel,
     labels,
     homeHref,
     linkLabel,
     crossLinkHref,
     relationship,
   } = localizeProject(project, locale);
+
   return (
     <main id="main" tabIndex={-1} className={cx(container({ size: "content" }))}>
       <Breadcrumb items={[{ href: homeHref, label: labels.home }, { label: view.name }]} />
+      {/* 上部 (spec §6.2): name + one-line summary + primary action
+          links + the screenshot, when the project has a real one. */}
       <section aria-labelledby="project-heading" className={cx(section({ variant: "flow" }))}>
-        <div className={cx(grid({ cols: 12, gap: 6 }))}>
-          <div className={cx(stack({ gap: 4 }), css({ gridColumn: { base: "1", md: "span 7" } }))}>
-            <p
-              className={css({
-                fontSize: "xs",
-                fontWeight: "medium",
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                color: "fg.muted",
-              })}
-            >
-              {view.eyebrow}
-            </p>
-            <h1
-              id="project-heading"
-              className={css({
-                fontSize: { base: "3xl", md: "4xl" },
-                fontWeight: "bold",
-                lineHeight: "tight",
-                color: "fg.DEFAULT",
-              })}
-            >
-              {view.name}
-            </h1>
-            <p
-              className={css({
-                fontSize: { base: "md", md: "lg" },
-                lineHeight: "relaxed",
-                color: "fg.muted",
-                maxW: "46ch",
-              })}
-            >
-              {view.summary}
-            </p>
-            <div className={cx(cluster({ gap: 3 }))}>
-              {view.links.map((link) => (
-                <Button
-                  key={link.href}
-                  asChild
-                  variant={link.kind === "repository" ? "solid" : "outline"}
-                  size="lg"
-                >
-                  <a href={link.href} target="_blank" rel="noreferrer">
-                    {linkLabel(link)}
-                  </a>
-                </Button>
-              ))}
-            </div>
-            {view.relatedLinks?.length ? (
-              <div className={cx(cluster({ gap: 3 }))}>
-                {view.relatedLinks.map((link) => (
-                  <Button
-                    key={link.href}
-                    asChild
-                    variant="outline"
-                    size="lg"
-                    className={css({ width: "fit-content" })}
-                  >
-                    <Link href={crossLinkHref(link.href)}>{linkLabel(link)}</Link>
-                  </Button>
-                ))}
-              </div>
-            ) : null}
-            {/* Real screenshot / diagram from the project's own repo
-                (see ProjectImage's sourcing contract in projects.ts).
-                Optional — most projects have no reusable one. */}
-            {project.image ? (
-              <figure className={cx(stack({ gap: 2 }), css({ margin: 0, minW: 0 }))}>
-                <Image
-                  src={project.image.src}
-                  alt={project.image.alt}
-                  width={2160}
-                  height={1120}
-                  className={css({
-                    width: "100%",
-                    height: "auto",
-                    border: "1px solid",
-                    borderColor: "border.subtle",
-                    borderRadius: "lg",
-                  })}
-                />
-                <figcaption
-                  className={css({
-                    fontSize: "xs",
-                    lineHeight: "relaxed",
-                    color: "fg.subtle",
-                  })}
-                >
-                  {project.image.caption}
-                </figcaption>
-              </figure>
-            ) : null}
-          </div>
-          <aside
-            aria-labelledby="project-status-heading"
-            className={cx(
-              stack({ gap: 3 }),
-              css({
-                gridColumn: { base: "1", md: "span 5" },
-                bg: "bg.subtle",
-                border: "1px solid",
-                borderColor: "border.subtle",
-                borderRadius: "lg",
-                padding: { base: "5", md: "6" },
-              }),
-            )}
+        <div className={cx(stack({ gap: 4 }))}>
+          <p
+            className={css({
+              fontSize: "xs",
+              fontWeight: "medium",
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              color: "fg.muted",
+            })}
           >
-            <h2 id="project-status-heading" className={panelHeading}>
-              {labels.status}
-            </h2>
-            <p
-              className={css({
-                fontSize: "xs",
-                lineHeight: "none",
-                alignSelf: "start",
-                paddingX: "2",
-                paddingY: "1",
-                borderRadius: "full",
-                border: "1px solid",
-                borderColor: "border.strong",
-                color: "fg.DEFAULT",
-              })}
-            >
-              {statusLabel}
-            </p>
-            <p className={css({ fontSize: "sm", lineHeight: "relaxed", color: "fg.DEFAULT" })}>
-              {view.status}
-            </p>
-            {view.distribution ? (
-              <>
-                <h3 className={panelHeading}>{labels.distribution}</h3>
-                <p className={css({ fontSize: "sm", lineHeight: "relaxed", color: "fg.DEFAULT" })}>
-                  {view.distribution}
-                </p>
-              </>
-            ) : null}
-            <p
-              className={css({
-                fontSize: "xs",
-                color: "fg.subtle",
-                lineHeight: "none",
-              })}
-            >
-              {labels.category}: {categoryLabel}
-            </p>
-          </aside>
+            {view.eyebrow}
+          </p>
+          <h1
+            id="project-heading"
+            className={css({
+              fontSize: { base: "3xl", md: "4xl" },
+              fontWeight: "bold",
+              lineHeight: "tight",
+              color: "fg",
+            })}
+          >
+            {view.name}
+          </h1>
+          <p
+            className={css({
+              fontSize: { base: "md", md: "lg" },
+              lineHeight: "relaxed",
+              color: "fg.muted",
+              maxW: "46ch",
+            })}
+          >
+            {view.summary}
+          </p>
         </div>
-      </section>
-      <section
-        aria-labelledby="features-heading"
-        className={cx(section({ variant: "flow" }), stack({ gap: 5 }))}
-      >
-        <h2
-          id="features-heading"
-          className={css({ fontSize: "2xl", fontWeight: "bold", color: "fg.DEFAULT" })}
-        >
-          {labels.features}
-        </h2>
-        <ul
-          className={cx(
-            // 3-up feature grid using the shared `grid({})` recipe
-            // so each cell uses `minmax(0, 1fr)` and the row never
-            // overflows the container on long feature copy.
-            grid({ cols: 3, gap: 4 }),
-            css({ listStyle: "none", padding: 0, margin: 0 }),
-          )}
-        >
-          {view.features.map((feature) => (
-            <li
-              key={feature}
+        <div className={cx(cluster({ gap: 3 }))}>
+          {view.links.map((link) => (
+            <Button
+              key={link.href}
+              asChild
+              variant={link.kind === "repository" ? "solid" : "outline"}
+              size="lg"
+            >
+              <a href={link.href} target="_blank" rel="noreferrer">
+                {linkLabel(link)}
+              </a>
+            </Button>
+          ))}
+        </div>
+        {/* Internal cross-references — lighter chrome than the primary
+            action links, but every link stays on the page. */}
+        {view.relatedLinks?.length ? (
+          <div className={cx(cluster({ gap: 3 }))}>
+            {view.relatedLinks.map((link) => (
+              <Button
+                key={link.href}
+                asChild
+                variant="ghost"
+                size="sm"
+                className={css({ width: "fit-content" })}
+              >
+                <Link href={crossLinkHref(link.href)}>{linkLabel(link)}</Link>
+              </Button>
+            ))}
+          </div>
+        ) : null}
+        {/* Real screenshot / diagram from the project's own repo
+            (see ProjectImage's sourcing contract in projects.ts).
+            Optional — most projects have no reusable one. */}
+        {project.image ? (
+          <figure className={cx(stack({ gap: 2 }), css({ margin: 0, minW: 0, width: "100%" }))}>
+            <Image
+              src={project.image.src}
+              alt={project.image.alt}
+              width={2160}
+              height={1120}
               className={css({
-                padding: "5",
+                width: "100%",
+                height: "auto",
                 border: "1px solid",
                 borderColor: "border.subtle",
                 borderRadius: "lg",
-                color: "fg.DEFAULT",
+              })}
+            />
+            <figcaption
+              className={css({
+                fontSize: "xs",
                 lineHeight: "relaxed",
+                color: "fg.subtle",
               })}
             >
-              {feature}
-            </li>
+              {project.image.caption}
+            </figcaption>
+          </figure>
+        ) : null}
+      </section>
+      {/* 本文 (spec §6.2): 概要 → 使い方/導入 → 制約 — plain reading
+          flow, no panel chrome. 概要 carries the feature list (the
+          one-line summary lives in the top block above). */}
+      <section
+        aria-labelledby="overview-heading"
+        className={cx(section({ variant: "prose" }), stack({ gap: 4 }))}
+      >
+        <h2 id="overview-heading" className={bodyHeading}>
+          {labels.overview}
+        </h2>
+        <p
+          className={css({
+            fontSize: "sm",
+            color: "fg.muted",
+            lineHeight: "relaxed",
+            margin: 0,
+          })}
+        >
+          {labels.audiencePrefix}
+          {view.audience.join(labels.audienceJoiner)}
+        </p>
+        <ul className={bodyList}>
+          {view.features.map((feature) => (
+            <li key={feature}>{feature}</li>
           ))}
         </ul>
       </section>
-      {/* 対象者 / 利用例 — spec §A detail fields. Two panels side by
-          side on the 12-col coordinate system so the detail page reads
-          as facts, not marketing. */}
-      {(view.audience.length > 0 || view.useCases?.length) && (
-        <section aria-labelledby="audience-heading" className={cx(section({ variant: "flow" }))}>
-          <h2
-            id="audience-heading"
-            className={css({ fontSize: "2xl", fontWeight: "bold", color: "fg.DEFAULT" })}
-          >
-            {labels.audienceUseCases}
-          </h2>
-          <div className={cx(grid({ cols: 2, gap: 6 }))}>
-            <div
-              className={cx(
-                stack({ gap: 3 }),
-                css({
-                  padding: { base: "5", md: "6" },
-                  border: "1px solid",
-                  borderColor: "border.subtle",
-                  borderRadius: "lg",
-                }),
-              )}
-            >
-              <h3 className={panelHeading}>{labels.audience}</h3>
-              <ul className={panelList}>
-                {view.audience.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-            {view.useCases?.length ? (
-              <div
-                className={cx(
-                  stack({ gap: 3 }),
-                  css({
-                    padding: { base: "5", md: "6" },
-                    border: "1px solid",
-                    borderColor: "border.subtle",
-                    borderRadius: "lg",
-                  }),
-                )}
-              >
-                <h3 className={panelHeading}>{labels.useCases}</h3>
-                <ul className={panelList}>
-                  {view.useCases.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
+      <section
+        aria-labelledby="usage-heading"
+        className={cx(section({ variant: "prose" }), stack({ gap: 5 }))}
+      >
+        <h2 id="usage-heading" className={bodyHeading}>
+          {labels.usage}
+        </h2>
+        {view.distribution ? (
+          <div className={cx(stack({ gap: 2 }))}>
+            <h3 className={groupHeading}>{labels.install}</h3>
+            <p className={bodyText}>{view.distribution}</p>
           </div>
-        </section>
-      )}
-      {/* 対応環境 — verified platform / runtime support. */}
-      {view.environment?.length ? (
-        <section aria-labelledby="environment-heading" className={cx(section({ variant: "flow" }))}>
-          <h2
-            id="environment-heading"
-            className={css({ fontSize: "2xl", fontWeight: "bold", color: "fg.DEFAULT" })}
-          >
-            {labels.environment}
-          </h2>
-          <ul className={panelList}>
-            {view.environment.map((item) => (
-              <li
-                key={item}
-                className={css({
-                  padding: "3",
-                  border: "1px solid",
-                  borderColor: "border.subtle",
-                  borderRadius: "lg",
-                })}
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+        ) : null}
+        {view.useCases?.length ? (
+          <div className={cx(stack({ gap: 2 }))}>
+            <h3 className={groupHeading}>{labels.useCases}</h3>
+            <ul className={bodyList}>
+              {view.useCases.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+        {view.environment?.length ? (
+          <div className={cx(stack({ gap: 2 }))}>
+            <h3 className={groupHeading}>{labels.environment}</h3>
+            <ul className={bodyList}>
+              {view.environment.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+      </section>
+      {/* 制約 — the project's own current-state prose, including its
+          honest limits (unverified platforms, unshipped features). */}
+      <section
+        aria-labelledby="constraints-heading"
+        className={cx(section({ variant: "prose" }), stack({ gap: 4 }))}
+      >
+        <h2 id="constraints-heading" className={bodyHeading}>
+          {labels.constraints}
+        </h2>
+        <p className={bodyText}>{view.status}</p>
+      </section>
       {/* AE開発基盤の関係 — the dev-platform projects are rendered with
           the relationship narrative sourced from their READMEs, so the
           platform reads as one picture instead of four unrelated repos. */}
       {view.category === "dev-platform" ? (
         <section
           aria-labelledby="relationship-heading"
-          className={cx(section({ variant: "flow" }), stack({ gap: 4 }))}
+          className={cx(section({ variant: "prose" }), stack({ gap: 4 }))}
         >
-          <h2
-            id="relationship-heading"
-            className={css({ fontSize: "2xl", fontWeight: "bold", color: "fg.DEFAULT" })}
-          >
+          <h2 id="relationship-heading" className={bodyHeading}>
             {labels.relationship}
           </h2>
-          <div
-            className={css({
-              padding: { base: "5", md: "6" },
-              bg: "bg.subtle",
-              border: "1px solid",
-              borderColor: "border.subtle",
-              borderRadius: "lg",
-            })}
-          >
-            <ul className={panelList}>
-              {relationship.map((paragraph) => (
-                <li key={paragraph}>{paragraph}</li>
-              ))}
-            </ul>
+          <div className={cx(stack({ gap: 3 }))}>
+            {relationship.map((paragraph) => (
+              <p key={paragraph} className={bodyText}>
+                {paragraph}
+              </p>
+            ))}
           </div>
         </section>
       ) : null}

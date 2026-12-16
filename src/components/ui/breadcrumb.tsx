@@ -94,7 +94,7 @@ export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
                 display: "inline-flex",
                 alignItems: "center",
                 fontSize: "xs",
-                color: isLast ? "fg.muted" : "fg.DEFAULT",
+                color: isLast ? "fg.muted" : "fg",
               })}
             >
               <span
@@ -108,7 +108,7 @@ export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
                     className={css({
                       color: "fg.muted",
                       textDecoration: "none",
-                      _hover: { color: "fg.DEFAULT" },
+                      _hover: { color: "fg" },
                     })}
                   >
                     {item.label}

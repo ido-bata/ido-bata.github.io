@@ -49,13 +49,13 @@ const postBodyStyle = css({
     margin: "8 0 3",
     fontSize: "xl",
     fontWeight: "semibold",
-    color: "fg.DEFAULT",
+    color: "fg",
   },
   "& h3": {
     margin: "6 0 3",
     fontSize: "lg",
     fontWeight: "semibold",
-    color: "fg.DEFAULT",
+    color: "fg",
   },
   "& ul, & ol": {
     margin: "0 0 4",
@@ -67,7 +67,7 @@ const postBodyStyle = css({
   "& ul": { listStyleType: "disc" },
   "& ol": { listStyleType: "decimal" },
   "& a": {
-    color: "accent.DEFAULT",
+    color: "accent",
     textDecoration: "underline",
     textUnderlineOffset: "2px",
     _hover: { textDecoration: "none" },
@@ -177,7 +177,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               fontWeight: "bold",
               lineHeight: "tight",
               letterSpacing: "-0.02em",
-              color: "fg.DEFAULT",
+              color: "fg",
             })}
           >
             {post.title}
@@ -211,7 +211,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               margin: 0,
               fontSize: "lg",
               fontWeight: "semibold",
-              color: "fg.DEFAULT",
+              color: "fg",
             })}
           >
             関連記事
@@ -238,9 +238,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                       flexDirection: "column",
                       gap: "1",
                       padding: "4",
-                      color: "fg.DEFAULT",
+                      color: "fg",
                       textDecoration: "none",
-                      _hover: { borderColor: "accent.DEFAULT" },
+                      _hover: { borderColor: "accent" },
                     }),
                   )}
                 >

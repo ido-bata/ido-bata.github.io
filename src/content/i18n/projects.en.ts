@@ -57,6 +57,8 @@ export const DEV_PLATFORM_RELATIONSHIP_EN: readonly string[] = [
  */
 export interface ProjectCopyEn {
   summary: string;
+  /** Short functional label for list rows / the home page. */
+  listLabel: string;
   audience: readonly string[];
   features: readonly string[];
   useCases?: readonly string[];
@@ -71,6 +73,7 @@ export const PROJECT_COPY_EN: Readonly<Record<string, ProjectCopyEn>> = {
   "layer-note": {
     summary:
       "An extension that attaches notes to After Effects layers and manages them inside the project.",
+    listLabel: "Attach notes to After Effects layers",
     audience: [
       "Individuals and teams working in After Effects",
       "Anyone who wants layer intent and progress notes organised inside the project",
@@ -102,6 +105,7 @@ export const PROJECT_COPY_EN: Readonly<Record<string, ProjectCopyEn>> = {
   "server-bot": {
     summary:
       "A bot that supports Discord operations for the ido-bata server. It currently runs the schedule of the Idobata focus time.",
+    listLabel: "Discord bot running the Idobata Time sessions",
     audience: ["The ido-bata server operators", "Anyone running a Discord community"],
     features: [
       "Announces the start of work and break sessions in voice and text",
@@ -130,6 +134,7 @@ export const PROJECT_COPY_EN: Readonly<Record<string, ProjectCopyEn>> = {
   "ty-plus": {
     summary:
       "A free, open-source, local-first CEP extension that gives presets and tools a home inside the After Effects workspace.",
+    listLabel: "Organise your After Effects workspace",
     audience: [
       "Creators who want to organise the After Effects workspace for themselves",
       "Anyone who wants presets and scripts to stay callable later",
@@ -164,6 +169,7 @@ export const PROJECT_COPY_EN: Readonly<Record<string, ProjectCopyEn>> = {
   "ae-devtools": {
     summary:
       "A development foundation for handling After Effects script and extension development from VSCode and AI coding agents. The CLI and JSX toolchain are published.",
+    listLabel: "Operate and test AE from code",
     audience: [
       "Developers writing scripts and extensions for After Effects",
       "Anyone who wants to drive After Effects development from VSCode or an AI coding agent",
@@ -201,6 +207,7 @@ export const PROJECT_COPY_EN: Readonly<Record<string, ProjectCopyEn>> = {
   "ae-a8n": {
     summary:
       "A library for driving a real After Effects from Node.js: open projects, apply effects, set parameters and render frames as PNG.",
+    listLabel: "Drive After Effects from Node.js",
     audience: [
       "Developers who want to automate After Effects from Node.js",
       "Anyone using ae-test or ae-devtools and wanting to drive After Effects underneath",
@@ -238,6 +245,7 @@ export const PROJECT_COPY_EN: Readonly<Record<string, ProjectCopyEn>> = {
   "ae-test": {
     summary:
       "A framework for testing After Effects plugins and scripts Playwright-style: each test gets a fresh After Effects session, asserts on values, typed errors and rendering results, and leaves traces.",
+    listLabel: "Test AE plugins and scripts Playwright-style",
     audience: [
       "Developers of After Effects plugins and scripts",
       "Anyone who wants to run After Effects tests continuously",
@@ -274,6 +282,7 @@ export const PROJECT_COPY_EN: Readonly<Record<string, ProjectCopyEn>> = {
   aepic: {
     summary:
       "A framework and template foundation for building After Effects AEGP dockable-panel plugins in Rust. v0.1.0 is published, and on macOS Apple Silicon scaffolding, building, installing and testing run as one command sequence.",
+    listLabel: "Build AEGP panel plugins in Rust",
     audience: [
       "Developers who want to build After Effects plugins in Rust",
       "Teams who want to advance native plugin development with AI assistance",
@@ -315,6 +324,7 @@ export const PROJECT_COPY_EN: Readonly<Record<string, ProjectCopyEn>> = {
   website: {
     summary:
       "The official ido-bata website. It is a static Next.js site published on GitHub Pages — the page you are reading is part of it.",
+    listLabel: "This website itself (Next.js static export)",
     audience: [
       "ido-bata members and people considering joining",
       "Anyone following the ido-bata projects and activities",

@@ -83,11 +83,11 @@ export function AccordionItem({ id, question, children }: AccordionItemProps) {
             fontSize: "lg",
             fontWeight: "semibold",
             textAlign: "left",
-            color: "fg.DEFAULT",
+            color: "fg",
             cursor: "pointer",
             bg: "transparent",
             border: "none",
-            _hover: { color: "accent.DEFAULT" },
+            _hover: { color: "accent" },
           }),
         )}
       >

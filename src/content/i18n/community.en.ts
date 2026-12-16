@@ -8,7 +8,56 @@
  * arrays drift apart in length or keys.
  */
 
-import type { AboutSection } from "../community";
+import type { AboutSection, ContributionLink } from "../community";
+import { CONTRIBUTION_LINKS } from "../community";
+
+/**
+ * English mirror of `CONTRIBUTION_LINKS`, keyed by `ContributionLink.kind`.
+ * The labels reuse the `labelEn` values already published in the canonical
+ * data file; the descriptions are translations of the Japanese copy —
+ * nothing invented.
+ */
+export const CONTRIBUTION_LINKS_EN: Readonly<
+  Record<ContributionLink["kind"], { label: string; description: string }>
+> = {
+  repository: {
+    label: "GitHub repository",
+    description: "View the site's source code and change history.",
+  },
+  issues: {
+    label: "Issues",
+    description: "Check and propose bugs and improvements.",
+  },
+  guide: {
+    label: "Contribution guide",
+    description: "Read the steps before proposing a change.",
+  },
+};
+
+/** Sanity check used by the unit tests (throws on any drift). */
+export function assertContributionLinksComplete(): void {
+  for (const link of CONTRIBUTION_LINKS) {
+    if (!CONTRIBUTION_LINKS_EN[link.kind]) {
+      throw new Error(`Missing English copy for contribution link: ${link.kind}`);
+    }
+  }
+}
+
+/**
+ * English copy for the site-info / external-links / join sections of the
+ * expanded /about page (redesign spec §6.5, issue #173). Translations of
+ * the Japanese copy rendered inline on the ja page.
+ */
+export const ABOUT_PAGE_EN = {
+  siteHeading: "This website",
+  siteLead:
+    "The official website of the ido-bata community. The source code is published on GitHub.",
+  linksHeading: "External links",
+  joinHeading: "Joining",
+  joinLeadBefore: "New here? Start from ",
+  joinLinkLabel: "Getting started",
+  joinLeadAfter: ", which walks you through the joining steps.",
+} as const;
 
 export const ADMINISTRATOR_EN = {
   role: "Server administrator / ido-bata organizer",
