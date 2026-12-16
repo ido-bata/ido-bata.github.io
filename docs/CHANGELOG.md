@@ -10,7 +10,49 @@
 
 ### Changed
 
-- スコープ決定 (issue #172): v0.6.0 は GitHub Pages 単体の静的サイトとして完成させる。
+## [0.7.0] - 2026-12-16
+
+サイト全体の情報設計と視覚構成を再設計した minor リリース (issue #173)。
+仕様: [`site-redesign-0-7-0.md`](./spec/site-redesign-0-7-0.md) / 結果と実測値:
+[`site-redesign-0-7-0-results.md`](./spec/site-redesign-0-7-0-results.md)。
+
+### Changed
+
+- **Home 再構成** (#173): タスク優先順位に沿った構成へ。hero (識別 + 一文 + 参加 CTA +
+  メンバー数) → 制作ツール (代表 2 件) → 参加 (2 導線) → 「今のサーバー」パネル
+  (活動 + news/blog を統合した時系列 3 件)。Discord preview・チャネル chip 列・
+  全 8 プロジェクトの summary 二重掲載を削除。mobile は DOM 順 = 視覚順・Tab 順
+  (CSS `order` 不使用)、desktop は panel を hero の隣に grid 配置
+- **一覧ページの行化** (#173): /projects をカテゴリ見出し + 行 (名前 → 配布状態 →
+  一行ラベル) の 1 つの面へ圧縮。カードグリッド・自己説明・カテゴリ説明を削除。
+  desktop で 8 件すべてが初回ビューに収まる。en ミラーも同一構成
+- **Contact** (#173): 自然幅の行動 + 短い補足の 2 行に集約。横長 2 分割ボタンと
+  重複した説明 paragraph を削除
+- **Members / Showcase** (#173): h1 + 空状態 + 受信カードを 1 section の 1 単位に統合
+- **About** (#173): 理念 (フッターから移動)・運営・サイト/GitHub 情報を 3 バンドに
+  一元化し、/links の内容を統合。フッターの理念 3 項目・管理者ブロックを削除
+- **ヘッダー** (#173): 検索リンク追加、mobile ハンバーガーメニュー (全リンク到達)、
+  Discord CTA の重複除去
+- **フッター** (#173): 全ページ 20 リンク → 7 リンク、1 viewport 内に圧縮
+- カテゴリ別 CSS token の不具合修正: `fg.DEFAULT` / `accent.DEFAULT` が無効な
+  CSS 値として出力され light テーマで badge / CTA が視認できない問題 (#173)
+
+### Fixed
+
+- 英語 Home の更新行が存在しない `/en/blog/<slug>` へリンクする機能回帰を修正。
+  記事は日本語のみのため日本語記事へリンクし、「Japanese only」chip を添える。
+  活動行は `/en/activities/idobata-time` へ (#173 第3パス監査)
+
+### 検証
+
+- 正式 CI (run 49715514556 @ 最終候補): quality / e2e (Playwright 32 passed) /
+  bundle / lighthouse 全 green
+- 証跡: before/after 実画像 + metrics + 画像 ↔ build 対応
+  (`docs/spec/screenshots/redesign-0-7-0/`、`after/evidence-manifest.json`)
+
+### スコープ決定 (issue #172, v0.6.0 からの記録移動)
+
+- v0.6.0 は GitHub Pages 単体の静的サイトとして完成させる。
   外部バックエンド (Workers / OAuth / 外部 LLM) を公開条件から外し、
   #33 (メンバー OAuth) のバックエンド実装はサーバー実装ごと scope 外へ
   (サーバー実装は Git 履歴から取得可能)。ブラウザ内 Q&A・全プロジェクト掲載・
