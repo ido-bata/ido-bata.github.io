@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import Home from "./page";
+import { DISCORD_INVITE } from "@/lib/env";
 import { IDOBATA_TIME } from "@/content/activities";
 import { PROJECTS } from "@/content/projects";
 import { getNewsSortedByDateDesc } from "@/content/news";
@@ -145,10 +146,19 @@ describe("Home page", () => {
     expect(screen.queryByText("チャネルカテゴリ")).toBeNull();
   });
 
-  it("hides the Discord CTA when NEXT_PUBLIC_DISCORD_INVITE is unset", () => {
+  it("renders the hero Discord CTA exactly when the invite is configured", () => {
+    // Env-independent: the deploy workflow runs the unit suite with
+    // NEXT_PUBLIC_DISCORD_INVITE set, CI without it. The page contract
+    // is "CTA present iff DISCORD_INVITE is configured" — assert the
+    // rendered output against the same resolved value the page uses.
     render(<Home />);
 
-    const cta = screen.queryAllByRole("link", { name: /Discord サーバに参加/ });
-    expect(cta).toHaveLength(0);
+    const cta = screen.queryAllByRole("link", { name: /Discordに参加/ });
+    if (DISCORD_INVITE) {
+      expect(cta.length).toBeGreaterThanOrEqual(1);
+      expect(cta[0].getAttribute("href")).toBe(DISCORD_INVITE);
+    } else {
+      expect(cta).toHaveLength(0);
+    }
   });
 });

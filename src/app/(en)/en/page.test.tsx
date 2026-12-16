@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import EnglishTopPage from "./page";
+import { DISCORD_INVITE } from "@/lib/env";
 import { IDOBATA_TIME } from "@/content/activities";
 import { PROJECTS } from "@/content/projects";
 import { getProjectCopyEn } from "@/content/i18n/projects.en";
@@ -129,10 +130,17 @@ describe("English top page", () => {
     );
   });
 
-  it("hides the Discord CTA when NEXT_PUBLIC_DISCORD_INVITE is unset", () => {
+  it("renders the hero Discord CTA exactly when the invite is configured", () => {
+    // Env-independent: assert the rendered output against the same
+    // resolved value the page uses (deploy sets the variable, CI does not).
     render(<EnglishTopPage />);
 
-    const cta = screen.queryAllByRole("link", { name: /Discord サーバに参加/ });
-    expect(cta).toHaveLength(0);
+    const cta = screen.queryAllByRole("link", { name: /Join Discord/ });
+    if (DISCORD_INVITE) {
+      expect(cta.length).toBeGreaterThanOrEqual(1);
+      expect(cta[0].getAttribute("href")).toBe(DISCORD_INVITE);
+    } else {
+      expect(cta).toHaveLength(0);
+    }
   });
 });
